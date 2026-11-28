@@ -104,6 +104,14 @@ $vocab["year"]               = "год";
 $vocab["years"]              = "лет";
 $vocab["period"]             = "период";
 $vocab["periods"]            = "периодов";
+$vocab["units_seconds"]      = "{0, plural, one {секунда} few {секунды} many {секунд} other {секунд}}";
+$vocab["units_minutes"]      = "{0, plural, one {минута} few {минуты} many {минут} other {минут}}";
+$vocab["units_hours"]        = "{0, plural, one {час} few {часа} many {часов} other {часов}}";
+$vocab["units_days"]         = "{0, plural, one {день} few {дня} many {дней} other {дней}}";
+$vocab["units_weeks"]        = "{0, plural, one {неделя} few {недели} many {недель} other {недель}}";
+$vocab["units_months"]       = "{0, plural, one {месяц} few {месяца} many {месяцев} other {месяцев}}";
+$vocab["units_years"]        = "{0, plural, one {год} few {года} many {лет} other {лет}}";
+$vocab["units_periods"]      = "{0, plural, one {период} few {периода} many {периодов} other {периодов}}";
 $vocab["duration_seconds"]   = "{0, plural, one {# секунда} few {# секунды} many {# секунд} other {# секунд}}";
 $vocab["duration_minutes"]   = "{0, plural, one {# минута} few {# минуты} many {# минут} other {# минут}}";
 $vocab["duration_hours"]     = "{0, plural, one {# час} few {# часа} many {# часов} other {# часов}}";
@@ -484,7 +492,12 @@ $vocab["na"]                    = "[Н/Д]";
 $vocab["compound_name"]            = '%1$s (%2$s)';  // 1: имя пользователя, 2: отображаемое имя
 $vocab["registrant_registered_by"] = '%1$s (зарегистрировал: %2$s)';  // 1: регистрант, 2: зарегистрировал
 $vocab["registrant_username_and_registered_by"] = '%1$s (%2$s) (зарегистрировал: %3$s)';  // 1: имя пользователя регистранта, 2: отображаемое имя регистранта, 3: зарегистрировал
-$vocab["unique_addresses_copied"]  = "%d уникальных адресов электронной почты скопировано в буфер обмена.";
+$vocab["unique_addresses_copied"]  = "{0, plural,".
+                                     " one {# уникальный адрес электронной почты скопирован}" .
+                                     " few {# уникальных адреса электронной почты скопированы}" .
+                                     " many {# уникальных адресов электронной почты скопировано}" .
+                                     " other {# уникальных адресов электронной почты скопировано}}" .
+                                     " в буфер обмена.";
 $vocab["clipboard_copy_failed"]    = "Не удалось скопировать данные в буфер обмена.";
 
 // Used in admin.php

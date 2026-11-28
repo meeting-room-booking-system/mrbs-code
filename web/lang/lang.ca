@@ -99,6 +99,14 @@ $vocab["year"] = "any";
 $vocab["years"] = "anys";
 $vocab["period"] = "període";
 $vocab["periods"] = "períodes";
+$vocab["units_seconds"]      = "{0, plural, one {segon} other {segons}}";
+$vocab["units_minutes"]      = "{0, plural, one {minut} other {minuts}}";
+$vocab["units_hours"]        = "{0, plural, one {hora} other {hores}}";
+$vocab["units_days"]         = "{0, plural, one {dia} other {dies}}";
+$vocab["units_weeks"]        = "{0, plural, one {setmana} other {setmanes}}";
+$vocab["units_months"]       = "{0, plural, one {any} other {anys}}";
+$vocab["units_years"]        = "{0, plural, one {year} other {years}}";
+$vocab["units_periods"]      = "{0, plural, one {període} other {períodes}}";
 $vocab["duration_seconds"]   = "{0, plural, one {# segon} other {# segons}}";
 $vocab["duration_minutes"]   = "{0, plural, one {# minut} other {# minuts}}";
 $vocab["duration_hours"]     = "{0, plural, one {# hora} other {# hores}}";
@@ -466,7 +474,10 @@ $vocab["na"] = "[N/A]";
 $vocab["compound_name"] = '%1$s (%2$s)'; // 1: nom d'usuari, 2: nom de visualització
 $vocab["registrant_registered_by"] = '%1$s (per %2$s)'; // 1: Registrant, 2: Registrat per
 $vocab["registrant_username_and_registered_by"] = '%1$s (%2$s) (per %3$s)'; // 2: Nom d'usuari del registrant, 2: Nom de visualització del registrant, 3: Registrat per
-$vocab["unique_addresses_copied"] = "%d adreces de correu electrònic úniques copiades al porta-retalls.";
+$vocab["unique_addresses_copied"]  = "{0, plural," .
+                                     " one {# adreça de correu electrònic única copiada}" .
+                                     " other {# adreces de correu electrònic úniques copiades}}" .
+                                     " al porta-retalls.";
 $vocab["clipboard_copy_failed"] = "Ha fallat la còpia del porta-retalls.";
 
 // S'utilitza a admin.php

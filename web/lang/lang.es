@@ -104,7 +104,21 @@ $vocab["year"]               = "año";
 $vocab["years"]              = "años";
 $vocab["period"]             = "período";
 $vocab["periods"]            = "períodos";
+$vocab["units_seconds"]      = "{0, plural, one {segundo} other {segundos}}";
+$vocab["units_minutes"]      = "{0, plural, one {minuto} other {minutos}}";
+$vocab["units_hours"]        = "{0, plural, one {hora} other {horas}}";
+$vocab["units_days"]         = "{0, plural, one {día} other {días}}";
+$vocab["units_weeks"]        = "{0, plural, one {semana} other {semanas}}";
+$vocab["units_months"]       = "{0, plural, one {mes} other {meses}}";
+$vocab["units_years"]        = "{0, plural, one {año} other {años}}";
+$vocab["units_periods"]      = "{0, plural, one {período} other {períodos}}";
+$vocab["duration_seconds"]   = "{0, plural, one {# segundo} other {# segundos}}";
+$vocab["duration_minutes"]   = "{0, plural, one {# minuto} other {# minutos}}";
+$vocab["duration_hours"]     = "{0, plural, one {# hora} other {# horas}}";
 $vocab["duration_days"]      = "{0, plural, one {# día} other {# días}}";
+$vocab["duration_weeks"]     = "{0, plural, one {# semana} other {# semanas}}";
+$vocab["duration_months"]    = "{0, plural, one {# mes} other {# meses}}";
+$vocab["duration_years"]     = "{0, plural, one {# año} other {# años}}";
 $vocab["duration_periods"]   = "{0, plural, one {# período} other {# períodos}}";
 $vocab["all_day"]            = "Día completo";
 $vocab["area"]               = "Área";
@@ -452,7 +466,10 @@ $vocab["na"]                    = "[N/A]";
 $vocab["compound_name"]	           = '%1$s (%2$s)'; // 1: username, 2: display name
 $vocab["registrant_registered_by"] = '%1$s (por %2$s)'; // 1: Registrant, 2: Registered by
 $vocab["registrant_username_and_registered_by"] =   '%1$s (%2$s) (por %3$s)'; // 2: Registrant username, 2: Registrant display name, 3: Registered by
-$vocab["unique_addresses_copied"] =  "%d direcciones de correo únicas copiadas al portapapeles.";
+$vocab["unique_addresses_copied"]  = "{0, plural," .
+                                     " one {# dirección de correo electrónico única copiada}" .
+                                     " other {# direcciones de correo únicas copiadas}}" .
+                                     " al portapapeles.";
 $vocab["clipboard_copy_failed"] =  "No se pudo copiar al portapapeles.";
 
 // Used in admin.php

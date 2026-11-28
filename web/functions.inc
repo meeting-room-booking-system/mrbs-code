@@ -495,6 +495,9 @@ function get_compound_name(?string $username) : string
 }
 
 
+/**
+ * Get the cookie path.
+ */
 function get_cookie_path()
 {
   global $cookie_path_override, $server;
@@ -509,7 +512,7 @@ function get_cookie_path()
     $cookie_path = $server['REQUEST_URI'] ?? $server['PHP_SELF'];
     // Remove any query string and fragment first. They can contain slashes which
     // would otherwise be mistaken for the end of the path.
-    $cookie_path = preg_replace('/[?#].*$/s', '', $cookie_path); 
+    $cookie_path = preg_replace('/[?#].*$/s', '', $cookie_path);
     // Strip off everything after the last '/'
     $cookie_path = preg_replace('/[^\/]*$/', '', $cookie_path);
     // Some cases have been observed of the cookie path being set to, for example,
@@ -636,6 +639,10 @@ function url_validate_remote(string $url): ?string
 }
 
 
+/**
+ * Determine whether the site's scheme is HTTPS.  Note that this cannot be relied on as the server variables can be
+ * spoofed by the client.
+ */
 function is_https() : bool
 {
   global $server;
@@ -850,7 +857,9 @@ function remove_query_parameter(string $location, string $name) : string
 }
 
 
-// Adds the site parameter in the query string if necessary
+/**
+ * Add the site parameter in the query string if running in multisite mode.
+ */
 function multisite(string $location) : string
 {
   global $multisite, $site;
@@ -865,8 +874,10 @@ function multisite(string $location) : string
 }
 
 
-// Add a version parameter to a filename in order to force the use of the new
-// file instead of the cached version
+/**
+ * Add the modification time as a version parameter to a filename in order to force the use of the new file
+ * instead of the cached version.
+ */
 function add_version(string $filename) : string
 {
   $url_path = parse_url($filename, PHP_URL_PATH);
@@ -1455,7 +1466,7 @@ function fit_to_booking_day(int $t, bool $back=true) : int
  * @return string
  * @throws \Exception
  */
-function get_duration_string(int $start_time, int $end_time, int $area_id, ?string $lang=null) : string
+function get_interval_string(int $start_time, int $end_time, int $area_id, ?string $lang=null) : string
 {
   static $area_details = [];
 
@@ -1487,12 +1498,12 @@ function get_duration_string(int $start_time, int $end_time, int $area_id, ?stri
     }
   }
 
-  return get_duration_string_times($start_time, $end_time, $lang, $area_details[$area_id]['timezone']);
+  return get_interval_string_times($start_time, $end_time, $lang, $area_details[$area_id]['timezone']);
 }
 
 
 /**
- * Get a time duration as a string, for example "2 hours" or "1 jour".
+ * Get the duration of a "times mode" interval as a string, for example "2 hours" or "1 jour".
  *
  * @param int $start_time A Unix timestamp
  * @param int $end_time A Unix timestamp
@@ -1503,7 +1514,7 @@ function get_duration_string(int $start_time, int $end_time, int $area_id, ?stri
  * example, if the duration is 24 hours and `$max_unit` is set to 'hours' the result will be 24 hours rather than 1 day.
  * @return string
  */
-function get_duration_string_times(int $start_time, int $end_time, ?string $lang=null, ?string $tzid=null, string $max_unit='weeks') : string
+function get_interval_string_times(int $start_time, int $end_time, ?string $lang=null, ?string $tzid=null, string $max_unit='weeks') : string
 {
   // TODO: 'years' are not proper years; they are periods of 52 weeks.  Remove them?
   global $timezone;
