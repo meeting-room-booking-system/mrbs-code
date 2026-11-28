@@ -514,8 +514,7 @@ function get_field_rooms($value, bool $disabled=false) : FieldSelect
         'data-max_duration_enabled'     => ($area_details[$a]->max_duration_enabled) ? 1 : 0,
         'data-max_duration_secs'        => $area_details[$a]->max_duration_secs,
         'data-max_duration_periods'     => $area_details[$a]->max_duration_periods,
-        'data-max_duration_qty'         => $max_duration['value'],
-        'data-max_duration_units'       => $max_duration['units'],
+        'data-max_duration_string'      => $area_details[$a]->max_duration_string,
         'data-timezone'                 => $area_details[$a]->timezone
       ));
     $field->addElement($select);
