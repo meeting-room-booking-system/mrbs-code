@@ -1169,13 +1169,6 @@ function adjustSlotSelectors()
   $('#end_seconds' + currentArea).find('option').each(function(i) {
 
     const thisValue = parseInt($(this).val(), 10);
-    const nPeriods = areaConfig('n_periods');
-    const maxDurationEnabled = areaConfig('max_duration_enabled');
-    const maxDurationSecs = areaConfig('max_duration_secs');
-    const maxDurationPeriods = areaConfig('max_duration_periods');
-    const maxDurationString = areaConfig('max_duration_string');
-    const secondsPerDay = <?php echo SECONDS_PER_DAY ?>;
-    let duration, maxDuration;
 
     <?php
     // If the user is not a booking admin, then limit the end slots to the maximum duration if that is enabled and
@@ -1185,6 +1178,14 @@ function adjustSlotSelectors()
     {
       const exemptTypes = <?php echo json_encode($exempt_types) ?>;
       const type = $('#type').val();
+      const maxDurationEnabled = areaConfig('max_duration_enabled');
+      const maxDurationSecs = areaConfig('max_duration_secs');
+      const maxDurationPeriods = areaConfig('max_duration_periods');
+      const maxDurationString = areaConfig('max_duration_string');
+      const nPeriods = areaConfig('n_periods');
+      const secondsPerDay = <?php echo SECONDS_PER_DAY ?>;
+      let duration, maxDuration;
+
       if (maxDurationEnabled &&
           ((enablePeriods && (exemptTypes.max_duration_periods.indexOf(type) === -1)) ||
            (!enablePeriods && (exemptTypes.max_duration_secs.indexOf(type) === -1))) )
