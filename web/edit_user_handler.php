@@ -270,7 +270,7 @@ elseif (isset($update_button))
     $user->save();
   }
   else
-    {
+  {
     $query_string_parts = $errors;
     $query_string_parts['action'] = (isset($user->id)) ? 'edit' : 'add';
     // Add the form parameters to the query string so that the user doesn't have to
