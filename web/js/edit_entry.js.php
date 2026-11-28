@@ -1198,12 +1198,13 @@ function adjustSlotSelectors()
         {
           duration = duration/60 + 1;  <?php // because of the way periods work ?>
           duration += dateDifference * nPeriods;
+          maxDuration = maxDurationPeriods;
         }
         else
         {
           duration += dateDifference * secondsPerDay;
+          maxDuration = maxDurationSecs;
         }
-        maxDuration = (enablePeriods) ? maxDurationPeriods : maxDurationSecs;
 
         if (duration > maxDuration)
         {
