@@ -267,6 +267,11 @@ elseif (isset($update_button))
 
   if (empty($errors))
   {
+    // Hash the password if it's a new user or if the password has changed
+    if (!isset($user->id) || (isset($user->password0) && ($user->password0 !== '')))
+    {
+      $user->password_hash = password_hash($user->password0, PASSWORD_DEFAULT);
+    }
     $user->save();
   }
   else
