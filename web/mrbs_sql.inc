@@ -740,7 +740,6 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
     elseif ((empty($exempt_types['max_duration_secs']) || !in_array($booking['type'], $exempt_types['max_duration_secs'])) &&
             ($booking['end_time'] - $booking['start_time'] > $max_duration_secs))
     {
-      $max_duration = to_time_string($max_duration_secs);
       $tag = (empty($exempt_types['max_duration_secs'])) ? 'max_booking_duration' : 'max_booking_duration_type';
       $duration = get_duration_string_times($max_duration_secs);
       $violations[] = get_vocab($tag, ['duration' => $duration, 'type' => get_type_vocab($booking['type'])]);

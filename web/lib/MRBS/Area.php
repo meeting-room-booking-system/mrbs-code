@@ -179,6 +179,17 @@ class Area extends Location
       $row['private_override'] = 'private';
     }
 
+    // An extra field which gets used by JavaScript
+    if (empty($row['enable_periods']))
+    {
+      $row['max_duration_string'] = get_duration_string_times($row['max_duration_secs']);
+    }
+    else
+    {
+      $row['max_duration_string'] = get_vocab('duration_periods', $row['max_duration_periods']);
+    }
+
+
     return $row;
   }
 
