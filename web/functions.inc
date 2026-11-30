@@ -22,6 +22,8 @@ require_once "mrbs_sql.inc";
 /**
  * A wrapper for Language::getVocab() to avoid (a) having to replace
  * get_vocab() everywhere, and (b) having to use the long method call.
+ *
+ * @see Language::getVocab()
  */
 function get_vocab(string $tag, ...$values) : string
 {
@@ -32,6 +34,8 @@ function get_vocab(string $tag, ...$values) : string
 /**
  * A wrapper for Language::getVocab() to avoid (a) having to replace
  * get_vocab() everywhere, and (b) having to use the long method call.
+ *
+ * @see Language::getVocab()
  */
 function get_mail_vocab(string $tag, ...$values) : string
 {
@@ -1466,7 +1470,7 @@ function fit_to_booking_day(int $t, bool $back=true) : int
  * @return string
  * @throws \Exception
  */
-function get_duration_string(int $start_time, int $end_time, int $area_id, ?string $lang=null) : string
+function get_interval_string(int $start_time, int $end_time, int $area_id, ?string $lang=null) : string
 {
   static $area_details = [];
 
@@ -1498,23 +1502,24 @@ function get_duration_string(int $start_time, int $end_time, int $area_id, ?stri
     }
   }
 
-  return get_duration_string_times($start_time, $end_time, $lang, $area_details[$area_id]['timezone']);
+  return get_interval_string_times($start_time, $end_time, $lang, $area_details[$area_id]['timezone']);
 }
 
 
 /**
- * Get a time duration as a string, for example "2 hours" or "1 jour".
+ * Get the duration of a "times mode" interval as a string, for example "2 hours" or "1 jour".
  *
  * @param int $start_time A Unix timestamp
  * @param int $end_time A Unix timestamp
  * @param string|null $lang The language to use for the result. If NULL, the current setting for browser output is used.
  * @param string|null $tzid The timezone that the start and end times are in. If NULL, the timezone for the current area
  * is used.
- * @param null|'seconds'|'minutes'|'hours'|'days'|'weeks'|'years' $max_unit The maximum unit of time to use for the duration. For
- * example, if the duration is 24 hours and `$max_unit` is set to 'hours' the result will be 24 hours rather than 1 day.
+ * @param null|'seconds'|'minutes'|'hours'|'days'|'weeks'|'years' $max_unit The maximum unit of time to use for the
+ * duration. For example, if the duration is 24 hours and `$max_unit` is set to 'hours' the result will be 24 hours
+ * rather than 1 day.
  * @return string
  */
-function get_duration_string_times(int $start_time, int $end_time, ?string $lang=null, ?string $tzid=null, string $max_unit='weeks') : string
+function get_interval_string_times(int $start_time, int $end_time, ?string $lang=null, ?string $tzid=null, string $max_unit='weeks') : string
 {
   // TODO: 'years' are not proper years; they are periods of 52 weeks.  Remove them?
   global $timezone;
@@ -1527,10 +1532,28 @@ function get_duration_string_times(int $start_time, int $end_time, ?string $lang
   // For example, 12 noon to 12 noon crossing a DST boundary is 24 hours.
   $duration -= cross_dst($start_time, $end_time, $tzid);
 
-  list('value' => $value, 'units' => $units) = to_time_string_canonical($duration, $max_unit);
+  return get_duration_string_times($duration, $lang, $max_unit);
+}
+
+
+/**
+ * Turn a number of seconds into a duration string expressed as the largest unit of time that has a value greater
+ * than 1, expressed in the required language.  The number of seconds is a single value, not an interval, and therefore
+ * no account of DST changes can be made.
+ *
+ * @param string|null $lang The language to use for the result. If NULL, the current setting for browser output is used.
+ * @param null|'seconds'|'minutes'|'hours'|'days'|'weeks'|'years' $max_unit The maximum unit of time to use for the
+ * duration. For example, if the duration is 24 hours and `$max_unit` is set to 'hours' the result will be 24 hours
+ * rather than 1 day.
+ */
+function get_duration_string_times(int $seconds, ?string $lang=null, string $max_unit='weeks') : string
+{
+  $lang = $lang ?? Language::getInstance()->getWebLang();
+  list('value' => $value, 'units' => $units) = to_time_string_canonical($seconds, $max_unit);
 
   return Language::getInstance()->getVocab("duration_$units", $lang, false, $value);
 }
+
 
 // Escape a PHP variable for use in HTML
 function escape_html($value)

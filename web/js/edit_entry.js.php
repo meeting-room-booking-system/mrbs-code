@@ -126,28 +126,46 @@ const changeRepTypeDetails = function changeRepTypeDetails() {
 ?>
 const changeRepIntervalUnits = function changeRepIntervalUnits() {
   const repType = parseInt($('input[name="rep_type"]:checked').val(), 10);
-  const repInterval = parseInt($('input[name="rep_interval"]').val(), 10);
   const units = $('#interval_units');
-  let text;
-  switch (repType)
+
+  if (repType !== <?php echo RepeatRule::NONE ?>)
   {
-    case <?php echo RepeatRule::DAILY ?>:
-      text = (repInterval === 1) ? '<?php echo get_js_vocab('day') ?>' : '<?php echo get_js_vocab('days') ?>';
-      break;
-    case <?php echo RepeatRule::WEEKLY ?>:
-      text = (repInterval === 1) ? '<?php echo get_js_vocab('week') ?>' : '<?php echo get_js_vocab('weeks') ?>';
-      break;
-    case <?php echo RepeatRule::MONTHLY ?>:
-      text = (repInterval === 1) ? '<?php echo get_js_vocab('month') ?>' : '<?php echo get_js_vocab('months') ?>';
-      break;
-    case <?php echo RepeatRule::YEARLY ?>:
-      text = (repInterval === 1) ? '<?php echo get_js_vocab('year') ?>' : '<?php echo get_js_vocab('years') ?>';
-      break;
-    default:
-      text = units.text();
-      break;
+    const repInterval = parseInt($('input[name="rep_interval"]').val(), 10);
+    const pluralStrings = {};
+    <?php
+    // We have to use getWebLang() rather than args.langs, because the languages in args.lang are not guaranteed to have
+    // an associated vocab file in the lang directory.
+    $lang = Language::getInstance()->getWebLang();
+    echo "const lang = '" . escape_js($lang) . "';\n";
+    foreach (['days', 'weeks', 'months', 'years'] as $units) {
+      $pattern = Language::getInstance()->getVocab("units_$units", $lang, true);
+      $plural_strings = MessageFormatterHelper::getPluralStrings($pattern);
+      // No need to escape $plural_strings for JavaScript because json_encode() will do it for us.
+      echo "pluralStrings.$units = " . json_encode($plural_strings) . ";\n";
+    }
+    ?>
+    let key;
+
+    switch (repType)
+    {
+      case <?php echo RepeatRule::DAILY ?>:
+        key = 'days';
+        break;
+      case <?php echo RepeatRule::WEEKLY ?>:
+        key = 'weeks';
+        break;
+      case <?php echo RepeatRule::MONTHLY ?>:
+        key = 'months';
+        break;
+      case <?php echo RepeatRule::YEARLY ?>:
+        key = 'years';
+        break;
+      default:
+        console.warn("Unknown repeat type: " + repType);
+        break;
+    }
+    units.text((key === undefined) ? '' : pluralString(pluralStrings[key], repInterval, lang));
   }
-  units.text(text);
 
   units.parent().toggle(repType !== <?php echo RepeatRule::NONE ?>);
 };
@@ -157,9 +175,17 @@ const changeRepIntervalUnits = function changeRepIntervalUnits() {
 // by default the current area
 const areaConfig = function areaConfig(property, areaId) {
 
-  const properties = ['enable_periods', 'n_periods', 'default_duration', 'max_duration_enabled',
-    'max_duration_secs', 'max_duration_periods', 'max_duration_qty',
-    'max_duration_units', 'timezone'];
+  const properties = [
+    'enable_periods',
+    'n_periods',
+    'default_duration',
+    'max_duration_enabled',
+    'max_duration_secs',
+    'max_duration_periods',
+    'max_duration_string',
+    'timezone'
+  ];
+
   let i, p, room;
 
   if ($.inArray(property, properties) < 0)
@@ -1143,22 +1169,26 @@ function adjustSlotSelectors()
   $('#end_seconds' + currentArea).find('option').each(function(i) {
 
     const thisValue = parseInt($(this).val(), 10);
-    const nPeriods = areaConfig('n_periods');
-    const maxDurationEnabled = areaConfig('max_duration_enabled');
-    const maxDurationSecs = areaConfig('max_duration_secs');
-    const maxDurationPeriods = areaConfig('max_duration_periods');
-    const maxDurationQty = areaConfig('max_duration_qty');
-    const maxDurationUnits = areaConfig('max_duration_units');
-    const secondsPerDay      = <?php echo SECONDS_PER_DAY ?>;
-    let duration, maxDuration;
 
     <?php
-    // Limit the end slots to the maximum duration if that is enabled, if the
-    // user is not a booking admin
+    // If the user is not a booking admin, then limit the end slots to the maximum duration if that is enabled and
+    // the type is not exempt.
     ?>
     if (!isBookAdmin)
     {
-      if (maxDurationEnabled)
+      const exemptTypes = <?php echo json_encode($exempt_types) ?>;
+      const type = $('#type').val();
+      const maxDurationEnabled = areaConfig('max_duration_enabled');
+      const maxDurationSecs = areaConfig('max_duration_secs');
+      const maxDurationPeriods = areaConfig('max_duration_periods');
+      const maxDurationString = areaConfig('max_duration_string');
+      const nPeriods = areaConfig('n_periods');
+      const secondsPerDay = <?php echo SECONDS_PER_DAY ?>;
+      let duration, maxDuration;
+
+      if (maxDurationEnabled &&
+          ((enablePeriods && (exemptTypes.max_duration_periods.indexOf(type) === -1)) ||
+           (!enablePeriods && (exemptTypes.max_duration_secs.indexOf(type) === -1))) )
       {
         <?php
         // Calculate the duration in periods or seconds
@@ -1168,27 +1198,33 @@ function adjustSlotSelectors()
         {
           duration = duration/60 + 1;  <?php // because of the way periods work ?>
           duration += dateDifference * nPeriods;
+          maxDuration = maxDurationPeriods;
         }
         else
         {
           duration += dateDifference * secondsPerDay;
+          maxDuration = maxDurationSecs;
         }
-        maxDuration = (enablePeriods) ? maxDurationPeriods : maxDurationSecs;
+
         if (duration > maxDuration)
         {
           if (i === 0)
           {
+            let errorMessage;
             endSelect.append($(this).val(thisValue).text(nbsp));
-            let errorMessage = '<?php echo get_js_vocab("max_booking_duration") ?>' + nbsp;
-            if (enablePeriods)
+            if ((enablePeriods && exemptTypes.max_duration_periods.length) ||
+                (!enablePeriods && exemptTypes.max_duration_secs.length))
             {
-              errorMessage += maxDurationPeriods + nbsp;
-              errorMessage += (maxDurationPeriods > 1) ? vocab.periods.plural : vocab.periods.singular;
+              <?php // We don't need the admin booking types because we're not an admin ?>
+              const typeStrings = <?php echo json_encode(get_type_options(false)) ?>;
+              errorMessage = '<?php echo get_js_vocab("max_booking_duration_type") ?>';
+              errorMessage = errorMessage.replace('{type}', typeStrings[type]);
             }
             else
             {
-              errorMessage += maxDurationQty + nbsp + maxDurationUnits;
+              errorMessage = '<?php echo get_js_vocab("max_booking_duration") ?>';
             }
+            errorMessage = errorMessage.replace('{duration}', maxDurationString);
             $('#end_time_error').text(errorMessage);
           }
           else
@@ -1412,6 +1448,18 @@ $(document).on('page_ready', function() {
           updateSelectorData();
         });
 
+  <?php
+  // If there are types that are exempt from max_duration and the user is not a book admin, then we need to adjust the
+  // slot selectors when the type changes because the new type's exemption status may have changed.
+  if ((!empty($exempt_types['max_duration_periods']) || !empty($exempt_types['max_duration_secs'])) && !is_book_admin())
+  {
+    ?>
+    $('#type').on('change', function() {
+      adjustSlotSelectors();
+    });
+    <?php
+  }
+  ?>
 
   areaSelect
       .data('current', areaSelect.val())
