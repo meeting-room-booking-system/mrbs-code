@@ -4,6 +4,7 @@ namespace MRBS;
 
 require "defaultincludes.inc";
 
+use MRBS\Errors\Errors;
 use MRBS\Form\Form;
 
 
@@ -318,7 +319,7 @@ if (empty($area))
 // Lock the table while we update the area
 if (!db()->mutex_lock(_tbl(Area::TABLE_NAME)))
 {
-  fatal_error(get_vocab('failed_to_acquire'));
+  Errors::fatalError(get_vocab('failed_to_acquire'));
 }
 
 // Get the existing area
