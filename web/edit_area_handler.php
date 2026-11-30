@@ -148,8 +148,8 @@ function validate_form_data(Area &$area) : array
 {
   global $interval_types;
 
-  // Initialise the error array
-  $errors = [];
+// Initialise the error array, which is an array of any validation error messages that occur.
+$errors = [];
 
   // Check the name hasn't been used in another area
   $tmp_area = Area::getByName($area->area_name);
