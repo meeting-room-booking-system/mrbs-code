@@ -155,7 +155,7 @@ $errors = [];
   $tmp_area = Area::getByName($area->area_name);
   if (isset($tmp_area) && ($tmp_area->id != $area->id))
   {
-    $errors[] = 'invalid_area_name';
+    $errors[] = get_vocab('invalid_area_name');
   }
 
   // Clean up the address list replacing newlines by commas and removing duplicates
@@ -164,7 +164,7 @@ $errors = [];
   // Validate email addresses
   if (!validate_email_list($area->area_admin_email))
   {
-    $errors[] = 'invalid_email';
+    $errors[] = get_vocab('invalid_email');
   }
 
   // Check that the time formats are correct (hh:mm).  They should be, because
@@ -173,7 +173,7 @@ $errors = [];
   if (!preg_match(REGEX_HHMM, $area->start_first_slot) ||
       !preg_match(REGEX_HHMM, $area->start_last_slot))
   {
-    $errors[] = 'invalid_time_format';
+    $errors[] = get_vocab('invalid_time_format');
   }
   else
   {
@@ -265,7 +265,7 @@ $errors = [];
       // Avoid divide by zero errors
       if ($area->res_mins == 0)
       {
-        $errors[] = 'invalid_resolution';
+        $errors[] = get_vocab('invalid_resolution');
       }
       else
       {
@@ -287,7 +287,7 @@ $errors = [];
 
         if ($start_difference%$area->res_mins != 0)
         {
-          $errors[] = 'invalid_resolution';
+          $errors[] = get_vocab('invalid_resolution');
         }
 
         if (!$area->default_duration_all_day)
@@ -340,6 +340,7 @@ if (empty($errors))
 else
 {
   // Errors in the form data - go back to the form
+  // TODO: pass the errors back as session data, not in the query string?
   $query_string = "area=$area";
   foreach ($errors as $error)
   {
