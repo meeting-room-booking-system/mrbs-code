@@ -2,7 +2,6 @@
 declare(strict_types=1);
 namespace MRBS;
 
-use MRBS\DB\DBException;
 use MRBS\Errors\Errors;
 use MRBS\Form\ElementInputSubmit;
 use MRBS\Form\Form;
@@ -84,16 +83,11 @@ if ($type == "room")
   if (!empty($confirm))
   {
     // They have confirmed it already, so go blast!
-
-    // Acquire mutex.
-    if (!db()->mutex_lock(_tbl(Room::TABLE_NAME)))
-    {
-      Errors::fatalError(get_vocab("failed_to_acquire"));
-    }
-
-    db()->begin();
+    BookingLocks::beginTransaction(db());
     try
     {
+      BookingLocks::lockRooms(db(), [(int) $room]);
+
       // First take out all appointments for this room
       $sql = "DELETE FROM " . _tbl('entry') . " WHERE room_id=?";
       db()->command($sql, array($room));
@@ -104,7 +98,7 @@ if ($type == "room")
       // Now take out the room itself
       Room::deleteById($room);
     }
-    catch (DBException $e)
+    catch (\Throwable $e)
     {
       db()->rollback();
       db()->mutex_unlock(_tbl(Room::TABLE_NAME));
@@ -112,9 +106,6 @@ if ($type == "room")
     }
 
     db()->commit();
-
-    // Unlock the table
-    db()->mutex_unlock(_tbl(Room::TABLE_NAME));
 
     // Go back to the admin page
     location_header("admin.php?area=$area");
