@@ -108,9 +108,14 @@ if (in_array($page, [
   // When constructing the DataTables download we want to include the following:
   //    DataTables styling framework
   //    DataTables package
-  //    Buttons, and all sub-options
-  //    ColReorder
-  //    FixedColumns
+  //    EXTENSIONS
+  //      Buttons, and all sub-options
+  //      ColReorder
+  //      FixedColumns
+  //    EXTERNAL LIBRARIES
+  //      JSZip
+  //      pdfmake
+
   echo script_html(($debug) ? 'jquery/datatables/datatables.js' : 'jquery/datatables/datatables.min.js', true);
   echo script_html('jquery/datatables/plugins.js', true);
   echo script_html("js/datatables.js.php?$query_string", true);
