@@ -2,11 +2,11 @@
 
 ## NEWS update requirements
 
-When updating the NEWS file, follow the existing project convention rather than writing a modern release summary.
+When updating `NEWS.md`, follow the existing project convention rather than writing a modern release summary.
 
 ### Purpose
 
-NEWS is effectively a curated, de-duped recreation of the git history for a release. It is not a marketing changelog and not a condensed feature list.
+`NEWS.md` is effectively a curated, de-duped recreation of the git history for a release. It is not a marketing changelog and not a condensed feature list.
 
 - One bullet point per significant change.
 - Minor cleanup, refactoring, comment-only edits, and other non-user-visible commits are usually omitted.
@@ -16,15 +16,16 @@ NEWS is effectively a curated, de-duped recreation of the git history for a rele
 
 ### Format
 
-Use the exact style already used in the file:
+Use the Markdown style already used in `NEWS.md`:
 
-- Header line: `Version x.y.z (Day DDth Month YYYY):`
-- Follow the legend at the top of NEWS:
-  - `[+]` Added feature
-  - `[*]` Improved/changed feature
-  - `[-]` Bug fixed (we hope)
-- Keep each bullet on a single logical item in the same format as neighbouring entries.
-- Wrap long lines in the same visual style used by existing entries, with continuation lines aligned to the bullet indentation.
+- Start the file with the `# MRBS NEWS` heading and the three-item legend.
+- Use a `## Version x.y.z (Day DDth Month YYYY):` heading for each release.
+- Format each entry as a Markdown list item, with the change marker bolded:
+  - `- **[+]**` Added feature
+  - `- **[*]**` Improved/changed feature
+  - `- **[-]**` Bug fixed (we hope)
+- Keep each list item to one logical change in the same format as neighbouring entries.
+- Wrap long lines in the same visual style used by existing entries, with continuation lines indented two spaces.
 
 ### Examples of expected behaviour
 
@@ -48,11 +49,11 @@ Use the git history and the developer-provided release notes as the source of tr
 
 Commit messages may follow the GitHub convention: the first line is a title, and any following lines are details, often as bullets after a blank line. Not every commit will use this format, so handle both forms:
 
-- Use the title as the basis for the NEWS bullet, rewritten into the NEWS style above if needed (e.g. `Fix LDAP injection in group filter` becomes `Fix LDAP injection ...`).
+- Use the title as the basis for the NEWS.md list item, rewritten into the NEWS style above if needed (e.g. `Fix LDAP injection in group filter` becomes `Fix LDAP injection ...`).
 - If the body has bullets, each bullet describing a distinct user-visible change becomes its own NEWS bullet, and bullets that are only internal detail are omitted.
 - If a commit has no body, use the title alone.
 - Keep any reporter credit and advisory or issue IDs given in the commit message, as they are part of the NEWS entry.
-- Write each NEWS bullet as a complete, readable sentence fragment that a site administrator can understand without seeing the commit. Do not paste raw commit text, such as stray line breaks, bullet markers or internal file names, into NEWS.
+- Write each NEWS.md list item as a complete, readable sentence fragment that a site administrator can understand without seeing the commit. Do not paste raw commit text, such as stray line breaks, bullet markers or internal file names, into NEWS.md.
 
 ## Release process
 
@@ -60,11 +61,11 @@ Releases are made from `main`, using the release tools in the `mrbs-tools` repos
 
 1. Merge the release changes into `main`.
 2. Commit the `web/version_num.inc` change on its own first, so that the version bump is a separate commit.
-3. Update NEWS for the release, following the NEWS guidance above.
+3. Update NEWS.md for the release, following the NEWS guidance above.
 4. Rebuild `ChangeLog` from git, using the `mrbs_git_cl` script in `mrbs-tools/changelog/` (run from the root of this repository). Do not hand-edit it.
-5. Commit NEWS and `ChangeLog` together.
+5. Commit NEWS.md and `ChangeLog` together.
 6. Tag with `tagrelease.pl X.Y.Z` from `mrbs-tools`. This creates a signed tag and lists the outgoing commits.
 7. Push `main` and the new tag to `origin` together.
-8. Prepare a release note for the GitHub release and present it for review before publishing. Follow the style of previous releases (see `gh release view vX.Y.Z`), using GitHub's richer markdown (headings, bold upgrade notes, bullet lists) rather than the plain-text layout of NEWS. Include any upgrade notes, security fixes with GHSA IDs and reporter credit, changes and bug fixes, then the closing "See NEWS or ChangeLog in the release for more details." and sign-off.
+8. Prepare a release note for the GitHub release and present it for review before publishing. Follow the style of previous releases (see `gh release view vX.Y.Z`), using GitHub's richer markdown (headings, bold upgrade notes, bullet lists). Include any upgrade notes, security fixes with GHSA IDs and reporter credit, changes and bug fixes, then the closing "See NEWS.md or ChangeLog in the release for more details." and sign-off.
 
 Never commit without GPG signing; if signing fails, ask the user to unlock their key.
