@@ -52,17 +52,10 @@ class Language
     'de-DE' => 'de',  // No 'de' file is provided
     'es-ES' => 'es',  // No 'es' file is provided
     'fr-FR' => 'fr',  // No 'fr' file is provided
-    'Ganda' => 'lg',
     'it-IT' => 'it',  // No 'it' file is provided
-    'nl-NN' => 'nl',  // No 'nl' file is provided
-    'no-NB' => 'nb',  // Naming wrong
-    'no-NO' => 'nn',  // Naming wrong
+    'nl-NL' => 'nl',  // No 'nl' file is provided
     'pt-PT' => 'pt',  // No 'pt' file is provided
-    'snd' => 'sd',    // Naming wrong
-    'sr-SP' => 'sr-Latn',  // Naming wrong
     'sv-SE' => 'sv',  // No 'sv' file is provided
-    'uz-CR' => 'uz-Cyrl',  // Naming wrong
-    'zh-HANT' => 'zh-Hant'  // Naming wrong
   ];
 
   /**
