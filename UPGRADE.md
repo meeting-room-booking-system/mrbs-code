@@ -14,7 +14,8 @@ It is a sensible precaution to take a backup of your database before the upgrade
 
 MRBS database upgrades are in general not backwards compatible, ie you won't be able to run an older version of MRBS against a later version of the database. You may therefore choose to make a copy of the database for test purposes and check that the upgrade process works before performing the upgrade on your production database.
 
-See the advice in `INSTALL` about potentially creating a fresh `config.inc.php` when you upgrade MRBS, especially for a major version change.
+See [INSTALL.md](INSTALL.md) for advice about creating a fresh `config.inc.php`
+when upgrading MRBS, especially for a major version change.
 
 
 ## Upgrading to MRBS 1.13.0

@@ -13,7 +13,7 @@ WebCalendar and MRBS - WC is for individuals, MRBS is for meeting rooms.
 
 ## To Use
 
-See the [INSTALL](INSTALL) file for installation instructions.
+See [INSTALL.md](INSTALL.md) for installation instructions.
 
 Once it's installed try going to `http://yourhost/mrbs/`.
 
@@ -24,8 +24,8 @@ need to login using the credentials you've just specified.
 Once you have logged in as an administrator you can click on "Rooms" and
 create first an "Area", and then a "Room" within that area.
 
-There are other ways to configure authentication in MRBS, see the
-[AUTHENTICATION](AUTHENTICATION) file for a more complete description.
+There are other ways to configure authentication in MRBS; see
+[AUTHENTICATION.md](AUTHENTICATION.md) for a more complete description.
 
 It should be pretty easy to adjust it to your corporate colours - you can
 modify the themes under `Themes` or (preferably) copy an existing theme
@@ -35,7 +35,7 @@ See [LICENSE](LICENSE) for licensing info.
 
 See [NEWS.md](NEWS.md) for a history of changes.
 
-See [AUTHENTICATION](AUTHENTICATION) for information about user authentication/passwords.
+See [AUTHENTICATION.md](AUTHENTICATION.md) for information about user authentication/passwords.
 
 ## Requirements
 
@@ -50,4 +50,5 @@ See [AUTHENTICATION](AUTHENTICATION) for information about user authentication/p
 - PHP module connection to the server (also called SAPI) if you want to use any
 	of the basic HTTP authentication schemes provided.
 
-If you are considering porting MRBS to another database, see [README.sqlapi](README.sqlapi).
+If you are considering porting MRBS to another database, see
+[README.sqlapi.md](README.sqlapi.md).
