@@ -33,7 +33,7 @@ to a new directory and modify the new theme.
 
 See [LICENSE](LICENSE) for licensing info.
 
-See [NEWS](NEWS) for a history of changes.
+See [NEWS.md](NEWS.md) for a history of changes.
 
 See [AUTHENTICATION](AUTHENTICATION) for information about user authentication/passwords.
 
