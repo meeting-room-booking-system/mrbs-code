@@ -73,7 +73,7 @@ $logger_settings['stream']['console'] = false;
 // the right timezone it is included here.
 //
 // When upgrading an existing installation, this should be set to the
-// timezone the web server runs in.  See the INSTALL document for more information.
+// timezone the web server runs in.  See INSTALL.md for more information.
 //
 // A list of valid timezones can be found at http://php.net/manual/timezones.php
 // The following line must be uncommented by removing the '//' at the beginning
@@ -1087,7 +1087,7 @@ $report_presentation_field_order = array();
 
 
 /***********************************************
- * Authentication settings - read AUTHENTICATION
+ * Authentication settings - read AUTHENTICATION.md
  ***********************************************/
 
 // NOTE: if you are using the 'joomla', 'saml' or 'wordpress' authentication type,
@@ -1442,7 +1442,7 @@ $ldap_debug = false;
 $ldap_debug_attributes = false;
 
 // 'auth_imap' configuration settings
-// See AUTHENTICATION for details of how check against multiple servers
+// See AUTHENTICATION.md for details of how check against multiple servers
 // Where is the IMAP server
 $imap_host = "imap-server-name";
 // The IMAP server port
@@ -1466,7 +1466,7 @@ $auth["imap_php"]["hostname"] = "localhost";
 //$auth['imap_php']['user_domain'] = 'example.com';
 
 // 'auth_pop3' configuration settings
-// See AUTHENTICATION for details of how check against multiple servers
+// See AUTHENTICATION.md for details of how check against multiple servers
 // Where is the POP3 server
 $pop3_host = "pop3-server-name";
 // The POP3 server port

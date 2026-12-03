@@ -19,7 +19,7 @@ use function MRBS\auth;
  *     $auth['admin'][] = 'nt_username1';
  *     $auth['admin'][] = 'nt_username2';
  *
- * See AUTHENTICATION for more information.
+ * See AUTHENTICATION.md for more information.
  */
 class SessionNt extends Session
 {
