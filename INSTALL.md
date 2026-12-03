@@ -2,7 +2,7 @@
 
 ## Requirements
 
-MRBS works with MySQL 5.5.3 and above or PostgreSQL 8.2 and above. MySQL 5.7.5
+MRBS works with MySQL 5.5.3 and above or PostgreSQL 9.6 and above. MySQL 5.7.5
 and above, or MariaDB 10.0.2 and above, are recommended because they support
 multiple locks. This allows MRBS to use a custom database session handler,
 which is more secure than the standard file-based handler, easier to configure
@@ -155,11 +155,11 @@ the comments at the top of the scripts before using them.
 
 ## Adding extra columns to the database tables
 
-It is possible to add extra columns to the entry, repeat, room and users
+It is possible to add extra columns to the entry, repeat, room and user
 tables, if you need to hold extra information about bookings, rooms and users.
 For example you might want to add a column in the room table to record whether
 or not a room has a coffee machine and you might want to record the phone
-numbers of users. (Note that the users table is only used if you are using
+numbers of users. (Note that the users_db table is only used if you are using
 the 'db' authentication scheme).   Similarly you might want to add a field
 to the entry and repeat tables to record the number of participants for
 a meeting.
@@ -196,7 +196,7 @@ smallint instead of a boolean in PostgreSQL.]
 
 Text descriptions are set in the config file using the $vocab_override variable
 using the appropriate language(s) and with the tag room.column_name,
-eg room.coffee_machine, or users.phone enabling translations to be provided.
+eg room.coffee_machine, or user.phone enabling translations to be provided.
 If not present, the column name will be used for labels etc.  If you are adding
 columns to the entry and repeat tables then you only need to add the
 entry.column_name tags:  you don't need to add a repeat.column_name tag.
@@ -288,30 +288,30 @@ are only visible to yourself and the administrators.   For example:
 
 ```php
 $is_private_field['entry.refreshments'] = true;
-$is_private_field['users.tel'] = true;
+$is_private_field['user.tel'] = true;
 ```
 
 would prevent the details of your refreshments being visible to other
 users - provided that private bookings are enabled.   See the section
 on private bookings in systemdefaults.inc.php for more information.
-Note that private fields are only supported in the entry and users tables.
+Note that private fields are only supported in the entry and user tables.
 
 #### Input validation
 
 You can also enter regular expressions for validating text field input using
 the pattern attribute.  At the moment this is limited to custom fields in the
-users table.  For example the following could be used to ensure a valid US ZIP
+user table.  For example the following could be used to ensure a valid US ZIP
 code (you might want to have a better regex - this is just for illustration):
 
 ```php
-$pattern['users.zip_code'] = "^[0-9]{5}(?:-[0-9]{4})?$";
+$pattern['user.zip_code'] = "^[0-9]{5}(?:-[0-9]{4})?$";
 ```
 
 You would probably also want to enter a custom error message by using
 $vocab_override, with the tag consisting of "table.field.oninvalid" eg
 
 ```php
-$vocab_override['users.zip_code.oninvalid']['en'] = "Please enter a valid " .
+$vocab_override['user.zip_code.oninvalid']['en'] = "Please enter a valid " .
   "ZIP code, eg '12345' or '12345-6789'";
 ```
 
