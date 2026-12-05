@@ -463,15 +463,17 @@ class Language
       return escape_html($tag);
     }
 
+    $string = $vocab[$locale][$tag];
+
     if ($raw)
     {
-      return $vocab[$locale][$tag];
+      return $string;
     }
 
     // If the vocab string looks like an intl MessageFormatter pattern, use MessageFormatter to format it.
-    if (preg_match('/{.*}/', $vocab[$locale][$tag]))
+    if (preg_match('/{.*}/', $string))
     {
-      $message_formatter = new \MessageFormatter($locale, $vocab[$locale][$tag]);
+      $message_formatter = new \MessageFormatter($locale, $string);
       // If the first value is an array (eg because we're using named variables), use it as the values array for the
       // message formatter.
       return $message_formatter->format(((count($values) > 0) && is_array($values[0])) ? $values[0] : $values);
@@ -484,13 +486,18 @@ class Language
       // We assume that the named variables are in the same order as the placeholders in the vocab string.
       if ((count($values) > 0) && is_array($values[0]))
       {
+        if (is_assoc($values[0]))
+        {
+          $message = "'$string' should now use MessageFormatter patterns instead of sprintf() formats";
+          trigger_error($message, E_USER_DEPRECATED);
+        }
         $values = array_values($values[0]);
       }
-      return sprintf($vocab[$locale][$tag], ...$values);
+      return sprintf($string, ...$values);
     }
 
     // Otherwise, return the vocab string as-is.
-    return $vocab[$locale][$tag];
+    return $string;
   }
 
 
