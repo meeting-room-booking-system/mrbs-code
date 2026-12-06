@@ -2647,11 +2647,31 @@ function update_participants(int $old_id, int $new_id) : bool
 }
 
 
-
-// Makes bookings
-//    $bookings     an array of bookings
-//    $id           the id of the current booking when editing an existing entry
-function mrbsMakeBookings(array $bookings, ?int $id=null, bool $just_check=false, bool $skip=false, ?int $original_room_id=null, bool $send_mail=false, bool $edit_series=false)
+/**
+ * Make bookings.
+ *
+ * @param array $bookings An array of bookings, differing only by room_id.
+ * @param int|null $id The id of the current booking when editing an existing entry.
+ * @param bool $just_check If TRUE, then don't commit the bookings to the database.
+ * @param bool $skip If TRUE, then skip past existing bookings.
+ * @param int|null $original_room_id If editing an existing booking, its original room id.
+ * @param bool $send_mail Whether to send an email notification when the bookings have been made.
+ * @param bool $edit_series Whether the entire series is being edited (if applicable), or just an individual entry.
+ *
+ * @return array{valid_booking: bool, conflicts: array, violations: array, new_details: array, slots: int} `conflicts`
+ * is a list of scheduling conflicts (HTML escaped); `violations` is a list of policy violations (they won't have been
+ * HTML-escaped).
+ * @throws \DateInvalidTimeZoneException
+ */
+function mrbsMakeBookings(
+  array $bookings,
+  ?int $id=null,
+  bool $just_check=false,
+  bool $skip=false,
+  ?int $original_room_id=null,
+  bool $send_mail=false,
+  bool $edit_series=false
+) : array
 {
   global $max_rep_entrys, $enable_periods, $resolution, $mail_settings;
   global $auth;
