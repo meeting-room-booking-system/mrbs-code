@@ -920,6 +920,7 @@ else
     echo "<ul>\n";
     foreach ($result['conflicts'] as $conflict)
     {
+      // Conflicts will already have been HTML-escaped
       echo "<li>$conflict</li>\n";
     }
     echo "</ul>\n";
