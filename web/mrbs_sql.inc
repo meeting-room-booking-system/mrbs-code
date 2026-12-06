@@ -631,10 +631,9 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       if (isset($room_details['invalid_types']) &&
           in_array($booking['type'], $room_details['invalid_types']))
       {
-        // TODO: is this the best place for the escape_html()?  Should it go closer to the output?
         $violations[] = get_vocab(
           'type_not_allowed',
-          ['type' => get_type_vocab($booking['type']), 'room' => escape_html($room_details['room_name'])]
+          ['type' => get_type_vocab($booking['type']), 'room' => $room_details['room_name']]
         );
       }
       // ... on this day

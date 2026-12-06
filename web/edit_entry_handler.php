@@ -908,7 +908,7 @@ else
     echo "<ul>\n";
     foreach ($result['violations']['errors'] as $rule)
     {
-      echo "<li>$rule</li>\n";
+      echo "<li>" . escape_html($rule) . "</li>\n";
     }
     echo "</ul>\n";
   }
