@@ -644,7 +644,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
         if ($overlap_date !== false)
         {
           $overlap_day = datetime_format(['pattern' => 'cccc'], $overlap_date->getTimestamp());
-          $violations[] = get_vocab('type_not_allowed_day', get_type_vocab($booking['type']), $overlap_day);
+          $violations[] = get_vocab(
+            'type_not_allowed_day',
+            ['type' => get_type_vocab($booking['type']), 'day' => $overlap_day]
+          );
         }
       }
     }
