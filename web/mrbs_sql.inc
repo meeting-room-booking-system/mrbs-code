@@ -656,8 +656,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $min_create_ahead = adjust_ahead_seconds($min_create_ahead_secs);
       if ($booking['start_time'] - $now < $min_create_ahead + cross_dst($now, $booking['start_time']))
       {
-        toTimeString($min_create_ahead, $units);
-        $violations[] = get_vocab('min_create_time_before', $min_create_ahead, $units);
+        $violations[] = get_vocab(
+          'min_create_time_before',
+          ['duration' => get_duration_string_times($min_create_ahead)]
+        );
       }
     }
 
