@@ -676,7 +676,6 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       // Test whether the booking is being made too early, compensating for DST transitions.
       if ($edge - $now > $max_create_ahead + cross_dst($now, $edge))
       {
-        toTimeString($max_create_ahead, $units);
         if (empty($exempt_types['max_create_ahead']))
         {
           $tag = ($measure_max_to_start_time) ? 'max_create_time_before_start' : 'max_create_time_before';
@@ -685,7 +684,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
         {
           $tag = ($measure_max_to_start_time) ? 'max_create_time_before_start_type' : 'max_create_time_before_type';
         }
-        $message = get_vocab($tag, $max_create_ahead, $units, get_type_vocab($booking['type']));
+        $message = get_vocab(
+          $tag,
+          ['duration' => get_duration_string_times($max_create_ahead), 'type' => get_type_vocab($booking['type'])]
+        );
         if (isset($booking_opens_message))
         {
           $message .= '. ' . $booking_opens_message . '.';
