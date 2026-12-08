@@ -453,12 +453,10 @@ function check_interval(string $interval_type, array $booking, ?int $ignore_entr
             ['duration' => get_duration_string_times($max_secs_per_interval_area[$interval_type])]
           );
         }
-        else
-        {
-          $max = $max_secs_per_interval_global[$interval_type];
-          toTimeString($max, $units);
-          return get_vocab("max_secs_per_{$interval_type}_global", $max, $units);
-        }
+        return get_vocab(
+          "max_secs_per_{$interval_type}_global",
+          ['duration' => get_duration_string_times($max_secs_per_interval_global[$interval_type])]
+        );
       }
     }
     else
