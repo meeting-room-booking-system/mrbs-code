@@ -297,11 +297,11 @@ $vocab["max_secs_per_week_global"]    = 'The maximum total length of bookings pe
 $vocab["max_secs_per_month_global"]   = 'The maximum total length of bookings per month per user across the whole system is %1$s %2$s';
 $vocab["max_secs_per_year_global"]    = 'The maximum total length of bookings per year per user across the whole system is %1$s %2$s';
 $vocab["max_secs_per_future_global"]  = 'The maximum total length of outstanding bookings per user across the whole system is %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'The maximum total length of bookings per day per user in this area is %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'The maximum total length of bookings per week per user in this area is %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'The maximum total length of bookings per month per user in this area is %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'The maximum total length of bookings per year per user in this area is %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'The maximum total length of outstanding bookings per user in this area is %1$s %2$s';
+$vocab["max_secs_per_day_area"]       = "The maximum total length of bookings per day per user in this area is {duration}";
+$vocab["max_secs_per_week_area"]      = "The maximum total length of bookings per week per user in this area is {duration}";
+$vocab["max_secs_per_month_area"]     = "The maximum total length of bookings per month per user in this area is {duration}";
+$vocab["max_secs_per_year_area"]      = "The maximum total length of bookings per year per user in this area is {duration}";
+$vocab["max_secs_per_future_area"]    = "The maximum total length of outstanding bookings per user in this area is {duration}";
 $vocab["skip_and_book"]           = "Skip and book";
 $vocab["skip_and_book_note"]      = "Carry on with the booking, skipping past the conflicting entries";
 

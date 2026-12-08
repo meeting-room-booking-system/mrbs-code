@@ -288,11 +288,11 @@ $vocab["max_secs_per_week_global"]    = 'De maximale totale lengte van boekingen
 $vocab["max_secs_per_month_global"]   = 'De maximale totale lengte van boekingen per maand per gebruiker in het hele systeem is %1$s %2$s';
 $vocab["max_secs_per_year_global"]    = 'De maximale totale lengte van boekingen per jaar per gebruiker in het hele systeem is %1$s %2$s';
 $vocab["max_secs_per_future_global"]  = 'De maximale totale lengte van openstaande boekingen per gebruiker in het hele systeem is %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'De maximale totale lengte van boekingen per dag per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'De maximale totale lengte van boekingen per week per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'De maximale totale lengte van boekingen per maand per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'De maximale totale lengte van boekingen per jaar per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'De maximale totale lengte van openstaande boekingen per gebruiker in dit gebouw is %1$s %2$s';
+$vocab["max_secs_per_day_area"]       = "De maximale totale lengte van boekingen per dag per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_week_area"]      = "De maximale totale lengte van boekingen per week per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_month_area"]     = "De maximale totale lengte van boekingen per maand per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_year_area"]      = "De maximale totale lengte van boekingen per jaar per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_future_area"]    = "De maximale totale lengte van openstaande boekingen per gebruiker in dit gebouw is {duration}";
 $vocab["skip_and_book"]           = "Overslaan en boeken";
 $vocab["skip_and_book_note"]      = "Doorgaan met de boeking en sla de conflicterende boekingen over";
 

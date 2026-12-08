@@ -261,11 +261,11 @@ $vocab["max_secs_per_week_global"]    = '全系统中每用户每周最大总预
 $vocab["max_secs_per_month_global"]   = '全系统中每用户每月最大总预约时长为 %1$s %2$s';
 $vocab["max_secs_per_year_global"]    = '全系统中每用户每年最大总预约时长为 %1$s %2$s';
 $vocab["max_secs_per_future_global"]  = '全系统中每用户未完成最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = '该区域中每用户每天最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = '该区域中每用户每周最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = '该区域中每用户每月最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = '该区域中每用户每年最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = '该区域中每用户未完成最大总预约时长为 %1$s %2$s';
+$vocab["max_secs_per_day_area"]       = "该区域中每用户每天最大总预约时长为 {duration}";
+$vocab["max_secs_per_week_area"]      = "该区域中每用户每周最大总预约时长为 {duration}";
+$vocab["max_secs_per_month_area"]     = "该区域中每用户每月最大总预约时长为 {duration}";
+$vocab["max_secs_per_year_area"]      = "该区域中每用户每年最大总预约时长为 {duration}";
+$vocab["max_secs_per_future_area"]    = "该区域中每用户未完成最大总预约时长为 {duration}";
 $vocab["skip_and_book"]           = "忽略并预约";
 $vocab["skip_and_book_note"]      = "继续预约, 忽略以前的有冲突的条目";
 

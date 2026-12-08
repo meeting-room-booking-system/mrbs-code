@@ -294,11 +294,11 @@ $vocab["max_secs_per_week_global"] = 'La durada total màxima de les reserves pe
 $vocab["max_secs_per_month_global"] = 'La durada total màxima de les reserves per mes per usuari a tot el sistema és %1$s %2$s';
 $vocab["max_secs_per_year_global"] = 'La durada total màxima de les reserves per any per usuari a tot el sistema és %1$s %2$s';
 $vocab["max_secs_per_future_global"] = 'La durada total màxima de les reserves pendents per usuari a tot el sistema és %1$s %2$s';
-$vocab["max_secs_per_day_area"] = 'La durada total màxima de les reserves per dia per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_week_area"] = 'La durada total màxima de les reserves per setmana per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_month_area"] = 'La durada total màxima de les reserves per mes per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_year_area"] = 'La durada total màxima de les reserves per any per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_future_area"] = 'La durada total màxima de les reserves pendents per usuari en aquesta àrea és %1$s %2$s';
+$vocab["max_secs_per_day_area"] = "La durada total màxima de les reserves per dia per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_week_area"] = "La durada total màxima de les reserves per setmana per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_month_area"] = "La durada total màxima de les reserves per mes per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_year_area"] = "La durada total màxima de les reserves per any per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_future_area"] = "La durada total màxima de les reserves pendents per usuari en aquesta àrea és {duration}";
 $vocab["skip_and_book"] = "Omet i reserva";
 $vocab["skip_and_book_note"] = "Continua amb la reserva, saltant les entrades en conflicte";
 

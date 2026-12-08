@@ -301,11 +301,11 @@ $vocab["max_secs_per_week_global"]    = 'La máxima duración de las reservas po
 $vocab["max_secs_per_month_global"]   = 'La máxima duración de las reservas por mes y usuario en el sistema de reservas es %1$s %2$s';
 $vocab["max_secs_per_year_global"]    = 'La máxima duración de las reservas por año y usuario en el sistema de reservas es %1$s %2$s';
 $vocab["max_secs_per_future_global"]  = 'La máxima duración de reservas pendientes por usuario en el sistema de reservas es %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'La máxima duración de las reservas por día y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'La máxima duración de las reservas por semana y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'La máxima duración de las reservas por mes y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'La máxima duración de las reservas por año y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'La máxima duración de reservas pendientes por usuario en esta área es %1$s %2$s';
+$vocab["max_secs_per_day_area"]       = "La máxima duración de las reservas por día y usuario en esta área es {duration}";
+$vocab["max_secs_per_week_area"]      = "La máxima duración de las reservas por semana y usuario en esta área es {duration}";
+$vocab["max_secs_per_month_area"]     = "La máxima duración de las reservas por mes y usuario en esta área es {duration}";
+$vocab["max_secs_per_year_area"]      = "La máxima duración de las reservas por año y usuario en esta área es {duration}";
+$vocab["max_secs_per_future_area"]    = "La máxima duración de reservas pendientes por usuario en esta área es {duration}";
 $vocab["skip_and_book"]              = "Ignorar y reservar";
 $vocab["skip_and_book_note"]         = "Adelante con la reserva, ignorando las entradas en conflicto";
 // Used in pending.php

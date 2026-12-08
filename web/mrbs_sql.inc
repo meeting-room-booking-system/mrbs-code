@@ -448,9 +448,10 @@ function check_interval(string $interval_type, array $booking, ?int $ignore_entr
       {
         if ($only_area)
         {
-          $max = $max_secs_per_interval_area[$interval_type];
-          toTimeString($max, $units);
-          return get_vocab("max_secs_per_{$interval_type}_area", $max, $units);
+          return get_vocab(
+            "max_secs_per_{$interval_type}_area",
+            ['duration' => get_duration_string_times($max_secs_per_interval_area[$interval_type])]
+          );
         }
         else
         {

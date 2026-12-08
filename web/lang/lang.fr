@@ -284,11 +284,11 @@ $vocab["max_secs_per_week_global"]    = 'La durée globale maximale de réservat
 $vocab["max_secs_per_month_global"]   = 'La durée globale maximale de réservation par mois et utilisateur est de %1$s %2$s';
 $vocab["max_secs_per_year_global"]    = 'La durée globale maximale de réservation par année et utilisateur est de %1$s %2$s';
 $vocab["max_secs_per_future_global"]  = 'La durée globale maximale de réservation en attente par utilisateur est de %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'La durée globale maximale de réservation par jour et utilisateur pour ette salle est de %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'La durée globale maximale de réservation par semaine et utilisateur pour ette salle est de %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'La durée globale maximale de réservation par mois et utilisateur pour ette salle est de %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'La durée globale maximale de réservation par année et utilisateur pour ette salle est de %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'La durée globale maximale de réservation en attente par utilisateur pour ette salle est de %1$s %2$s';
+$vocab["max_secs_per_day_area"]       = "La durée globale maximale de réservation par jour et utilisateur pour ette salle est de {duration}";
+$vocab["max_secs_per_week_area"]      = "La durée globale maximale de réservation par semaine et utilisateur pour ette salle est de {duration}";
+$vocab["max_secs_per_month_area"]     = "La durée globale maximale de réservation par mois et utilisateur pour ette salle est de {duration}";
+$vocab["max_secs_per_year_area"]      = "La durée globale maximale de réservation par année et utilisateur pour ette salle est de {duration}";
+$vocab["max_secs_per_future_area"]    = "La durée globale maximale de réservation en attente par utilisateur pour ette salle est de {duration}";
 $vocab["skip_and_book"]           = "Ignorer et réserver";
 $vocab["skip_and_book_note"]      = "Continuer la réservation en ignorant les conflits";
 

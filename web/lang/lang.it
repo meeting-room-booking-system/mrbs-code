@@ -290,11 +290,11 @@ $vocab["max_secs_per_week_global"]    = 'La durata totale massima delle prenotaz
 $vocab["max_secs_per_month_global"]   = 'La durata totale massima delle prenotazioni al mese per utente nell\'intero sistema è %1$s %2$s';
 $vocab["max_secs_per_year_global"]    = 'La durata totale massima delle prenotazioni all\'anno per utente nell\'intero sistema è %1$s %2$s';
 $vocab["max_secs_per_future_global"]  = 'La durata totale massima delle prenotazioni in attesa per utente nell\'intero sistema è %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'La durata totale massima delle prenotazioni al giorno per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'La durata totale massima delle prenotazioni alla settimana per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'La durata totale massima delle prenotazioni al mese per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'La durata totale massima delle prenotazioni all\'anno per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'La durata totale massima delle prenotazioni in attesa per utente in questa area è %1$s %2$s';
+$vocab["max_secs_per_day_area"]       = "La durata totale massima delle prenotazioni al giorno per utente in questa area è {duration}";
+$vocab["max_secs_per_week_area"]      = "La durata totale massima delle prenotazioni alla settimana per utente in questa area è {duration}";
+$vocab["max_secs_per_month_area"]     = "La durata totale massima delle prenotazioni al mese per utente in questa area è {duration}";
+$vocab["max_secs_per_year_area"]      = "La durata totale massima delle prenotazioni all\'anno per utente in questa area è {duration}";
+$vocab["max_secs_per_future_area"]    = "La durata totale massima delle prenotazioni in attesa per utente in questa area è {duration}";
 $vocab["skip_and_book"]           = "Salta e prenota";
 $vocab["skip_and_book_note"]      = "Prosegui con la prenotazione, saltando i conflitti";
 

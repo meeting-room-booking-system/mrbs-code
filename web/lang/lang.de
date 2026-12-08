@@ -291,11 +291,11 @@ $vocab["max_secs_per_week_global"]    = 'Die maximale Buchungszeit pro Woche pro
 $vocab["max_secs_per_month_global"]   = 'Die maximale Buchungszeit pro Monat pro Benutzer für das gesamte System beträgt %1$s %2$s';
 $vocab["max_secs_per_year_global"]    = 'Die maximale Buchungszeit pro Jahr pro Benutzer für das gesamte System beträgt %1$s %2$s';
 $vocab["max_secs_per_future_global"]  = 'Das maximale überschüssige Buchungsguthaben pro Benutzer für das gesamte System beträgt %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'Die maximale Buchungszeit pro Tag pro Benutzer für diesen Bereich beträgt %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'Die maximale Buchungszeit pro Woche pro Benutzer für diesen Bereich beträgt %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'Die maximale Buchungszeit pro Monat pro Benutzer für diesen Bereich beträgt %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'Die maximale Buchungszeit pro Jahr pro Benutzer für diesen Bereich beträgt %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'Das maximale überschüssige Buchungsguthaben pro Benutzer für diesen Bereich beträgt %1$s %2$s';
+$vocab["max_secs_per_day_area"]       = "Die maximale Buchungszeit pro Tag pro Benutzer für diesen Bereich beträgt {duration}";
+$vocab["max_secs_per_week_area"]      = "Die maximale Buchungszeit pro Woche pro Benutzer für diesen Bereich beträgt {duration}";
+$vocab["max_secs_per_month_area"]     = "Die maximale Buchungszeit pro Monat pro Benutzer für diesen Bereich beträgt {duration}";
+$vocab["max_secs_per_year_area"]      = "Die maximale Buchungszeit pro Jahr pro Benutzer für diesen Bereich beträgt {duration}";
+$vocab["max_secs_per_future_area"]    = "Das maximale überschüssige Buchungsguthaben pro Benutzer für diesen Bereich beträgt {duration}";
 $vocab["skip_and_book"]           = "Überspringen und buchen";
 $vocab["skip_and_book_note"]      = "Buchung eintragen, dabei Buchungstermine mit Konflikten überspringen";
 
