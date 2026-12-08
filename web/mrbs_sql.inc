@@ -587,9 +587,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $edge = ($measure_max_to_start_time) ? $booking['start_time'] : $booking['end_time'];
       if ($edge - $now > $max_delete_ahead + cross_dst($now, $edge))
       {
-        toTimeString($max_delete_ahead, $units);
-        $tag = ($measure_max_to_start_time) ? 'max_delete_time_before_start' : 'max_delete_time_before';
-        $violations[] = get_vocab($tag, $max_delete_ahead, $units);
+        $violations[] = get_vocab(
+          ($measure_max_to_start_time) ? 'max_delete_time_before_start' : 'max_delete_time_before',
+          ['duration' => get_duration_string_times($max_delete_ahead)]
+        );
       }
     }
   }
