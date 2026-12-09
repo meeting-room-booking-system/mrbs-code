@@ -340,7 +340,7 @@ $vocab["password_reset_subject"]    = "Anfrage zum Zurücksetzen des Passworts";
 $vocab["password_reset_body"]       = "Jemand hat für diese E-Mail-Adresse eine Anfrage zum Zurücksetzen des Passworts gestellt. " .
                                       "Falls das nicht Sie waren, können Sie diese E-Mail ignorieren.  Andernfalls " .
                                       "folgen Sie dem Link unten, um Ihr Passwort zurückzusetzen. " .
-                                      'Der Link läuft in %1$d %2$s ab.';
+                                      "Der Link läuft in {duration} ab.";
 $vocab["enter_username"]            = "Bitte geben Sie Ihren Benutzernamen hier ein.";
 $vocab["enter_username_or_email"]   = "Bitte geben Sie Ihren Benutzernamen oder Ihre E-Mail Adresse hier ein.";
 $vocab["will_be_sent_instructions"] = "Sie erhalten eine E-Mail Nachricht mit Anweisungen, wie Sie Ihr Passwort zurücksetzen können.";

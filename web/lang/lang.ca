@@ -340,10 +340,10 @@ $vocab["lost_password"] = "Heu perdut la contrasenya?";
 $vocab["get_new_password"] = "Obtenir una nova contrasenya";
 $vocab["password_reset"] = "Restabliment de la contrasenya";
 $vocab["password_reset_subject"] = "Sol·licitud de restabliment de la contrasenya";
-$vocab["password_reset_body"] = 'Algú ha generat una sol·licitud de restabliment de la contrasenya per a %3$s. ' .
-				'Si no vas ser tu, pots ignorar aquest correu electrònic. En cas contrari ' .
-				'Heu de seguir l"enllaç següent per restablir la vostra contrasenya. ' .
-				'L"enllaç caducarà d"aquí a %1$d %2$s.';
+$vocab["password_reset_body"] = "Algú ha generat una sol·licitud de restabliment de la contrasenya per a {name}. " .
+				"Si no vas ser tu, pots ignorar aquest correu electrònic. En cas contrari " .
+				"Heu de seguir l'enllaç següent per restablir la vostra contrasenya. " .
+				"L'enllaç caducarà d'aquí a {duration}.";
 $vocab["enter_username"] = "Introduïu aquí el vostre nom d'usuari.";
 $vocab["enter_username_or_email"] = "Introduïu aquí el vostre nom d'usuari o adreça de correu electrònic.";
 $vocab["will_be_sent_instructions"] = "Se us enviarà un missatge de correu electrònic amb instruccions sobre com restablir la vostra contrasenya. " .

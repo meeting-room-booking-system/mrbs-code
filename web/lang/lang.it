@@ -319,10 +319,10 @@ $vocab["lost_password"]             = "Recupera password?";
 $vocab["get_new_password"]          = "Ottieni una nuova password";
 $vocab["password_reset"]            = "Recupero password";
 $vocab["password_reset_subject"]    = "Richiesta di recupero password";
-$vocab["password_reset_body"]       = 'Qualcuno ha inoltrato una richiesta di reimpostazione della password per %3$s. ' .
-                                      'Se non eri tu, puoi ignorare questa email. ' .
-                                      'Altrimenti dovresti seguire il link sottostante per reimpostare la password. ' .
-                                      'Il collegamento scadrà tra %1$d %2$s.';
+$vocab["password_reset_body"]       = "Qualcuno ha inoltrato una richiesta di reimpostazione della password per {name}. " .
+                                      "Se non eri tu, puoi ignorare questa email. " .
+                                      "Altrimenti dovresti seguire il link sottostante per reimpostare la password. " .
+                                      "Il collegamento scadrà tra {duration}.";
 $vocab["enter_username"]            = "Inserisci qui il tuo nome utente.";
 $vocab["enter_username_or_email"]   = "Inserisci qui il tuo nome utente o il tuo indirizzo email.";
 $vocab["will_be_sent_instructions"] = "Ti verrà inviato un messaggio email con le istruzioni su come reimpostare la password. " .

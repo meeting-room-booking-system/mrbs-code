@@ -337,10 +337,10 @@ $vocab["lost_password"]             = "Perdeu sua senha?";
 $vocab["get_new_password"]          = "Obtenha uma nova senha!";
 $vocab["password_reset"]            = "Recuperação de Senha";
 $vocab["password_reset_subject"]    = "Pedido de Recuperação de Senha";
-$vocab["password_reset_body"]       = 'Alguém gerou um pedido de recuperação de senhapara %3$s. ' .
-                                      'Se não foi você, ignore esse e-mail.' .
-                                      'Caso tenha sido você clique no link abaixo para resetar sua senha. ' .
-                                      'Esse link vai parar de funcionar em %1$d %2$s.';
+$vocab["password_reset_body"]       = "Alguém gerou um pedido de recuperação de senhapara {name}. " .
+                                      "Se não foi você, ignore esse e-mail. " .
+                                      "Caso tenha sido você clique no link abaixo para resetar sua senha. " .
+                                      "Esse link vai parar de funcionar em {duration}.";
 $vocab["enter_username"]            = "Por favor, coloque o seu nome de usuário aqui.";
 $vocab["enter_username_or_email"]   = "Por favor coloque seu nome de usuário ou emmail aqui.";
 $vocab["will_be_sent_instructions"] = "Você receberá um e-mail com instruções de como resetar sua senha. " .

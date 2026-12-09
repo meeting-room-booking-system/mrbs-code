@@ -346,10 +346,10 @@ $vocab["lost_password"]             = "Glemt passordet?";
 $vocab["get_new_password"]          = "Få nytt passord";
 $vocab["password_reset"]            = "Nullstill passord";
 $vocab["password_reset_subject"]    = "Nødvendig å nullstille passordet";
-$vocab["password_reset_body"]       = 'Det er opprettet en forespørsel om å nullstille passordet for %3$s. ' .
-                                      'Hvis du ikke kjenner til dette, overse denne e-posten. Hvis det er ' .
-                                      'riktig, klikk på lenken under for å nullstille passordet. ' .
-                                      'Lenken vil utløpe om %1$d %2$s.';
+$vocab["password_reset_body"]       = "Det er opprettet en forespørsel om å nullstille passordet for {name}. " .
+                                      "Hvis du ikke kjenner til dette, overse denne e-posten. Hvis det er " .
+                                      "riktig, klikk på lenken under for å nullstille passordet. " .
+                                      "Lenken vil utløpe om {duration}.";
 $vocab["enter_username"]            = "Oppgi brukernavnet her.";
 $vocab["enter_username_or_email"]   = "Oppgi brukernavn eller e-postadresse her.";
 $vocab["will_be_sent_instructions"] = "Du vil motta en e-post med instruksjoner om hvordan passordet skal nullstilles. " .

@@ -295,7 +295,7 @@ $vocab["password_reset_subject"]    = "密码重置请求";
 $vocab["password_reset_body"]       = "有人为此邮箱发起了一个密码重置请求。 " .
                                       "如果不是你本人操作请忽略.   " .
                                       "否则请按照下面的链接指引重置密码。 " .
-                                      '该链接有效期： %1$d %2$s.';
+                                      "该链接有效期： {duration}.";
 $vocab["enter_username"]            = "请输入用户登录名.";
 $vocab["enter_username_or_email"]   = "请输入用户登录名或邮件地址.";
 $vocab["will_be_sent_instructions"] = "你将会收到一封邮件指引你如何重置密码。";

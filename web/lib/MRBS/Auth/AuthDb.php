@@ -12,11 +12,11 @@ use function MRBS\auth;
 use function MRBS\db;
 use function MRBS\format_compound_name;
 use function MRBS\generate_token;
+use function MRBS\get_duration_string_times;
 use function MRBS\get_vocab;
 use function MRBS\multisite;
 use function MRBS\parse_email;
 use function MRBS\row_cast_columns;
-use function MRBS\toTimeString;
 use function MRBS\url_base;
 
 class AuthDb extends AuthDbAbstract
@@ -590,8 +590,6 @@ class AuthDb extends AuthDbAbstract
       return false;
     }
 
-    $expiry_time = $auth['db']['reset_key_expiry'];
-    toTimeString($expiry_time, $expiry_units, true, 'hours');
     $addresses = array(
         'from'  => $mail_settings['from']
       );
@@ -617,7 +615,10 @@ class AuthDb extends AuthDbAbstract
     }
     $subject = get_vocab('password_reset_subject');
     $body = '<p>';
-    $body .= get_vocab('password_reset_body', intval($expiry_time), $expiry_units, $name);
+    $body .= get_vocab(
+      'password_reset_body',
+      ['name' => $name, 'duration' => get_duration_string_times($auth['db']['reset_key_expiry'], null, 'hours')]
+    );
     $body .= "</p>\n";
 
     // Construct and add in the link

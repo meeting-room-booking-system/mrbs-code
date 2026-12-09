@@ -328,9 +328,9 @@ $vocab["lost_password"]             = "Wachtwoord vergeten?";
 $vocab["get_new_password"]          = "Nieuw wachtwoord aanvragen";
 $vocab["password_reset"]            = "Wachtwoordreset";
 $vocab["password_reset_subject"]    = "Wachtwoordreset verzoek";
-$vocab["password_reset_body"]       = 'Iemand heeft een wachtwoordresetverzoek gedaan voor %3$s. ' .
-                            'Als u dit niet was, kunt u deze e-mail negeren. Anders moet u de onderstaande link ' .
-                            'volgen om uw wachtwoord opnieuw in te stellen. De link verloopt over %1$d %2$s.';
+$vocab["password_reset_body"]       = "Iemand heeft een wachtwoordresetverzoek gedaan voor {name}. " .
+                            "Als u dit niet was, kunt u deze e-mail negeren. Anders moet u de onderstaande link " .
+                            "volgen om uw wachtwoord opnieuw in te stellen. De link verloopt over {duration}.";
 $vocab["enter_username"]            = "Voer uw gebruikersnaam hierin.";
 $vocab["enter_username_or_email"]   = "Voer uw gebruikersnaam of e-mailadres hierin.";
 $vocab["will_be_sent_instructions"] = "Er wordt een e-mailbericht gestuurd met instructies hoe je jouw wachtwoord reset. " .
