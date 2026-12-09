@@ -1601,11 +1601,17 @@ function get_duration_string_times(int $seconds, ?string $lang=null, string $max
 }
 
 
-// Escape a PHP variable for use in HTML
+/**
+ * Escape a PHP variable for use in HTML
+ *
+ * @param float|int|string $value
+ * @return float|int|string The escaped variable.
+ */
 function escape_html($value)
 {
   switch ($type = gettype($value))
   {
+    // For historical reasons gettype() returns 'double', not 'float', in the case of a float.
     case 'double':
     case 'integer':
       return $value;
