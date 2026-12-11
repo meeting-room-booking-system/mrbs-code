@@ -271,7 +271,8 @@ $vocab["old_value"]                  = "Antiguo";
 $vocab["reason"]                     = "Motivo";
 $vocab["info_requested"]             = "Información requerida";
 $vocab["cannot_change_approved_bookings"] = "Las reservas aprobadas no pueden ser cambiadas ni eliminadas";
-$vocab["no_simultaneous_bookings"]        = "No puede tener reservas para más de %s sala(s) al mismo tiempo";
+$vocab["no_simultaneous_bookings"]        = "No puede tener reservas para más de " .
+  "{max, plural, =1 {una sala} =2 {dos salas} other {# salas}} al mismo tiempo";
 $vocab["type_not_allowed"]        = "Las reservas de tipo {type} no se permiten en {room}";
 $vocab["type_not_allowed_day"]    = "Las reservas de tipo {type} no están permitidas los {day}";
 $vocab["min_create_time_before"]  = "El intervalo mínimo desde ahora hasta el comienzo de la reserva es de {duration}";

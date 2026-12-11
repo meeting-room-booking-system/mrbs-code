@@ -266,7 +266,8 @@ $vocab["old_value"] = "Antic";
 $vocab["reason"] = "Raó";
 $vocab["info_requested"] = "Informació sol·licitada";
 $vocab["cannot_change_approved_bookings"] = "Les reserves que s'han aprovat no es poden editar ni suprimir";
-$vocab["no_simultaneous_bookings"] = "No podeu tenir reserves per a més de %s aules al mateix temps";
+$vocab["no_simultaneous_bookings"] = "No podeu tenir reserves per a més de " .
+  "{max, plural, =1 {una aula} =2 {dues aules} other {# aules}} al mateix temps";
 $vocab["no_bookings_on_holidays"] = "Has intentat fer una reserva en un dia festiu (%s)";
 $vocab["no_bookings_on_weekends"] = "Has provat de fer una reserva un dia de cap de setmana (%s)";
 $vocab["type_not_allowed"] = "No es permeten reserves del tipus {type} a {room}";

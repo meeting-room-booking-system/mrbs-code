@@ -273,7 +273,8 @@ $vocab["old_value"]           = "Старое";
 $vocab["reason"]              = "Причина";
 $vocab["info_requested"]      = "Информация запрошена";
 $vocab["cannot_change_approved_bookings"] = "Подтверждённые бронирования нельзя редактировать или удалять";
-$vocab["no_simultaneous_bookings"]        = "Нельзя одновременно забронировать более %s помещения(й)";
+$vocab["no_simultaneous_bookings"]        = "Нельзя одновременно забронировать более " .
+  "{max, plural, one {# помещение} few {# помещения} many {# помещений} other {# помещений}}";
 $vocab["no_bookings_on_holidays"]         = "Вы попытались создать бронирование на праздничный день (%s)";
 $vocab["no_bookings_on_weekends"]         = "Вы попытались создать бронирование в выходной день (%s)";
 $vocab["type_not_allowed"]                = "Бронирования типа {type} не разрешены в {room}";

@@ -272,7 +272,8 @@ $vocab["info_requested"]          = "Bedt om informasjon";
 // REMOVED - $vocab["max_time_before"]         = "Maksimum intervall mellom nå og starten på en reservasjon er";
 $vocab["cannot_change_approved_bookings"] = "Reservasjoner som er godkjente kan ikke redigeres eller slettes";
 $vocab["min_create_time_before"]  = "Du kan ikke opprette en reservasjon som starter om mindre enn {duration}";
-$vocab["no_simultaneous_bookings"]        = "Du kan ikke reservere mer enn %s rom på samme tid";
+$vocab["no_simultaneous_bookings"]        = "Du kan ikke reservere mer enn " .
+  "{max, plural, =1 {ett rom} =2 {to rom} other {# rom}} på samme tid";
 $vocab["no_bookings_on_holidays"] = "Du førsøker å reservere på en fridag (%s)";
 $vocab["no_bookings_on_weekends"] = "Du forsøker å reservere på en helgedag (%s)";
 $vocab["type_not_allowed"]        = "Reservasjoner med type {type} er ikke tillatt i {room}";

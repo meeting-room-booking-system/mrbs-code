@@ -296,7 +296,8 @@ $vocab["mail_body_new_entry"] = "%s fixo unha nova reserva; estes son os detalle
 $vocab["mail_body_changed_entry"] = "%s modificou unha reserva; estes son os detalles:";
 $vocab["mail_body_del_entry"] = "%s eliminou unha reserva; estes son os detalles:";
 $vocab["cannot_change_approved_bookings"] = "As reservas aprobadas non se poden modificar nin eliminar";
-$vocab["no_simultaneous_bookings"] = "Non pode ter reservas para máis de %s sala(s) ao mesmo tempo";
+$vocab["no_simultaneous_bookings"] = "Non pode ter reservas para máis de " .
+  "{max, plural, =1 {unha sala} =2 {dúas salas} other {# salas}} ao mesmo tempo";
 $vocab["no_bookings_on_holidays"] = "Tentou facer unha reserva nun día festivo (%s)";
 $vocab["no_bookings_on_weekends"] = "Tentou facer unha reserva nun día da fin de semana (%s)";
 $vocab["type_not_allowed"] = "Non se permiten reservas do tipo {type} en {room}";
