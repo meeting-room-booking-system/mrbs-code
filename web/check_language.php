@@ -21,7 +21,7 @@ function get_fieldset_intro() : ElementFieldset
 }
 
 
-function get_fieldset_languages() : ElementFieldset
+function get_fieldset_languages(array $langs) : ElementFieldset
 {
   $fieldset = new ElementFieldset();
 
@@ -32,11 +32,11 @@ function get_fieldset_languages() : ElementFieldset
           ])
         ->setLabel(get_vocab('select_languages'))
         ->setControlAttributes([
-            'name' => 'langs',
+            'name' => 'langs[]',
             'multiple' => true,
             'size' => '5'
           ])
-        ->addSelectOptions(Language::getMrbsLangs());
+        ->addSelectOptions(Language::getMrbsLangs(), $langs);
 
   $fieldset->addElement($field);
 
@@ -59,7 +59,7 @@ function get_fieldset_submit() : ElementFieldset
 }
 
 
-function print_form() : void
+function print_form(array $langs) : void
 {
   $form = new Form(Form::METHOD_POST);
   $form->setAttributes([
@@ -70,7 +70,7 @@ function print_form() : void
   $fieldset = new ElementFieldset();
   $fieldset->addLegend(get_vocab('language_file_checker'))
            ->addElement(get_fieldset_intro())
-           ->addElement(get_fieldset_languages())
+           ->addElement(get_fieldset_languages($langs))
            ->addElement(get_fieldset_submit());
   $form->addElement($fieldset)
        ->render();
@@ -80,6 +80,8 @@ function print_form() : void
 // Check the user is authorised for this page
 checkAuthorised(this_page());
 
+$langs = get_form_var('langs', '[string]', [], INPUT_POST);
+
 print_header();
-print_form();
+print_form($langs);
 print_footer();
