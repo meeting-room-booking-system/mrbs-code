@@ -1261,7 +1261,7 @@ if (!empty($import))
     {
       foreach ($details['files'] as $file)
       {
-        echo "<h3>" . $file['name'] . "</h3>";
+        echo "<h3>" . escape_html($file['name']) . "</h3>";
 
         $n_success = 0;
         $n_failure = 0;
