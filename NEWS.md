@@ -5,6 +5,37 @@ Legend:
 - **[*]** Improved/changed feature
 - **[-]** Bug fixed (we hope)
 
+## Version 1.13.3 (Sat 12th December 2026):
+
+- **[-]** Fix cross-site scripting when displaying filenames during calendar imports.
+  Thanks to @glyphanchor for reporting the vulnerability.  See GitHub Security Advisory
+  GHSA-8qjw-vcf5-8xfp.
+
+- **[-]** Fix duplicate room bookings by using database transactions to coordinate
+  availability checks and booking changes.
+
+- **[-]** Fix an SQL error when changing a room name with PostgreSQL.  See GitHub
+  Issue #4097.
+
+- **[-]** Fix certain error messages being escaped twice when editing an area.
+
+- **[-]** Take account of $exempt_types when checking the maximum booking duration on
+  the booking form, and re-check the duration when the booking type is changed.
+
+- **[*]** Convert maximum booking duration messages to use MessageFormatter patterns
+  for improved plural handling.
+
+- **[*]** Update PHPMailer to version 7.5.0.
+
+- **[*]** Update DataTables to version 3.1.6 and Buttons to version 4.1.4, incorporating
+  the fix for formula injection previously provided by a temporary patch.
+
+- **[*]** Update the DataTables internationalisation plugin to correct language filenames
+  that did not conform to BCP 47.
+
+- **[*]** Convert NEWS and the installation and authentication guides to Markdown, and
+  update the SQL API guide.  See GitHub PR #4099.
+
 ## Version 1.13.2 (Sat 28th November 2026):
 
 - **[-]** Fix command injection in 'nw' authentication by passing the username as a separate
