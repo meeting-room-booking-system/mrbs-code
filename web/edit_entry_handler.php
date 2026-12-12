@@ -933,7 +933,7 @@ else
     echo "<ul>\n";
     foreach ($result['violations']['errors'] as $rule)
     {
-      echo "<li>$rule</li>\n";
+      echo "<li>" . escape_html($rule) . "</li>\n";
     }
     echo "</ul>\n";
   }
@@ -945,6 +945,7 @@ else
     echo "<ul>\n";
     foreach ($result['conflicts'] as $conflict)
     {
+      // Conflicts will already have been HTML-escaped
       echo "<li>$conflict</li>\n";
     }
     echo "</ul>\n";

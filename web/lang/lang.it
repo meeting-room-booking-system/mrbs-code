@@ -266,10 +266,10 @@ $vocab["old_value"]               = "Vecchio";
 $vocab["reason"]                  = "Motivo";
 $vocab["info_requested"]          = "Informazioni richieste";
 $vocab["cannot_change_approved_bookings"] = "Non è permesso cancellare o modificare una prenotazione già approvata";
-$vocab["min_create_time_before"]  = 'Non è possibile creare una prenotazione che inizia prima di %1$d %2$s';
-$vocab["max_create_time_before"]  = 'Non è possibile creare una prenotazione che finisce dopo %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Non è possibile modificare o cancellare una prenotazione che inizia prima di %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Non è possibile modificare o cancellare una prenotazione che finisce dopo %1$d %2$s';
+$vocab["min_create_time_before"]  = "Non è possibile creare una prenotazione che inizia prima di {duration}";
+$vocab["max_create_time_before"]  = "Non è possibile creare una prenotazione che finisce dopo {duration}";
+$vocab["min_delete_time_before"]  = "Non è possibile modificare o cancellare una prenotazione che inizia prima di {duration}";
+$vocab["max_delete_time_before"]  = "Non è possibile modificare o cancellare una prenotazione che finisce dopo {duration}";
 $vocab["earliest_booking_date"]   = "La data di prenotazione più lontana è %s";
 $vocab["latest_booking_date"]     = "L'ultima data di prenotazione è %s";
 $vocab["booking_opens_at"]        = "Le prenotazioni aprono alle %s ogni giorno";
@@ -285,16 +285,16 @@ $vocab["max_per_week_area"]       = "Il numero massimo di prenotazioni alla sett
 $vocab["max_per_month_area"]      = "Il numero massimo di prenotazioni al mese per utente in questa area è";
 $vocab["max_per_year_area"]       = "Il numero massimo di prenotazioni all'anno per utente in questa area è";
 $vocab["max_per_future_area"]     = "Il numero massimo di prenotazioni in attesa per utente in questa area è";
-$vocab["max_secs_per_day_global"]     = 'La durata totale massima delle prenotazioni al giorno per utente nell\'intero sistema è %1$s %2$s';
-$vocab["max_secs_per_week_global"]    = 'La durata totale massima delle prenotazioni alla settimana per utente nell\'intero sistema è %1$s %2$s';
-$vocab["max_secs_per_month_global"]   = 'La durata totale massima delle prenotazioni al mese per utente nell\'intero sistema è %1$s %2$s';
-$vocab["max_secs_per_year_global"]    = 'La durata totale massima delle prenotazioni all\'anno per utente nell\'intero sistema è %1$s %2$s';
-$vocab["max_secs_per_future_global"]  = 'La durata totale massima delle prenotazioni in attesa per utente nell\'intero sistema è %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'La durata totale massima delle prenotazioni al giorno per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'La durata totale massima delle prenotazioni alla settimana per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'La durata totale massima delle prenotazioni al mese per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'La durata totale massima delle prenotazioni all\'anno per utente in questa area è %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'La durata totale massima delle prenotazioni in attesa per utente in questa area è %1$s %2$s';
+$vocab["max_secs_per_day_global"]     = "La durata totale massima delle prenotazioni al giorno per utente nell\'intero sistema è {duration}";
+$vocab["max_secs_per_week_global"]    = "La durata totale massima delle prenotazioni alla settimana per utente nell\'intero sistema è {duration}";
+$vocab["max_secs_per_month_global"]   = "La durata totale massima delle prenotazioni al mese per utente nell\'intero sistema è {duration}";
+$vocab["max_secs_per_year_global"]    = "La durata totale massima delle prenotazioni all\'anno per utente nell\'intero sistema è {duration}";
+$vocab["max_secs_per_future_global"]  = "La durata totale massima delle prenotazioni in attesa per utente nell\'intero sistema è {duration}";
+$vocab["max_secs_per_day_area"]       = "La durata totale massima delle prenotazioni al giorno per utente in questa area è {duration}";
+$vocab["max_secs_per_week_area"]      = "La durata totale massima delle prenotazioni alla settimana per utente in questa area è {duration}";
+$vocab["max_secs_per_month_area"]     = "La durata totale massima delle prenotazioni al mese per utente in questa area è {duration}";
+$vocab["max_secs_per_year_area"]      = "La durata totale massima delle prenotazioni all\'anno per utente in questa area è {duration}";
+$vocab["max_secs_per_future_area"]    = "La durata totale massima delle prenotazioni in attesa per utente in questa area è {duration}";
 $vocab["skip_and_book"]           = "Salta e prenota";
 $vocab["skip_and_book_note"]      = "Prosegui con la prenotazione, saltando i conflitti";
 
@@ -319,10 +319,10 @@ $vocab["lost_password"]             = "Recupera password?";
 $vocab["get_new_password"]          = "Ottieni una nuova password";
 $vocab["password_reset"]            = "Recupero password";
 $vocab["password_reset_subject"]    = "Richiesta di recupero password";
-$vocab["password_reset_body"]       = 'Qualcuno ha inoltrato una richiesta di reimpostazione della password per %3$s. ' .
-                                      'Se non eri tu, puoi ignorare questa email. ' .
-                                      'Altrimenti dovresti seguire il link sottostante per reimpostare la password. ' .
-                                      'Il collegamento scadrà tra %1$d %2$s.';
+$vocab["password_reset_body"]       = "Qualcuno ha inoltrato una richiesta di reimpostazione della password per {name}. " .
+                                      "Se non eri tu, puoi ignorare questa email. " .
+                                      "Altrimenti dovresti seguire il link sottostante per reimpostare la password. " .
+                                      "Il collegamento scadrà tra {duration}.";
 $vocab["enter_username"]            = "Inserisci qui il tuo nome utente.";
 $vocab["enter_username_or_email"]   = "Inserisci qui il tuo nome utente o il tuo indirizzo email.";
 $vocab["will_be_sent_instructions"] = "Ti verrà inviato un messaggio email con le istruzioni su come reimpostare la password. " .

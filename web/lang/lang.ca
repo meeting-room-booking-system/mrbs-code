@@ -266,16 +266,17 @@ $vocab["old_value"] = "Antic";
 $vocab["reason"] = "Raó";
 $vocab["info_requested"] = "Informació sol·licitada";
 $vocab["cannot_change_approved_bookings"] = "Les reserves que s'han aprovat no es poden editar ni suprimir";
-$vocab["no_simultaneous_bookings"] = "No podeu tenir reserves per a més de %s aules al mateix temps";
+$vocab["no_simultaneous_bookings"] = "No podeu tenir reserves per a més de " .
+  "{max, plural, =1 {una aula} =2 {dues aules} other {# aules}} al mateix temps";
 $vocab["no_bookings_on_holidays"] = "Has intentat fer una reserva en un dia festiu (%s)";
 $vocab["no_bookings_on_weekends"] = "Has provat de fer una reserva un dia de cap de setmana (%s)";
-$vocab["type_not_allowed"] = 'No es permeten reserves del tipus %1$s a %2$s';
-$vocab["min_create_time_before"] = 'No podeu crear una reserva que comenci en menys de %1$d %2$s';
-$vocab["max_create_time_before"] = 'No podeu crear una reserva que acabi en més de %1$d %2$s';
-$vocab["max_create_time_before_start"] = 'No podeu crear una reserva que comenci en més de %1$d %2$s';
-$vocab["min_delete_time_before"] = 'No podeu editar ni eliminar una reserva que comenci en menys de %1$d %2$s';
-$vocab["max_delete_time_before"] = 'No podeu editar ni eliminar una reserva que acabi en més de %1$d %2$s';
-$vocab["max_delete_time_before_start"] = 'No podeu editar ni eliminar una reserva que comenci en més de %1$d %2$s';
+$vocab["type_not_allowed"] = "No es permeten reserves del tipus {type} a {room}";
+$vocab["min_create_time_before"] = "No podeu crear una reserva que comenci en menys de {duration}";
+$vocab["max_create_time_before"] = "No podeu crear una reserva que acabi en més de {duration}";
+$vocab["max_create_time_before_start"] = "No podeu crear una reserva que comenci en més de {duration}";
+$vocab["min_delete_time_before"] = "No podeu editar ni eliminar una reserva que comenci en menys de {duration}";
+$vocab["max_delete_time_before"] = "No podeu editar ni eliminar una reserva que acabi en més de {duration}";
+$vocab["max_delete_time_before_start"] = "No podeu editar ni eliminar una reserva que comenci en més de {duration}";
 $vocab["earliest_booking_date"] = "La data de reserva més antiga és %s";
 $vocab["latest_booking_date"] = "La darrera data de reserva és %s";
 $vocab["max_booking_duration"] = "La durada màxima d'una reserva és {duration}";
@@ -289,16 +290,16 @@ $vocab["max_per_week_area"] = "El nombre màxim de reserves per setmana per usua
 $vocab["max_per_month_area"] = "El nombre màxim de reserves per mes per usuari en aquesta àrea és";
 $vocab["max_per_year_area"] = "El nombre màxim de reserves per any per usuari en aquesta àrea és";
 $vocab["max_per_future_area"] = "El nombre màxim de reserves pendents per usuari en aquesta àrea és";
-$vocab["max_secs_per_day_global"] = 'La durada total màxima de les reserves per dia per usuari a tot el sistema és %1$s %2$s'; // p. ex. 2 hores
-$vocab["max_secs_per_week_global"] = 'La durada total màxima de les reserves per setmana per usuari a tot el sistema és %1$s %2$s';
-$vocab["max_secs_per_month_global"] = 'La durada total màxima de les reserves per mes per usuari a tot el sistema és %1$s %2$s';
-$vocab["max_secs_per_year_global"] = 'La durada total màxima de les reserves per any per usuari a tot el sistema és %1$s %2$s';
-$vocab["max_secs_per_future_global"] = 'La durada total màxima de les reserves pendents per usuari a tot el sistema és %1$s %2$s';
-$vocab["max_secs_per_day_area"] = 'La durada total màxima de les reserves per dia per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_week_area"] = 'La durada total màxima de les reserves per setmana per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_month_area"] = 'La durada total màxima de les reserves per mes per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_year_area"] = 'La durada total màxima de les reserves per any per usuari en aquesta àrea és %1$s %2$s';
-$vocab["max_secs_per_future_area"] = 'La durada total màxima de les reserves pendents per usuari en aquesta àrea és %1$s %2$s';
+$vocab["max_secs_per_day_global"] = "La durada total màxima de les reserves per dia per usuari a tot el sistema és {duration}";
+$vocab["max_secs_per_week_global"] = "La durada total màxima de les reserves per setmana per usuari a tot el sistema és {duration}";
+$vocab["max_secs_per_month_global"] = "La durada total màxima de les reserves per mes per usuari a tot el sistema és {duration}";
+$vocab["max_secs_per_year_global"] = "La durada total màxima de les reserves per any per usuari a tot el sistema és {duration}";
+$vocab["max_secs_per_future_global"] = "La durada total màxima de les reserves pendents per usuari a tot el sistema és {duration}";
+$vocab["max_secs_per_day_area"] = "La durada total màxima de les reserves per dia per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_week_area"] = "La durada total màxima de les reserves per setmana per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_month_area"] = "La durada total màxima de les reserves per mes per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_year_area"] = "La durada total màxima de les reserves per any per usuari en aquesta àrea és {duration}";
+$vocab["max_secs_per_future_area"] = "La durada total màxima de les reserves pendents per usuari en aquesta àrea és {duration}";
 $vocab["skip_and_book"] = "Omet i reserva";
 $vocab["skip_and_book_note"] = "Continua amb la reserva, saltant les entrades en conflicte";
 
@@ -340,10 +341,10 @@ $vocab["lost_password"] = "Heu perdut la contrasenya?";
 $vocab["get_new_password"] = "Obtenir una nova contrasenya";
 $vocab["password_reset"] = "Restabliment de la contrasenya";
 $vocab["password_reset_subject"] = "Sol·licitud de restabliment de la contrasenya";
-$vocab["password_reset_body"] = 'Algú ha generat una sol·licitud de restabliment de la contrasenya per a %3$s. ' .
-				'Si no vas ser tu, pots ignorar aquest correu electrònic. En cas contrari ' .
-				'Heu de seguir l"enllaç següent per restablir la vostra contrasenya. ' .
-				'L"enllaç caducarà d"aquí a %1$d %2$s.';
+$vocab["password_reset_body"] = "Algú ha generat una sol·licitud de restabliment de la contrasenya per a {name}. " .
+				"Si no vas ser tu, pots ignorar aquest correu electrònic. En cas contrari " .
+				"Heu de seguir l'enllaç següent per restablir la vostra contrasenya. " .
+				"L'enllaç caducarà d'aquí a {duration}.";
 $vocab["enter_username"] = "Introduïu aquí el vostre nom d'usuari.";
 $vocab["enter_username_or_email"] = "Introduïu aquí el vostre nom d'usuari o adreça de correu electrònic.";
 $vocab["will_be_sent_instructions"] = "Se us enviarà un missatge de correu electrònic amb instruccions sobre com restablir la vostra contrasenya. " .

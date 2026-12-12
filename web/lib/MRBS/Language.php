@@ -441,8 +441,10 @@ class Language
    * The string can be an intl MessageFormatter pattern, or a string that can be formatted using sprintf().
    *
    * @param bool $raw If true, return the raw vocab string without value substitution.
-   * @param mixed ...$values Optional values to be inserted into the string, as for sprintf().  Alternatively a
-   * single array of values can be passed in, which will be used as the values array for the message formatter.
+   * @param mixed ...$values Optional values to be inserted into the string.  These can be either a single array of
+   * values, or a series of scalar values. If an array is given it can either be a simple array, or an associative array
+   * with named values. If named values are given and the tag is an `sprintf()` style pattern, then the values must be
+   * in the order of the placeholders in the vocab string.
    * @return string The vocab string, or the tag itself if there is no string.
    */
   public function getVocab(string $tag, string $locale, bool $raw=false, ...$values) : string
@@ -461,15 +463,17 @@ class Language
       return escape_html($tag);
     }
 
+    $string = $vocab[$locale][$tag];
+
     if ($raw)
     {
-      return $vocab[$locale][$tag];
+      return $string;
     }
 
     // If the vocab string looks like an intl MessageFormatter pattern, use MessageFormatter to format it.
-    if (preg_match('/{.*}/', $vocab[$locale][$tag]))
+    if (preg_match('/{.*}/', $string))
     {
-      $message_formatter = new \MessageFormatter($locale, $vocab[$locale][$tag]);
+      $message_formatter = new \MessageFormatter($locale, $string);
       // If the first value is an array (eg because we're using named variables), use it as the values array for the
       // message formatter.
       return $message_formatter->format(((count($values) > 0) && is_array($values[0])) ? $values[0] : $values);
@@ -478,11 +482,22 @@ class Language
     // Or if there are values to insert, use sprintf to format the string.
     if (count($values) > 0)
     {
-      return sprintf($vocab[$locale][$tag], ...$values);
+      // If the first value is an array (eg because we're using named variables), then we want the array values.
+      // We assume that the named variables are in the same order as the placeholders in the vocab string.
+      if ((count($values) > 0) && is_array($values[0]))
+      {
+        if (is_assoc($values[0]))
+        {
+          $message = "'$string' should now use MessageFormatter patterns instead of sprintf() formats";
+          trigger_error($message, E_USER_DEPRECATED);
+        }
+        $values = array_values($values[0]);
+      }
+      return sprintf($string, ...$values);
     }
 
     // Otherwise, return the vocab string as-is.
-    return $vocab[$locale][$tag];
+    return $string;
   }
 
 

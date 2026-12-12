@@ -271,18 +271,19 @@ $vocab["info_requested"]          = "Bedt om informasjon";
 // REMOVED - $vocab["min_time_before"]         = "Minimum intervall mellom nå og starten på en reservasjon er";
 // REMOVED - $vocab["max_time_before"]         = "Maksimum intervall mellom nå og starten på en reservasjon er";
 $vocab["cannot_change_approved_bookings"] = "Reservasjoner som er godkjente kan ikke redigeres eller slettes";
-$vocab["min_create_time_before"]  = 'Du kan ikke opprette en reservasjon som starter om mindre enn %1$d %2$s';
-$vocab["no_simultaneous_bookings"]        = "Du kan ikke reservere mer enn %s rom på samme tid";
+$vocab["min_create_time_before"]  = "Du kan ikke opprette en reservasjon som starter om mindre enn {duration}";
+$vocab["no_simultaneous_bookings"]        = "Du kan ikke reservere mer enn " .
+  "{max, plural, =1 {ett rom} =2 {to rom} other {# rom}} på samme tid";
 $vocab["no_bookings_on_holidays"] = "Du førsøker å reservere på en fridag (%s)";
 $vocab["no_bookings_on_weekends"] = "Du forsøker å reservere på en helgedag (%s)";
-$vocab["type_not_allowed"]        = 'Reservasjoner med type %1$s er ikke tillatt i %2$s';
-$vocab["type_not_allowed_day"]    = 'Reservasjoner med type %1$s er ikke tillatt i %2$ss';
-$vocab["max_create_time_before"]  = 'Du kan ikke opprette en reservasjon som slutter om mindre enn %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Du kan ikke redigere eller slette en reservasjon som starter om mindre enn %1$d %2$s';
-$vocab["max_create_time_before_start"]  = 'Du kan ikke opprette en reservasjon som starter om mer enn %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Du kan ikke redigere eller slette en reservasjon som slutter om mer enn %1$d %2$s';
+$vocab["type_not_allowed"]        = "Reservasjoner med type {type} er ikke tillatt i {room}";
+$vocab["type_not_allowed_day"]    = "Reservasjoner med type {type} er ikke tillatt i {day}er";
+$vocab["max_create_time_before"]  = "Du kan ikke opprette en reservasjon som slutter om mindre enn {duration}";
+$vocab["max_create_time_before_start"]  = "Du kan ikke opprette en reservasjon som starter om mer enn {duration}";
+$vocab["min_delete_time_before"]  = "Du kan ikke redigere eller slette en reservasjon som starter om mindre enn {duration}";
+$vocab["max_delete_time_before"]  = "Du kan ikke redigere eller slette en reservasjon som slutter om mer enn {duration}";
+$vocab["max_delete_time_before_start"]  = "Du kan ikke redigere eller slette en reservasjon som starter om mer enn {duration}";
 $vocab["earliest_booking_date"]   = "Tidligste reservasjonsdato er %s";
-$vocab["max_delete_time_before_start"]  = 'Du kan ikke redigere eller slette en reservasjon som starter om mer enn %1$d %2$s';
 $vocab["latest_booking_date"]     = "Siste reservasjonsdato er %s";
 $vocab["max_booking_duration"]    = "En reservasjon kan ikke være lenger enn {duration}";
 $vocab["max_per_day_global"]      = "Maks antall reservasjoner pr. dag pr. bruker i hele systemet er";
@@ -296,16 +297,16 @@ $vocab["max_per_month_area"]      = "Maks antall reservasjoner pr. måned pr. br
 $vocab["max_per_year_area"]       = "Maks antall reservasjoner pr. år pr. bruker i dette området er";
 $vocab["max_per_future_area"]     = "Maks antall utestående reservasjoner pr. bruker i dette området er";
 $vocab["skip_and_book"]           = "Hopp over og reserver";
-$vocab["max_secs_per_day_global"]     = 'Maks lengde på reservasjoner pr. dag pr. bruker i hele systemet er %1$s %2$s';  // eg 2 hours
-$vocab["max_secs_per_week_global"]    = 'Maks lengde på reservasjoner pr. uke pr. bruker i hele systemer er %1$s %2$s';
-$vocab["max_secs_per_month_global"]   = 'Maks lengde på reservasjoner pr. måned pr. bruker i hele systemet er %1$s %2$s';
-$vocab["max_secs_per_year_global"]    = 'Maks lengde på reservasjoner pr. år pr. bruker i hele systemet er %1$s %2$s';
-$vocab["max_secs_per_future_global"]  = 'Maks lengde på utestående reservasjoner pr. bruker i hele systemet er %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'Maks lengde på reservasjoner pr. dag pr. bruker i dette området er %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'Maks lengde på reservasjoner pr. uke pr. bruker i dette området er %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'Maks lengde på reservasjoner pr. måned pr. bruker i dette området er %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'Maks lengde på reservasjoner pr. år pr. bruker i dette området er %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'Maks lengde på utestående reservasjoner pr. bruker i dette området er %1$s %2$s';
+$vocab["max_secs_per_day_global"]     = "Maks lengde på reservasjoner pr. dag pr. bruker i hele systemet er {duration}";
+$vocab["max_secs_per_week_global"]    = "Maks lengde på reservasjoner pr. uke pr. bruker i hele systemer er {duration}";
+$vocab["max_secs_per_month_global"]   = "Maks lengde på reservasjoner pr. måned pr. bruker i hele systemet er {duration}";
+$vocab["max_secs_per_year_global"]    = "Maks lengde på reservasjoner pr. år pr. bruker i hele systemet er {duration}";
+$vocab["max_secs_per_future_global"]  = "Maks lengde på utestående reservasjoner pr. bruker i hele systemet er {duration}";
+$vocab["max_secs_per_day_area"]       = "Maks lengde på reservasjoner pr. dag pr. bruker i dette området er {duration}";
+$vocab["max_secs_per_week_area"]      = "Maks lengde på reservasjoner pr. uke pr. bruker i dette området er {duration}";
+$vocab["max_secs_per_month_area"]     = "Maks lengde på reservasjoner pr. måned pr. bruker i dette området er {duration}";
+$vocab["max_secs_per_year_area"]      = "Maks lengde på reservasjoner pr. år pr. bruker i dette området er {duration}";
+$vocab["max_secs_per_future_area"]    = "Maks lengde på utestående reservasjoner pr. bruker i dette området er {duration}";
 $vocab["skip_and_book_note"]      = "Fortsett med reservasjon, hopp over tidligere reservasjoner med konflikter";
 
 // Used in pending.php
@@ -346,10 +347,10 @@ $vocab["lost_password"]             = "Glemt passordet?";
 $vocab["get_new_password"]          = "Få nytt passord";
 $vocab["password_reset"]            = "Nullstill passord";
 $vocab["password_reset_subject"]    = "Nødvendig å nullstille passordet";
-$vocab["password_reset_body"]       = 'Det er opprettet en forespørsel om å nullstille passordet for %3$s. ' .
-                                      'Hvis du ikke kjenner til dette, overse denne e-posten. Hvis det er ' .
-                                      'riktig, klikk på lenken under for å nullstille passordet. ' .
-                                      'Lenken vil utløpe om %1$d %2$s.';
+$vocab["password_reset_body"]       = "Det er opprettet en forespørsel om å nullstille passordet for {name}. " .
+                                      "Hvis du ikke kjenner til dette, overse denne e-posten. Hvis det er " .
+                                      "riktig, klikk på lenken under for å nullstille passordet. " .
+                                      "Lenken vil utløpe om {duration}.";
 $vocab["enter_username"]            = "Oppgi brukernavnet her.";
 $vocab["enter_username_or_email"]   = "Oppgi brukernavn eller e-postadresse her.";
 $vocab["will_be_sent_instructions"] = "Du vil motta en e-post med instruksjoner om hvordan passordet skal nullstilles. " .

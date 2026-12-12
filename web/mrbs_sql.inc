@@ -279,8 +279,7 @@ function check_simultaneous(array $booking, ?int $ignore_entry_id, ?int $ignore_
   // Check whether this would break the rules
   if (($existing[$booking['start_time']] + $proposed[$booking['start_time']]) > $max_simultaneous_bookings)
   {
-    // The number is sent as a string to allow words instead of numbers in the future, eg "two" instead of 2
-    return get_vocab('no_simultaneous_bookings', strval($max_simultaneous_bookings));
+    return get_vocab('no_simultaneous_bookings', ['max' => $max_simultaneous_bookings]);
   }
 
   return null;
@@ -453,14 +452,15 @@ function check_interval(string $interval_type, array $booking, ?int $ignore_entr
       {
         if ($only_area)
         {
-          $max = to_time_string($max_secs_per_interval_area[$interval_type]);
-          return get_vocab("max_secs_per_{$interval_type}_area", $max['value'], $max['units']);
+          return get_vocab(
+            "max_secs_per_{$interval_type}_area",
+            ['duration' => get_duration_string_times($max_secs_per_interval_area[$interval_type])]
+          );
         }
-        else
-        {
-          $max = to_time_string($max_secs_per_interval_global[$interval_type]);
-          return get_vocab("max_secs_per_{$interval_type}_global", $max['value'], $max['units']);
-        }
+        return get_vocab(
+          "max_secs_per_{$interval_type}_global",
+          ['duration' => get_duration_string_times($max_secs_per_interval_global[$interval_type])]
+        );
       }
     }
     else
@@ -474,10 +474,7 @@ function check_interval(string $interval_type, array $booking, ?int $ignore_entr
         {
           return get_vocab("max_per_{$interval_type}_area") . " $max_per_interval_area[$interval_type]";
         }
-        else
-        {
-          return get_vocab("max_per_{$interval_type}_global") . " $max_per_interval_global[$interval_type]";
-        }
+        return get_vocab("max_per_{$interval_type}_global") . " $max_per_interval_global[$interval_type]";
       }
     }
 
@@ -577,8 +574,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $min_delete_ahead_secs = adjust_ahead_seconds($min_delete_ahead_secs);
       if ($booking['start_time'] - $now < $min_delete_ahead_secs + cross_dst($now, $booking['start_time']))
       {
-        $min_delete_ahead = to_time_string($min_delete_ahead_secs);
-        $violations[] = get_vocab('min_delete_time_before', $min_delete_ahead['value'], $min_delete_ahead['units']);
+        $violations[] = get_vocab(
+          'min_delete_time_before',
+          ['duration' => get_duration_string_times($min_delete_ahead)]
+        );
       }
     }
 
@@ -588,9 +587,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $edge = ($measure_max_to_start_time) ? $booking['start_time'] : $booking['end_time'];
       if ($edge - $now > $max_delete_ahead_secs + cross_dst($now, $edge))
       {
-        $max_delete_ahead = to_time_string($max_delete_ahead_secs);
-        $tag = ($measure_max_to_start_time) ? 'max_delete_time_before_start' : 'max_delete_time_before';
-        $violations[] = get_vocab($tag, $max_delete_ahead['value'], $max_delete_ahead['units']);
+        $violations[] = get_vocab(
+          ($measure_max_to_start_time) ? 'max_delete_time_before_start' : 'max_delete_time_before',
+          ['duration' => get_duration_string_times($max_delete_ahead)]
+        );
       }
     }
   }
@@ -634,8 +634,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       if (isset($room->invalid_types) &&
           in_array($booking['type'], $room->invalid_types))
       {
-        // TODO: is this the best place for the escape_html()?  Should it go closer to the output?
-        $violations[] = get_vocab('type_not_allowed', get_type_vocab($booking['type']), escape_html($room->room_name));
+        $violations[] = get_vocab(
+          'type_not_allowed',
+          ['type' => get_type_vocab($booking['type']), 'room' => $room->room_name]
+        );
       }
       // ... on this day
       if (!empty($invalid_types_days[$booking['type']]))
@@ -644,7 +646,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
         if ($overlap_date !== false)
         {
           $overlap_day = datetime_format(['pattern' => 'cccc'], $overlap_date->getTimestamp());
-          $violations[] = get_vocab('type_not_allowed_day', get_type_vocab($booking['type']), $overlap_day);
+          $violations[] = get_vocab(
+            'type_not_allowed_day',
+            ['type' => get_type_vocab($booking['type']), 'day' => $overlap_day]
+          );
         }
       }
     }
@@ -654,8 +659,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $min_create_ahead_secs = adjust_ahead_seconds($min_create_ahead_secs);
       if ($booking['start_time'] - $now < $min_create_ahead_secs + cross_dst($now, $booking['start_time']))
       {
-        $min_create_ahead = to_time_string($min_create_ahead_secs);
-        $violations[] = get_vocab('min_create_time_before', $min_create_ahead['value'], $min_create_ahead['units']);
+        $violations[] = get_vocab(
+          'min_create_time_before',
+          ['duration' => get_duration_string_times($min_create_ahead)]
+        );
       }
     }
 
@@ -672,7 +679,6 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       // Test whether the booking is being made too early, compensating for DST transitions.
       if ($edge - $now > $max_create_ahead_secs + cross_dst($now, $edge))
       {
-        $max_create_ahead = to_time_string($max_create_ahead_secs);
         if (empty($exempt_types['max_create_ahead']))
         {
           $tag = ($measure_max_to_start_time) ? 'max_create_time_before_start' : 'max_create_time_before';
@@ -681,7 +687,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
         {
           $tag = ($measure_max_to_start_time) ? 'max_create_time_before_start_type' : 'max_create_time_before_type';
         }
-        $message = get_vocab($tag, $max_create_ahead['value'], $max_create_ahead['units'], get_type_vocab($booking['type']));
+        $message = get_vocab(
+          $tag,
+          ['duration' => get_duration_string_times($max_create_ahead), 'type' => get_type_vocab($booking['type'])]
+        );
         if (isset($booking_opens_message))
         {
           $message .= '. ' . $booking_opens_message . '.';
