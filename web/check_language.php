@@ -21,7 +21,7 @@ function get_fieldset_intro() : ElementFieldset
 }
 
 
-function get_fieldset_languages(array $langs) : ElementFieldset
+function get_fieldset_languages(array $options, $selections) : ElementFieldset
 {
   $fieldset = new ElementFieldset();
 
@@ -36,7 +36,7 @@ function get_fieldset_languages(array $langs) : ElementFieldset
             'multiple' => true,
             'size' => '5'
           ])
-        ->addSelectOptions(Language::getMrbsLangs(), $langs);
+        ->addSelectOptions($options, $selections);
 
   $fieldset->addElement($field);
 
@@ -59,7 +59,7 @@ function get_fieldset_submit() : ElementFieldset
 }
 
 
-function print_form(array $langs) : void
+function print_form(array $lang_options, array $lang_selections) : void
 {
   $form = new Form(Form::METHOD_POST);
   $form->setAttributes([
@@ -70,7 +70,7 @@ function print_form(array $langs) : void
   $fieldset = new ElementFieldset();
   $fieldset->addLegend(get_vocab('language_file_checker'))
            ->addElement(get_fieldset_intro())
-           ->addElement(get_fieldset_languages($langs))
+           ->addElement(get_fieldset_languages($lang_options, $lang_selections))
            ->addElement(get_fieldset_submit());
   $form->addElement($fieldset)
        ->render();
@@ -80,8 +80,11 @@ function print_form(array $langs) : void
 // Check the user is authorised for this page
 checkAuthorised(this_page());
 
-$langs = get_form_var('langs', '[string]', [], INPUT_POST);
+$lang_options = Language::getMrbsLangs();
+$lang_selections = get_form_var('langs', '[string]', [], INPUT_POST);
+// Validate the input, eliminating any languages that are not in the options array
+$lang_selections = array_intersect($lang_options, $lang_selections);
 
 print_header();
-print_form($langs);
+print_form($lang_options, $lang_selections);
 print_footer();
