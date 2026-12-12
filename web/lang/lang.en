@@ -730,6 +730,7 @@ $vocab["date_time_separator"]   = ", ";   // For separating a date from a time
 
 // Used in check_language.php
 $vocab["language_file_checker"] = "Language file checker";
+$vocab["lang_checker_intro"]    = "This will report missing or untranslated strings in the language files.";
 $vocab["select_languages"]      = "Select one or more languages";
 $vocab["go"]                    = "Go";
 

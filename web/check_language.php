@@ -4,6 +4,7 @@ namespace MRBS;
 
 use MRBS\Form\ElementFieldset;
 use MRBS\Form\ElementP;
+use MRBS\Form\FieldDiv;
 use MRBS\Form\FieldInputSubmit;
 use MRBS\Form\FieldSelect;
 use MRBS\Form\Form;
@@ -11,10 +12,18 @@ use MRBS\Form\Form;
 require "defaultincludes.inc";
 
 
+function get_fieldset_intro() : ElementFieldset
+{
+  $fieldset = new ElementFieldset();
+  $fieldset->addElement((new ElementP())->setText(get_vocab('lang_checker_intro')));
+
+  return $fieldset;
+}
+
+
 function get_fieldset_languages() : ElementFieldset
 {
   $fieldset = new ElementFieldset();
-  $fieldset->addLegend(get_vocab('language_file_checker'));
 
   $field = new FieldSelect();
   $field->setAttributes([
@@ -57,9 +66,13 @@ function print_form() : void
            'class' => 'standard',
            'id' => 'check_language_form',
            'action' => multisite(this_page())
-         ])
-       ->addElement(get_fieldset_languages())
-       ->addElement(get_fieldset_submit())
+         ]);
+  $fieldset = new ElementFieldset();
+  $fieldset->addLegend(get_vocab('language_file_checker'))
+           ->addElement(get_fieldset_intro())
+           ->addElement(get_fieldset_languages())
+           ->addElement(get_fieldset_submit());
+  $form->addElement($fieldset)
        ->render();
 }
 
