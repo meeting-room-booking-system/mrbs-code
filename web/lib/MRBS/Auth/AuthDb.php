@@ -15,8 +15,6 @@ use function MRBS\get_duration_string_times;
 use function MRBS\get_vocab;
 use function MRBS\multisite;
 use function MRBS\parse_email;
-use function MRBS\to_time_string;
-use function MRBS\row_cast_columns;
 use function MRBS\url_base;
 
 class AuthDb extends AuthDbAbstract
