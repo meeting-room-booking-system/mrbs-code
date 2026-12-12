@@ -487,6 +487,18 @@ class Language
 
 
   /**
+   * Get a list of the languages supported for MRBS text strings.
+   *
+   * @return string[] For example ['en', 'fr', 'sv']
+   */
+  public static function getMrbsLangs() : array
+  {
+    $mrbs = self::LANG_DIRS['mrbs'];
+    return self::getLangtags($mrbs['dir'], $mrbs['prefix']);
+  }
+
+
+  /**
    * Sets the locale, removing any aliases and trying the possible variants appropriate to the OS.
    *
    * @return string|false The new current locale, or false if the locale functionality is not implemented
