@@ -92,6 +92,7 @@ against the existing list of users in the CMS.
 | `cas` | Users are validated against a CAS server | - Federated login<br>- Single signon<br>- Single signoff | - Requires a CAS server |
 | `saml` | Users are validated against a SimpleSamlPhp installation running on the same server | - Federated login<br>- Single signon<br>- Single signoff<br>- Hooks into SAML infra | - Must set up SimpleSamlPhp<br>- SAML knowledge recommended |
 | `idcheck` | For use with mod_idcheck idcheck.sourceforge.net Must be used together with the 'remote_user' session scheme. |  |  |
+| `paia` | Users are validated against Patrons Account Information API (PAIA). | If available in library institution, setup is simple with php sessions
 
 ### External authentication programs
 | Program | Description | Pros | Cons |
@@ -745,6 +746,29 @@ https://simplesamlphp.org/docs/stable/simplesamlphp-sp
 
 See wix/README
 
+### PAIA Authentication
+--------------------
+
+Patrons Account Information API (PAIA; https://gbv.github.io/paia/paia.html) only  requires these settings in the config (only works with default session type ($auth["session"] = "php"))
+
+```php
+$auth["type"]           = "paia";
+
+// Set your server without trailing slash
+$auth["paia"]["host"]   = "https://paia.gbv.de/DE-830"; 
+
+// Set any format for the display Name with #NAME and #BARCODE; falls back to 
+// Barcode if empty. 
+// DO NOT CHANGE when productive with reservations (login and entries are 
+// connected by this!)
+$auth["paia"]["format"] = "#NAME (#BARCODE)"; 
+
+// (Deny user groups access; for example allow reservation only for faculty members and deny it for external users)
+$auth["paia"]["restrict"]= array(29, 30, 31, 32, 33, 39, 40, 42, 43, 44, 48, 49, 60, 80); 
+
+// As the entered login name
+$auth["admin"][]        = "08300173390"; 
+```
 
 ## External Authentication Programs Configuration
 
