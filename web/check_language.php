@@ -77,9 +77,18 @@ function print_form(array $lang_options, array $lang_selections) : void
 }
 
 
+function check_langs(array $langs) : void
+{
+  foreach ($langs as $lang)
+  {
+    echo "<h2>" . get_vocab('checking_lang', ['lang' => escape_html($lang)]) . "</h2>";
+  }
+}
+
 // Check the user is authorised for this page
 checkAuthorised(this_page());
 
+$submit = get_form_var('submit', 'string', '', INPUT_POST);
 $lang_options = Language::getMrbsLangs();
 $lang_selections = get_form_var('langs', '[string]', [], INPUT_POST);
 // Validate the input, eliminating any languages that are not in the options array
@@ -87,4 +96,10 @@ $lang_selections = array_intersect($lang_options, $lang_selections);
 
 print_header();
 print_form($lang_options, $lang_selections);
+
+if (!empty($submit))
+{
+  check_langs($lang_selections);
+}
+
 print_footer();
