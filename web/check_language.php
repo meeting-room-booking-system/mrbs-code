@@ -130,6 +130,11 @@ checkAuthorised(this_page());
 
 $submit = get_form_var('submit', 'string', '', INPUT_POST);
 $lang_options = Language::getMrbsLangs();
+// Remove the default language from the options
+if (false !== ($offset = array_search(Language::DEFAULT_LOCALE, $lang_options)))
+{
+  array_splice($lang_options, $offset, 1);
+}
 $lang_selections = get_form_var('langs', '[string]', [], INPUT_POST);
 // Validate the input, eliminating any languages that are not in the options array
 $lang_selections = array_intersect($lang_options, $lang_selections);
