@@ -1578,8 +1578,8 @@ table.language {
 }
 
 .language th, .language td {
-  border: 1px solid black;
-  padding: 0.2em 0.5em;
+  border: 1px solid #888888;
+  padding: 0.3em 0.6em;
   text-align: left;
 }
 
