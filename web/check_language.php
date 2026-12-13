@@ -4,6 +4,7 @@ namespace MRBS;
 
 use MRBS\Form\ElementFieldset;
 use MRBS\Form\ElementP;
+use MRBS\Form\FieldInputCheckbox;
 use MRBS\Form\FieldInputSubmit;
 use MRBS\Form\FieldSelect;
 use MRBS\Form\Form;
@@ -22,7 +23,7 @@ function get_fieldset_intro() : ElementFieldset
 }
 
 
-function get_fieldset_languages(array $options, $selections) : ElementFieldset
+function get_fieldset_languages(array $options, array $selections, bool $update) : ElementFieldset
 {
   $fieldset = new ElementFieldset();
 
@@ -40,6 +41,13 @@ function get_fieldset_languages(array $options, $selections) : ElementFieldset
             'size' => '5'
           ])
         ->addSelectOptions($options, $selections);
+
+  $fieldset->addElement($field);
+
+  $field = new FieldInputCheckbox();
+  $field->setLabel(get_vocab('update_files'))
+        ->setControlAttribute('name', 'update')
+        ->setChecked($update);
 
   $fieldset->addElement($field);
 
@@ -62,7 +70,7 @@ function get_fieldset_submit() : ElementFieldset
 }
 
 
-function print_form(array $lang_options, array $lang_selections) : void
+function print_form(array $lang_options, array $lang_selections, bool $update) : void
 {
   $form = new Form(Form::METHOD_POST);
   $form->setAttributes([
@@ -73,7 +81,7 @@ function print_form(array $lang_options, array $lang_selections) : void
   $fieldset = new ElementFieldset();
   $fieldset->addLegend(get_vocab('language_file_checker'))
            ->addElement(get_fieldset_intro())
-           ->addElement(get_fieldset_languages($lang_options, $lang_selections))
+           ->addElement(get_fieldset_languages($lang_options, $lang_selections, $update))
            ->addElement(get_fieldset_submit());
   $form->addElement($fieldset)
        ->render();
@@ -153,6 +161,8 @@ function check_langs(array $langs) : void
 checkAuthorised(this_page());
 
 $submit = get_form_var('submit', 'string', '', INPUT_POST);
+$update = get_form_var('update', 'bool', false, INPUT_POST);
+
 $lang_options = Language::getMrbsLangs();
 // Remove the default language from the options
 if (false !== ($offset = array_search(Language::DEFAULT_LOCALE, $lang_options)))
@@ -164,7 +174,7 @@ $lang_selections = get_form_var('langs', '[string]', [], INPUT_POST);
 $lang_selections = array_intersect($lang_options, $lang_selections);
 
 print_header();
-print_form($lang_options, $lang_selections);
+print_form($lang_options, $lang_selections, $update);
 
 if (!empty($submit))
 {

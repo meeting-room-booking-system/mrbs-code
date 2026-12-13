@@ -731,8 +731,10 @@ $vocab["date_time_separator"]   = ", ";   // For separating a date from a time
 // Used in check_language.php
 $vocab["language_file_checker"] = "Language file checker";
 $vocab["lang_checker_intro"]    = "This will report missing or untranslated strings in the language files. " .
-  "The reference language is {lang}.";
+  "The reference language is {lang}.  To update the files the web user requires write permission on the files " .
+  "and directory.";
 $vocab["select_languages"]      = "Select one or more languages";
+$vocab["update_files"]          = "Update files";
 $vocab["go"]                    = "Go";
 $vocab["checking_lang"]         = "Language: {lang}";
 $vocab["problem"]               = "Problem";
