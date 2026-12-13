@@ -734,6 +734,11 @@ $vocab["lang_checker_intro"]    = "This will report missing or untranslated stri
 $vocab["select_languages"]      = "Select one or more languages";
 $vocab["go"]                    = "Go";
 $vocab["checking_lang"]         = "Language: {lang}";
+$vocab["problem"]               = "Problem";
+$vocab["key"]                   = "Key";
+$vocab["value"]                 = "Value";
+$vocab["missing"]               = "Missing";
+$vocab["not_translated"]        = "Not translated?";
 
 // Used in DataTables
 $vocab["dt_all"]             = "All";

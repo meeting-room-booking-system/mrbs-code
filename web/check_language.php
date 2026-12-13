@@ -79,9 +79,49 @@ function print_form(array $lang_options, array $lang_selections) : void
 
 function check_langs(array $langs) : void
 {
+  $reference = Language::getInstance()->loadVocab(Language::DEFAULT_LOCALE, true);
+
   foreach ($langs as $lang)
   {
     echo "<h2>" . get_vocab('checking_lang', ['lang' => escape_html($lang)]) . "</h2>";
+    $vocab = Language::getInstance()->loadVocab($lang, true);
+    $n = [
+      'total' => 0,
+      'missing' => 0,
+      'not_translated' => 0
+    ];
+    echo "<table>\n";
+    echo "<thead>\n";
+    echo "<tr>\n";
+    foreach (['problem', 'key', 'value'] as $tag)
+    {
+      echo "<th>" . get_vocab($tag) . "</th>\n";
+    }
+    echo "</tr>\n";
+    echo "</thead>\n";
+
+    echo "<tbody>\n";
+    foreach ($reference as $key => $value)
+    {
+      unset($problem);
+      $n['total']++;
+      if (!isset($vocab[$key]))
+      {
+        $n['missing']++;
+        $problem = 'missing';
+      }
+      elseif (($vocab[$key] === $value) && ($value !== ''))
+      {
+        $n['not_translated']++;
+        $problem = 'not_translated';
+      }
+      if (isset($problem))
+      {
+        echo "<tr><td>" . escape_html(get_vocab($problem)) . "</td><td>" . escape_html($key) . "</td><td>" . escape_html($value) . "</td></tr>\n";
+      }
+    }
+    echo "</tbody>\n";
+    echo "</table>\n";
   }
 }
 
