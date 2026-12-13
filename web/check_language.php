@@ -77,6 +77,31 @@ function print_form(array $lang_options, array $lang_selections) : void
 }
 
 
+function print_summary(array $n) : void
+{
+  $n['translated'] = $n['total'] - ($n['missing'] + $n['not_translated']);
+  $keys = ['translated', 'missing', 'not_translated', 'total'];
+  echo '<table class="language_summary">'. "\n";
+  echo "<thead>\n";
+  echo "<tr>\n";
+  foreach ($keys as $tag)
+  {
+    echo "<th>" . escape_html(get_vocab($tag)) . "</th>\n";
+  }
+  echo "</tr>\n";
+  echo "</thead>\n";
+  echo "<tbody>\n";
+  echo "<tr>\n";
+  foreach ($keys as $tag)
+  {
+    echo "<td>" . $n[$tag] . "</td>\n";
+  }
+  echo "</tr>\n";
+  echo "</tbody>\n";
+  echo "</table>\n";
+}
+
+
 function check_langs(array $langs) : void
 {
   $reference = Language::getInstance()->loadVocab(Language::DEFAULT_LOCALE, true);
@@ -122,6 +147,8 @@ function check_langs(array $langs) : void
     }
     echo "</tbody>\n";
     echo "</table>\n";
+    // Add a summary
+    print_summary($n);
   }
 }
 

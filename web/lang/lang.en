@@ -739,6 +739,7 @@ $vocab["key"]                   = "Key";
 $vocab["value"]                 = "Value";
 $vocab["missing"]               = "Missing";
 $vocab["not_translated"]        = "Not translated?";
+$vocab["translated"]            = "Translated";
 
 // Used in DataTables
 $vocab["dt_all"]             = "All";
