@@ -15,7 +15,9 @@ require "defaultincludes.inc";
 function get_fieldset_intro() : ElementFieldset
 {
   $fieldset = new ElementFieldset();
-  $fieldset->addElement((new ElementP())->setText(get_vocab('lang_checker_intro')));
+  $fieldset->addElement((new ElementP())->setText(get_vocab(
+    'lang_checker_intro',
+    ['lang' => Language::DEFAULT_LOCALE])));
 
   return $fieldset;
 }
@@ -34,6 +36,8 @@ function get_fieldset_languages(array $options, $selections) : ElementFieldset
         ->setControlAttributes([
             'name' => 'langs[]',
             'multiple' => true,
+            'required' => true,
+            'placeholder' => get_vocab('select_languages'),
             'size' => '5'
           ])
         ->addSelectOptions($options, $selections);
