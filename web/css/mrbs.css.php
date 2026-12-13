@@ -1572,6 +1572,20 @@ div.div_select.outside {
   background-color: transparent;
 }
 
+/* -------- CHECK_LANGUAGE.PHP ----------------------*/
+table.language {
+  border-collapse: collapse;
+}
+
+.language th, .language td {
+  border: 1px solid black;
+  padding: 0.2em 0.5em;
+  text-align: left;
+}
+
+.language td:first-of-type {
+  white-space: nowrap;
+}
 
 /* ------------ DEL.PHP -----------------------------*/
 div#del_room_confirm {

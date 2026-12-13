@@ -90,12 +90,12 @@ function check_langs(array $langs) : void
       'missing' => 0,
       'not_translated' => 0
     ];
-    echo "<table>\n";
+    echo '<table class="language">' . "\n";
     echo "<thead>\n";
     echo "<tr>\n";
     foreach (['problem', 'key', 'value'] as $tag)
     {
-      echo "<th>" . get_vocab($tag) . "</th>\n";
+      echo "<th>" . escape_html(get_vocab($tag)) . "</th>\n";
     }
     echo "</tr>\n";
     echo "</thead>\n";
