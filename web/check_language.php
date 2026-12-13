@@ -4,7 +4,6 @@ namespace MRBS;
 
 use MRBS\Form\ElementFieldset;
 use MRBS\Form\ElementP;
-use MRBS\Form\FieldDiv;
 use MRBS\Form\FieldInputSubmit;
 use MRBS\Form\FieldSelect;
 use MRBS\Form\Form;
