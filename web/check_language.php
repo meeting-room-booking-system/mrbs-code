@@ -80,23 +80,17 @@ function print_form(array $lang_options, array $lang_selections) : void
 function print_summary(array $n) : void
 {
   $n['translated'] = $n['total'] - ($n['missing'] + $n['not_translated']);
-  $keys = ['translated', 'missing', 'not_translated', 'total'];
+  $keys = ['translated', 'not_translated', 'missing', 'total'];
   echo '<table class="language_summary">'. "\n";
-  echo "<thead>\n";
-  echo "<tr>\n";
-  foreach ($keys as $tag)
-  {
-    echo "<th>" . escape_html(get_vocab($tag)) . "</th>\n";
-  }
-  echo "</tr>\n";
-  echo "</thead>\n";
   echo "<tbody>\n";
-  echo "<tr>\n";
+
   foreach ($keys as $tag)
   {
-    echo "<td>" . $n[$tag] . "</td>\n";
+    echo "<tr>\n";
+    echo "<th>" . escape_html(get_vocab($tag)) . "</th><td>" . $n[$tag] . "</td>\n";
+    echo "</tr>\n";
   }
-  echo "</tr>\n";
+
   echo "</tbody>\n";
   echo "</table>\n";
 }

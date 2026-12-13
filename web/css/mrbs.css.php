@@ -1587,6 +1587,19 @@ table.language {
   white-space: nowrap;
 }
 
+table.language_summary {
+  margin-top: 1em;
+  text-align: right;
+}
+
+.language_summary th, .language_summary td {
+  padding: 0.1em 0.6em 0.1em 0;
+}
+
+.language_summary tbody tr:nth-child(odd) th {
+  background-color: inherit;
+}
+
 /* ------------ DEL.PHP -----------------------------*/
 div#del_room_confirm {
   text-align: center;
