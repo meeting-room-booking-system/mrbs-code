@@ -107,6 +107,25 @@ function print_summary(array $n) : void
 }
 
 
+function print_update_summary(array $added, $removed) : void
+{
+  foreach (['removed', 'added'] as $var)
+  {
+    echo "<p>" . escape_html(get_vocab("{$var}_summary", ['n' => count($$var)])) . "</p>\n";
+  }
+
+  if (count($$var) > 0)
+  {
+    echo "<ul>\n";
+    foreach ($$var as $value)
+    {
+      echo "<li>" . escape_html($value) . "</li>\n";
+    }
+    echo "</ul>\n";
+  }
+}
+
+
 /**
  * Check whether a line starts a statement.
  *
@@ -257,6 +276,8 @@ function update_langs(array $langs) : void
     {
       throw new \Exception("Failed to rename $filename$new_suffix to $$filename");
     }
+
+    print_update_summary($added, $removed);
   }
 }
 

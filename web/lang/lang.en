@@ -743,6 +743,8 @@ $vocab["value"]                 = "Value";
 $vocab["missing"]               = "Missing";
 $vocab["not_translated"]        = "Not translated?";
 $vocab["translated"]            = "Translated";
+$vocab["added_summary"]         = "{n, plural, zero {No tokens have} one {# token has} other {# tokens have}} been added.";
+$vocab["removed_summary"]       = "{n, plural, zero {No tokens have} one {# token has} other {# tokens have}} been removed.";
 
 // Used in DataTables
 $vocab["dt_all"]             = "All";
