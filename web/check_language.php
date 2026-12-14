@@ -114,7 +114,7 @@ function print_summary(array $n) : void
  */
 function is_statement_start(string $line)
 {
-  $pattern_start = '/^\$vocab\["([^"]+)"]/';
+  $pattern_start = '/^\$vocab\[(?|"([^"]+)"|\'([^\']+)\')]/';
   return (preg_match($pattern_start, $line, $matches)) ? $matches[1] : false;
 }
 
