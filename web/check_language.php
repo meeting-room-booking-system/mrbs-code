@@ -185,151 +185,154 @@ function get_statements(string $lang) : array
 }
 
 
-function update_langs(array $langs) : void
+function update_lang(string $lang) : void
 {
-  // Get the statements for the reference language
-  $ref_statements = get_statements(Language::DEFAULT_LOCALE);
+  static $ref_statements;
+
+  if (!isset($ref_statements))
+  {
+    // Get the statements for the reference language
+    $ref_statements = get_statements(Language::DEFAULT_LOCALE);
+  }
 
   $new_suffix = '.new';
   $old_suffix = '.old';
 
-  foreach ($langs as $lang)
+  // Regenerate the reference keys (we'll remove elements from the array as we read through the target language)
+  $ref_keys = array_keys($ref_statements);
+
+  // Get the statements for the target language
+  $target_statements = get_statements($lang);
+  $target_keys = array_keys($target_statements);
+
+  // Work out which tokens are missing from the target language
+  $missing_keys = array_diff($ref_keys, $target_keys);
+  // Work out which tokens are present in the target language but not in the reference language
+  $extra_keys = array_diff($target_keys, $ref_keys);
+
+  $filename = Language::getMrbsLangPath($lang);
+  if (false === ($in_handle = fopen($filename, 'r')))
   {
-    // Regenerate the reference keys (we'll remove elements from the array as we read through the target language)
-    $ref_keys = array_keys($ref_statements);
-
-    // Get the statements for the target language
-    $target_statements = get_statements($lang);
-    $target_keys = array_keys($target_statements);
-
-    // Work out which tokens are missing from the target language
-    $missing_keys = array_diff($ref_keys, $target_keys);
-    // Work out which tokens are present in the target language but not in the reference language
-    $extra_keys = array_diff($target_keys, $ref_keys);
-
-    $filename = Language::getMrbsLangPath($lang);
-    if (false === ($in_handle = fopen($filename, 'r')))
-    {
-      throw new Exception("Unable to open file $filename for reading");
-    }
-    if (false === ($out_handle = fopen($filename . $new_suffix, 'w')))
-    {
-      throw new Exception("Unable to open file $filename$new_suffix for writing");
-    }
-
-    $added = [];
-    $removed = [];
-
-    while (false !== ($line = fgets($in_handle)))
-    {
-      // If it's not the start of a statement (eg a comment or whitespace), write it to the output file and continue
-      if (false === ($token = is_statement_start($line)))
-      {
-        fwrite($out_handle, $line);
-        continue;
-      }
-
-      // If this is one of the extra keys, then ignore it.
-      if (in_array($token, $extra_keys))
-      {
-        $removed[] = $token;
-      }
-      else
-      {
-        while ((null !== ($ref_key = array_shift($ref_keys))) &&
-               ($ref_key !== $token) &&
-               in_array($ref_key, $missing_keys))
-        {
-          $added[] = $ref_key;
-          fwrite($out_handle, $ref_statements[$ref_key]);
-        }
-        fwrite($out_handle, $target_statements[$token]);
-      }
-      // Advance to the end of the statement
-      while (!is_statement_end($line))
-      {
-        if (false === ($line = fgets($in_handle)))
-        {
-          // Probably due to a syntax error in the target file
-          throw new \RuntimeException("Unexpected end of file");
-        }
-      }
-    }
-
-    // We've got to the end of the target file.  Any keys left in $ref_keys will be missing keys.
-    foreach ($ref_keys as $ref_key)
-    {
-      $added[] = $ref_key;
-      fwrite($out_handle, $ref_statements[$ref_key]);
-    }
-
-    // Close the file handles
-    fclose($in_handle);
-    fclose($out_handle);
-
-    // Rename the files
-    if (!rename($filename, $filename . $old_suffix))
-    {
-      throw new \Exception("Failed to rename $filename to $filename$old_suffix");
-    }
-    if (!rename($filename . $new_suffix, $filename))
-    {
-      throw new \Exception("Failed to rename $filename$new_suffix to $$filename");
-    }
-
-    print_update_summary($added, $removed);
+    throw new Exception("Unable to open file $filename for reading");
   }
+  if (false === ($out_handle = fopen($filename . $new_suffix, 'w')))
+  {
+    throw new Exception("Unable to open file $filename$new_suffix for writing");
+  }
+
+  $added = [];
+  $removed = [];
+
+  while (false !== ($line = fgets($in_handle)))
+  {
+    // If it's not the start of a statement (eg a comment or whitespace), write it to the output file and continue
+    if (false === ($token = is_statement_start($line)))
+    {
+      fwrite($out_handle, $line);
+      continue;
+    }
+
+    // If this is one of the extra keys, then ignore it.
+    if (in_array($token, $extra_keys))
+    {
+      $removed[] = $token;
+    }
+    else
+    {
+      while ((null !== ($ref_key = array_shift($ref_keys))) &&
+             ($ref_key !== $token) &&
+             in_array($ref_key, $missing_keys))
+      {
+        $added[] = $ref_key;
+        fwrite($out_handle, $ref_statements[$ref_key]);
+      }
+      fwrite($out_handle, $target_statements[$token]);
+    }
+    // Advance to the end of the statement
+    while (!is_statement_end($line))
+    {
+      if (false === ($line = fgets($in_handle)))
+      {
+        // Probably due to a syntax error in the target file
+        throw new \RuntimeException("Unexpected end of file");
+      }
+    }
+  }
+
+  // We've got to the end of the target file.  Any keys left in $ref_keys will be missing keys.
+  foreach ($ref_keys as $ref_key)
+  {
+    $added[] = $ref_key;
+    fwrite($out_handle, $ref_statements[$ref_key]);
+  }
+
+  // Close the file handles
+  fclose($in_handle);
+  fclose($out_handle);
+
+  // Rename the files
+  if (!rename($filename, $filename . $old_suffix))
+  {
+    throw new \Exception("Failed to rename $filename to $filename$old_suffix");
+  }
+  if (!rename($filename . $new_suffix, $filename))
+  {
+    throw new \Exception("Failed to rename $filename$new_suffix to $$filename");
+  }
+
+  print_update_summary($added, $removed);
 }
 
 
-function check_langs(array $langs) : void
+function check_lang(string $lang) : void
 {
-  $reference = Language::getInstance()->loadVocab(Language::DEFAULT_LOCALE, true);
+  static $reference;
 
-  foreach ($langs as $lang)
+  if (!isset($reference))
   {
-    echo "<h2>" . get_vocab('checking_lang', ['lang' => escape_html($lang)]) . "</h2>";
-    $vocab = Language::getInstance()->loadVocab($lang, true);
-    $n = [
-      'total' => 0,
-      'missing' => 0,
-      'not_translated' => 0
-    ];
-    echo '<table class="language">' . "\n";
-    echo "<thead>\n";
-    echo "<tr>\n";
-    foreach (['problem', 'key', 'value'] as $tag)
-    {
-      echo "<th>" . escape_html(get_vocab($tag)) . "</th>\n";
-    }
-    echo "</tr>\n";
-    echo "</thead>\n";
-
-    echo "<tbody>\n";
-    foreach ($reference as $key => $value)
-    {
-      unset($problem);
-      $n['total']++;
-      if (!isset($vocab[$key]))
-      {
-        $n['missing']++;
-        $problem = 'missing';
-      }
-      elseif (($vocab[$key] === $value) && ($value !== ''))
-      {
-        $n['not_translated']++;
-        $problem = 'not_translated';
-      }
-      if (isset($problem))
-      {
-        echo "<tr><td>" . escape_html(get_vocab($problem)) . "</td><td>" . escape_html($key) . "</td><td>" . escape_html($value) . "</td></tr>\n";
-      }
-    }
-    echo "</tbody>\n";
-    echo "</table>\n";
-    // Add a summary
-    print_summary($n);
+    $reference = Language::getInstance()->loadVocab(Language::DEFAULT_LOCALE, true);
   }
+
+  $vocab = Language::getInstance()->loadVocab($lang, true);
+  $n = [
+    'total' => 0,
+    'missing' => 0,
+    'not_translated' => 0
+  ];
+  echo '<table class="language">' . "\n";
+  echo "<thead>\n";
+  echo "<tr>\n";
+  foreach (['problem', 'key', 'value'] as $tag)
+  {
+    echo "<th>" . escape_html(get_vocab($tag)) . "</th>\n";
+  }
+  echo "</tr>\n";
+  echo "</thead>\n";
+
+  echo "<tbody>\n";
+  foreach ($reference as $key => $value)
+  {
+    unset($problem);
+    $n['total']++;
+    if (!isset($vocab[$key]))
+    {
+      $n['missing']++;
+      $problem = 'missing';
+    }
+    elseif (($vocab[$key] === $value) && ($value !== ''))
+    {
+      $n['not_translated']++;
+      $problem = 'not_translated';
+    }
+    if (isset($problem))
+    {
+      echo "<tr><td>" . escape_html(get_vocab($problem)) . "</td><td>" . escape_html($key) . "</td><td>" . escape_html($value) . "</td></tr>\n";
+    }
+  }
+  echo "</tbody>\n";
+  echo "</table>\n";
+  // Add a summary
+  print_summary($n);
 }
 
 $submit = get_form_var('submit', 'string', '', INPUT_POST);
@@ -357,14 +360,19 @@ $lang_selections = array_intersect($lang_options, $lang_selections);
 print_header();
 print_form($lang_options, $lang_selections, $update);
 
-if ($update)
-{
-  update_langs($lang_selections);
-}
-
 if (!empty($submit))
 {
-  check_langs($lang_selections);
+  foreach ($lang_selections as $lang)
+  {
+    echo "<h2>" . get_vocab('checking_lang', ['lang' => escape_html($lang)]) . "</h2>";
+
+    if ($update)
+    {
+      update_lang($lang);
+    }
+
+    check_lang($lang);
+  }
 }
 
 print_footer();
