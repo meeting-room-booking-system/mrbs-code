@@ -498,6 +498,12 @@ class Language
   }
 
 
+  public static function getMrbsLangPath(string $lang) : string
+  {
+    return self::getLangPath('mrbs', $lang);
+  }
+
+
   /**
    * Sets the locale, removing any aliases and trying the possible variants appropriate to the OS.
    *

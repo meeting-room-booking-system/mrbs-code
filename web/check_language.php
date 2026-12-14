@@ -107,6 +107,77 @@ function print_summary(array $n) : void
 }
 
 
+/**
+ * Check whether a line starts a statement.
+ *
+ * @return false|string The key of the statement, or false if the line does not start a statement.
+ */
+function is_statement_start(string $line)
+{
+  $pattern_start = '/^\$vocab\["([^"]+)"]/';
+  return (preg_match($pattern_start, $line, $matches)) ? $matches[1] : false;
+}
+
+
+/**
+ * Check whether a line ends a statement.
+ */
+function is_statement_end(string $line) : bool
+{
+  $pattern_end = '/;\s*(?:(?:#|\/\/).*)?$/';
+  return (bool) preg_match($pattern_end, $line);
+}
+
+
+function get_statements(string $lang) : array
+{
+  $filename = Language::getMrbsLangPath($lang);
+  if (false === ($handle = fopen($filename, 'r')))
+  {
+    throw new Exception("Unable to open file $filename for reading");
+  }
+
+  $result = [];
+
+  // Cycle through the file, line by line, assembling the statements, which can consist of one or more lines.
+  while (false !== ($line = fgets($handle)))
+  {
+    // Of we've started a statement, append this line to it.
+    if (isset($statement))
+    {
+      $statement .= $line;
+    }
+    // Otherwise, if this is the start of a new statement, make this line the first line and remember the token.
+    elseif (false !== ($token = is_statement_start($line)))
+    {
+      $statement = $line;
+    }
+
+    // And if this line is also the end of a statement, close it off and add it to the array.
+    if (isset($statement) && is_statement_end($line))
+    {
+      $result[$token] = $statement;
+      unset($statement);
+    }
+  }
+
+  fclose($handle);
+  return $result;
+}
+
+
+function update_langs(array $langs) : void
+{
+  // Get the statements for the reference language
+  $ref_statements = get_statements(Language::DEFAULT_LOCALE);
+  var_dump($ref_statements);
+  foreach ($langs as $lang)
+  {
+
+  }
+}
+
+
 function check_langs(array $langs) : void
 {
   $reference = Language::getInstance()->loadVocab(Language::DEFAULT_LOCALE, true);
@@ -181,6 +252,11 @@ $lang_selections = array_intersect($lang_options, $lang_selections);
 
 print_header();
 print_form($lang_options, $lang_selections, $update);
+
+if ($update)
+{
+  update_langs($lang_selections);
+}
 
 if (!empty($submit))
 {
