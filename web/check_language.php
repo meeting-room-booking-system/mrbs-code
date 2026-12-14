@@ -200,7 +200,6 @@ function update_langs(array $langs) : void
 
     $added = [];
     $removed = [];
-    $seen = [];
 
     while (false !== ($line = fgets($in_handle)))
     {
@@ -237,11 +236,26 @@ function update_langs(array $langs) : void
         }
       }
     }
+
     // We've got to the end of the target file.  Any keys left in $ref_keys will be missing keys.
     foreach ($ref_keys as $ref_key)
     {
       $added[] = $ref_key;
       fwrite($out_handle, $ref_statements[$ref_key]);
+    }
+
+    // Close the file handles
+    fclose($in_handle);
+    fclose($out_handle);
+
+    // Rename the files
+    if (!rename($filename, $filename . $old_suffix))
+    {
+      throw new \Exception("Failed to rename $filename to $filename$old_suffix");
+    }
+    if (!rename($filename . $new_suffix, $filename))
+    {
+      throw new \Exception("Failed to rename $filename$new_suffix to $$filename");
     }
   }
 }
