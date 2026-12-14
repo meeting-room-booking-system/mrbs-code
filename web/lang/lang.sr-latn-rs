@@ -420,7 +420,7 @@ $vocab["deletefollowing"]    = "This will delete the following bookings";
 $vocab["sure"]               = "Are you sure?";
 $vocab["YES"]                = "YES";
 $vocab["NO"]                 = "NO";
-$vocab["delarea"]            = "You must delete all rooms in this area before you can delete it<p>";
+$vocab["delarea"]            = "You must delete all rooms in this area before you can delete it.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "About MRBS";

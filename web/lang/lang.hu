@@ -401,7 +401,7 @@ $vocab["deletefollowing"]    = "Ez a művelet törli az alábbi foglalásokat";
 $vocab["sure"]               = "Biztos vagy benne?";
 $vocab["YES"]                = "IGEN";
 $vocab["NO"]                 = "NEM";
-$vocab["delarea"]            = "A helyszín törlése előtt törölnöd kell a helyszínhez tartozó tárgyalókat<p>";
+$vocab["delarea"]            = "A helyszín törlése előtt törölnöd kell a helyszínhez tartozó tárgyalókat.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Az MRBS-ről";

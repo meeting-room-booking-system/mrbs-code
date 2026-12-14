@@ -424,7 +424,7 @@ $vocab["deletefollowing"]    = "To skasuje aktualne rezerwacje";
 $vocab["sure"]               = "Czy aby na pewno?";
 $vocab["YES"]                = "TAK";
 $vocab["NO"]                 = "NIE";
-$vocab["delarea"]            = "Musisz usunąc wszystkie pokoje w tej strefie przed usunięciem jej<p>";
+$vocab["delarea"]            = "Musisz usunąc wszystkie pokoje w tej strefie przed usunięciem jej.";
 
 // Uzyte w help.php
 $vocab["about_mrbs"]         = "Informacje o MRBS";

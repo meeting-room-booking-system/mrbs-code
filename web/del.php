@@ -188,12 +188,10 @@ if ($type == "area")
   {
     // There are rooms left in the area
     print_header($context);
-    echo "<p>\n";
-    echo get_vocab("delarea");
+    echo "<p>" . get_vocab("delarea") . "</p>\n";
     $query_vars = array('area' => $area);
     $query = http_build_query($query_vars, '', '&');
-    echo '<a href="' . escape_html(multisite("admin.php?$query")) . '">' . get_vocab('back') . '</a>';
-    echo "</p>\n";
+    echo '<p><a href="' . escape_html(multisite("admin.php?$query")) . '">' . get_vocab('back') . "</a></p>\n";
     print_footer();
     exit;
   }

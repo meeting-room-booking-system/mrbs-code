@@ -418,7 +418,7 @@ $vocab["deletefollowing"]    = "Seuraavat varaukset poistetaan";
 $vocab["sure"]               = "Oletko varma?";
 $vocab["YES"]                = "KYLLÄ";
 $vocab["NO"]                 = "EN";
-$vocab["delarea"]            = "Sinun täytyy poistaa kaikki alueen huoneet ennnen kuin voit poistaa alueen.<p>";
+$vocab["delarea"]            = "Sinun täytyy poistaa kaikki alueen huoneet ennnen kuin voit poistaa alueen.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Tietoja varausjärjestelmästä";

@@ -465,7 +465,7 @@ $vocab["and_n_more"]         = "dan %s lagi";  // %s rather than %d because n is
 $vocab["sure"]               = "Adakah anda pasti?";
 $vocab["YES"]                = "YA";
 $vocab["NO"]                 = "TIDAK";
-$vocab["delarea"]            = "Anda mesti menghapusk<p>";
+$vocab["delarea"]            = "Anda mesti menghapusk";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Mengenai MRBS";

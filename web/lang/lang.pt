@@ -354,7 +354,7 @@ $vocab["deletefollowing"]    = "Esta acção apagará as seguintes Marcações";
 $vocab["sure"]               = "Tem a certeza?";
 $vocab["YES"]                = "Sim";
 $vocab["NO"]                 = "Não";
-$vocab["delarea"]            = "Tem que apagar todas as salas nesta área antes de a poder apagar<p>";
+$vocab["delarea"]            = "Tem que apagar todas as salas nesta área antes de a poder apagar.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Sobre o MRBS";

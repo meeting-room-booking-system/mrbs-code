@@ -610,7 +610,7 @@ $vocab["and_n_more"]         = "og %s til";  // %s rather than %d because n is t
 $vocab["sure"]               = "Er du sikker?";
 $vocab["YES"]                = "JA";
 $vocab["NO"]                 = "NEI";
-$vocab["delarea"]            = "Du må slette alle rommene under området før du kan slette området<p>";
+$vocab["delarea"]            = "Du må slette alle rommene under området før du kan slette området.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Om MRBS";
