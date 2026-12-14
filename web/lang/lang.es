@@ -610,7 +610,7 @@ $vocab["and_n_more"]              = "y %s más";  // %s rather than %d because n
 $vocab["sure"]                    = "¿Está seguro?";
 $vocab["YES"]                     = "SÍ";
 $vocab["NO"]                      = "NO";
-$vocab["delarea"]                 = "Debe eliminar todas las salas antes de eliminar esta área<p>";
+$vocab["delarea"]                 = "Debe eliminar todas las salas antes de eliminar esta área.";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Acerca de MRBS";

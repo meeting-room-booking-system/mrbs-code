@@ -434,7 +434,7 @@ $vocab["deletefollowing"]    = "Aksi ini akan menghapus pesanan berikut";
 $vocab["sure"]               = "Apakah anda yakin?";
 $vocab["YES"]                = "Ya";
 $vocab["NO"]                 = "Tidak";
-$vocab["delarea"]            = "Anda harus menghapus semua ruangan agar bisa menghapus area ini<p>";
+$vocab["delarea"]            = "Anda harus menghapus semua ruangan agar bisa menghapus area ini.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Tentang Sistem";

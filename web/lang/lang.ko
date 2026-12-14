@@ -212,7 +212,7 @@ $vocab["deletefollowing"]    = "다음의 예약들이 삭제됩니다.";
 $vocab["sure"]               = "삭제하시겠습니까?";
 $vocab["YES"]                = "예";
 $vocab["NO"]                 = "아니오";
-$vocab["delarea"]            = "지우기 전에 이 지역안에 있는 모든 회의실을 지워야 합니다.<p>";
+$vocab["delarea"]            = "지우기 전에 이 지역안에 있는 모든 회의실을 지워야 합니다.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "About MRBS";

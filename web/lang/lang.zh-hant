@@ -210,7 +210,7 @@ $vocab["deletefollowing"]    = "這個動作會刪除相關的預約紀錄";
 $vocab["sure"]               = "確定嗎?";
 $vocab["YES"]                = "YES";
 $vocab["NO"]                 = "NO";
-$vocab["delarea"]            = "你必須先刪除所屬的會議室<p>";
+$vocab["delarea"]            = "你必須先刪除所屬的會議室";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "關於MRBS";

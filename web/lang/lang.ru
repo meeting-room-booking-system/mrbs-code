@@ -635,7 +635,7 @@ $vocab["and_n_more"]         = "and %s more";  // %s rather than %d because n is
 $vocab["sure"]               = "Вы уверены?";
 $vocab["YES"]                = "Да";
 $vocab["NO"]                 = "Нет";
-$vocab["delarea"]            = "Вы должны удалить все помещения в этом корпусе перед его удалением <p>";
+$vocab["delarea"]            = "Вы должны удалить все помещения в этом корпусе перед его удалением";
 
 // Used in help.php
 $vocab["about_mrbs"]               = "О системе";

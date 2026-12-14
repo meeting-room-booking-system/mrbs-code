@@ -529,7 +529,7 @@ $vocab["and_n_more"]         = "且多 %s ";  // %s rather than %d because n is 
 $vocab["sure"]               = "确定吗?";
 $vocab["YES"]                = "是";
 $vocab["NO"]                 = "否";
-$vocab["delarea"]            = "在删除这个区域前, 你必须先删除在这个区域里的所有房间<p>";
+$vocab["delarea"]            = "在删除这个区域前, 你必须先删除在这个区域里的所有房间";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "关于会议室预约系统";

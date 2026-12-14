@@ -546,7 +546,7 @@ $vocab["and_n_more"]         = "et %s en plus";  // %s rather than %d because n 
 $vocab["sure"]               = "Êtes-vous certains&nbsp;?";
 $vocab["YES"]                = "OUI";
 $vocab["NO"]                 = "NON";
-$vocab["delarea"]            = "Vous devez supprimer toutes les salles de ce lieu avant de pouvoir le supprimer<p>";
+$vocab["delarea"]            = "Vous devez supprimer toutes les salles de ce lieu avant de pouvoir le supprimer.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "À propos de MRBS (Meeting Room Booking System)";

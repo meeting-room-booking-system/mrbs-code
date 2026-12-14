@@ -570,7 +570,7 @@ $vocab["and_n_more"]         = "en %s meer";  // %s rather than %d because n is 
 $vocab["sure"]               = "Weet U het zeker?";
 $vocab["YES"]                = "JA";
 $vocab["NO"]                 = "NEE";
-$vocab["delarea"]            = "U moet alle ruimtes in dit gebouw verwijderen voordat U het kunt verwijderen<p>";
+$vocab["delarea"]            = "U moet alle ruimtes in dit gebouw verwijderen voordat U het kunt verwijderen.";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Over MRBS";

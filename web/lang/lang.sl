@@ -222,7 +222,7 @@ $vocab["deletefollowing"]    = "Izbrisali boste naslednje vnose";
 $vocab["sure"]               = "Ste prepričanie?";
 $vocab["YES"]                = "Da";
 $vocab["NO"]                 = "NE";
-$vocab["delarea"]            = "Izbrisati morate vse prostore v področju, preden ga lahko izbrišete<p>";
+$vocab["delarea"]            = "Izbrisati morate vse prostore v področju, preden ga lahko izbrišete.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "O MRBS";

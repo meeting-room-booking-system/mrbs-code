@@ -419,7 +419,7 @@ $vocab["deletefollowing"]    = "以下の予約を削除します";
 $vocab["sure"]               = "よろしいですか?";
 $vocab["YES"]                = "はい";
 $vocab["NO"]                 = "いいえ";
-$vocab["delarea"]            = "削除する前に、この部署に属する全ての部屋を削除しなければなりません。<p>";
+$vocab["delarea"]            = "削除する前に、この部署に属する全ての部屋を削除しなければなりません。";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "MRBSについて";

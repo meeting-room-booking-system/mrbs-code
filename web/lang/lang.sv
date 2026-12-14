@@ -527,7 +527,7 @@ $vocab["and_n_more"]         = "och ytterligare %s";  // %s rather than %d becau
 $vocab["sure"]               = "Är du säker?";
 $vocab["YES"]                = "JA";
 $vocab["NO"]                 = "NEJ";
-$vocab["delarea"]            = "Du måste ta bort alla rum i detta område innan du kan ta bort området!<p>";
+$vocab["delarea"]            = "Du måste ta bort alla rum i detta område innan du kan ta bort området!";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Om MRBS";

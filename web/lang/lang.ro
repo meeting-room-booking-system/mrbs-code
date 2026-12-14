@@ -449,7 +449,7 @@ $vocab["deletefollowing"]    = "Urmatoarele rezervari vor fi sterse";
 $vocab["sure"]               = "Esti sigur?";
 $vocab["YES"]                = "DA";
 $vocab["NO"]                 = "NU";
-$vocab["delarea"]            = "Trebuie sa stergi toate salile din aceasta zona ca sa o poti sterge<p>";
+$vocab["delarea"]            = "Trebuie sa stergi toate salile din aceasta zona ca sa o poti sterge.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Despre MRBS";

@@ -433,7 +433,7 @@ $vocab["deletefollowing"]    = "Budou smazány následující rezervace";
 $vocab["sure"]               = "Jste si jistí?";
 $vocab["YES"]                = "ANO";
 $vocab["NO"]                 = "NE";
-$vocab["delarea"]            = "Musíte smazat všechny místnosti v této oblasti před smazáním<p>";
+$vocab["delarea"]            = "Musíte smazat všechny místnosti v této oblasti před smazáním.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "O rezervačním systému";

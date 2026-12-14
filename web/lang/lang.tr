@@ -402,7 +402,7 @@ $vocab["sure"]               = "Emin misiniz?";
 $vocab["YES"]                = "Evet";
 $vocab["NO"]                 = "Hayır";
 
-$vocab["delarea"]            = "Silmeden önce bu bölgedeki tüm Toplantı Salonlarını silmelisiniz.<p>";
+$vocab["delarea"]            = "Silmeden önce bu bölgedeki tüm Toplantı Salonlarını silmelisiniz.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "MRBS hakkında";
