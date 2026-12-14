@@ -735,6 +735,7 @@ $vocab["lang_checker_intro"]    = "This will report missing or untranslated stri
   "and directory.";
 $vocab["select_languages"]      = "Select one or more languages";
 $vocab["update_files"]          = "Update files";
+$vocab["dry_run"]               = "Dry run";
 $vocab["go"]                    = "Go";
 $vocab["checking_lang"]         = "Language: {lang}";
 $vocab["problem"]               = "Problem";

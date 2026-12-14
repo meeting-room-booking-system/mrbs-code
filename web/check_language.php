@@ -23,7 +23,7 @@ function get_fieldset_intro() : ElementFieldset
 }
 
 
-function get_fieldset_languages(array $options, array $selections, bool $update) : ElementFieldset
+function get_fieldset_languages(array $options, array $selections, bool $update, bool $dry_run) : ElementFieldset
 {
   $fieldset = new ElementFieldset();
 
@@ -51,6 +51,13 @@ function get_fieldset_languages(array $options, array $selections, bool $update)
 
   $fieldset->addElement($field);
 
+  $field = new FieldInputCheckbox();
+  $field->setLabel(get_vocab('dry_run'))
+        ->setControlAttribute('name', 'dry_run')
+        ->setChecked($dry_run);
+
+  $fieldset->addElement($field);
+
   return $fieldset;
 }
 
@@ -70,7 +77,7 @@ function get_fieldset_submit() : ElementFieldset
 }
 
 
-function print_form(array $lang_options, array $lang_selections, bool $update) : void
+function print_form(array $lang_options, array $lang_selections, bool $update, bool $dry_run) : void
 {
   $form = new Form(Form::METHOD_POST);
   $form->setAttributes([
@@ -81,7 +88,7 @@ function print_form(array $lang_options, array $lang_selections, bool $update) :
   $fieldset = new ElementFieldset();
   $fieldset->addLegend(get_vocab('language_file_checker'))
            ->addElement(get_fieldset_intro())
-           ->addElement(get_fieldset_languages($lang_options, $lang_selections, $update))
+           ->addElement(get_fieldset_languages($lang_options, $lang_selections, $update, $dry_run))
            ->addElement(get_fieldset_submit());
   $form->addElement($fieldset)
        ->render();
@@ -185,7 +192,19 @@ function get_statements(string $lang) : array
 }
 
 
-function update_lang(string $lang) : void
+/**
+ * @param resource|null $stream
+ */
+function write($stream, string $data, bool $dry_run)
+{
+  if (isset($stream) && !$dry_run)
+  {
+    fwrite($stream, $data);
+  }
+}
+
+
+function update_lang(string $lang, bool $dry_run) : void
 {
   static $ref_statements;
 
@@ -215,7 +234,11 @@ function update_lang(string $lang) : void
   {
     throw new Exception("Unable to open file $filename for reading");
   }
-  if (false === ($out_handle = fopen($filename . $new_suffix, 'w')))
+  if ($dry_run)
+  {
+    $out_handle = null;
+  }
+  elseif (false === ($out_handle = fopen($filename . $new_suffix, 'w')))
   {
     throw new Exception("Unable to open file $filename$new_suffix for writing");
   }
@@ -228,7 +251,7 @@ function update_lang(string $lang) : void
     // If it's not the start of a statement (eg a comment or whitespace), write it to the output file and continue
     if (false === ($token = is_statement_start($line)))
     {
-      fwrite($out_handle, $line);
+      write($out_handle, $line, $dry_run);
       continue;
     }
 
@@ -244,9 +267,9 @@ function update_lang(string $lang) : void
              in_array($ref_key, $missing_keys))
       {
         $added[] = $ref_key;
-        fwrite($out_handle, $ref_statements[$ref_key]);
+        write($out_handle, $ref_statements[$ref_key], $dry_run);
       }
-      fwrite($out_handle, $target_statements[$token]);
+      write($out_handle, $target_statements[$token], $dry_run);
     }
     // Advance to the end of the statement
     while (!is_statement_end($line))
@@ -263,21 +286,27 @@ function update_lang(string $lang) : void
   foreach ($ref_keys as $ref_key)
   {
     $added[] = $ref_key;
-    fwrite($out_handle, $ref_statements[$ref_key]);
+    write($out_handle, $ref_statements[$ref_key], $dry_run);
   }
 
   // Close the file handles
   fclose($in_handle);
-  fclose($out_handle);
+  if (isset($out_handle))
+  {
+    fclose($out_handle);
+  }
 
   // Rename the files
-  if (!rename($filename, $filename . $old_suffix))
+  if (!$dry_run)
   {
-    throw new \Exception("Failed to rename $filename to $filename$old_suffix");
-  }
-  if (!rename($filename . $new_suffix, $filename))
-  {
-    throw new \Exception("Failed to rename $filename$new_suffix to $$filename");
+    if (!rename($filename, $filename . $old_suffix))
+    {
+      throw new \Exception("Failed to rename $filename to $filename$old_suffix");
+    }
+    if (!rename($filename . $new_suffix, $filename))
+    {
+      throw new \Exception("Failed to rename $filename$new_suffix to $$filename");
+    }
   }
 
   print_update_summary($added, $removed);
@@ -337,6 +366,7 @@ function check_lang(string $lang) : void
 
 $submit = get_form_var('submit', 'string', '', INPUT_POST);
 $update = get_form_var('update', 'bool', false, INPUT_POST);
+$dry_run = get_form_var('dry_run', 'bool', false, INPUT_POST);
 
 // Check the CSRF token if the form has been submitted
 if (!empty($submit))
@@ -358,7 +388,7 @@ $lang_selections = get_form_var('langs', '[string]', [], INPUT_POST);
 $lang_selections = array_intersect($lang_options, $lang_selections);
 
 print_header();
-print_form($lang_options, $lang_selections, $update);
+print_form($lang_options, $lang_selections, $update, $dry_run);
 
 if (!empty($submit))
 {
@@ -368,7 +398,11 @@ if (!empty($submit))
 
     if ($update)
     {
-      update_lang($lang);
+      if ($dry_run)
+      {
+        echo "<h3>" . get_vocab('dry_run') . "</h3>";
+      }
+      update_lang($lang, $dry_run);
     }
 
     check_lang($lang);
