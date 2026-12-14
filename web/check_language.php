@@ -157,11 +157,17 @@ function check_langs(array $langs) : void
   }
 }
 
-// Check the user is authorised for this page
-checkAuthorised(this_page());
-
 $submit = get_form_var('submit', 'string', '', INPUT_POST);
 $update = get_form_var('update', 'bool', false, INPUT_POST);
+
+// Check the CSRF token if the form has been submitted
+if (!empty($submit))
+{
+  Form::checkToken();
+}
+
+// Check the user is authorised for this page
+checkAuthorised(this_page());
 
 $lang_options = Language::getMrbsLangs();
 // Remove the default language from the options
