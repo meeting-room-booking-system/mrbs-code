@@ -107,21 +107,21 @@ function print_summary(array $n) : void
 }
 
 
-function print_update_summary(array $added, $removed) : void
+function print_update_summary(array $added, array $removed) : void
 {
   foreach (['removed', 'added'] as $var)
   {
     echo "<p>" . escape_html(get_vocab("{$var}_summary", ['n' => count($$var)])) . "</p>\n";
-  }
 
-  if (count($$var) > 0)
-  {
-    echo "<ul>\n";
-    foreach ($$var as $value)
+    if (count($$var) > 0)
     {
-      echo "<li>" . escape_html($value) . "</li>\n";
+      echo "<ul>\n";
+      foreach ($$var as $value)
+      {
+        echo "<li>" . escape_html($value) . "</li>\n";
+      }
+      echo "</ul>\n";
     }
-    echo "</ul>\n";
   }
 }
 
