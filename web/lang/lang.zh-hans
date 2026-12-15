@@ -110,6 +110,7 @@ $vocab["all_day"]            = "整天";
 $vocab["area"]               = "区域";
 $vocab["type"]               = "类型";
 $vocab["allow_registration"]      = "允许注册";
+$vocab["registrant_limit_enabled"]  = "设置事件限制";
 $vocab["registrant_limit"]        = "事件限制";
 $vocab["n_registered"]            = "当前已注册";
 $vocab["save"]               = "保存";
