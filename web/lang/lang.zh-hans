@@ -309,9 +309,6 @@ $vocab["contact_admin"]            = "如果您不是会议室预约系统的管
 $vocab["upgrade_to_version"]       = "正在升级到数据库版本";
 $vocab["upgrade_to_local_version"] = "正在升级到数据库本地版本";
 $vocab["upgrade_completed"]        = "数据库升级完成.";
-$vocab["upgrade_to_version"]       = "正在升级到数据库版本";
-$vocab["upgrade_to_local_version"] = "正在升级到数据库本地版本";
-$vocab["upgrade_completed"]        = "数据库升级完成.";
 
 // User access levels
 $vocab["level_0"]            = "无";
