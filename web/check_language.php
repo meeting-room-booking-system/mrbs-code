@@ -156,6 +156,11 @@ function is_statement_end(string $line) : bool
 }
 
 
+/**
+ * Read a language file and parse it into an array of statements and a list of duplicate tokens.
+ *
+ * @return array{statements: array{string, string}, duplicates: string[]}
+ */
 function get_language(string $lang) : array
 {
   $filename = Language::getMrbsLangPath($lang);
@@ -336,6 +341,9 @@ function update_lang(string $lang, bool $dry_run) : void
 }
 
 
+/**
+ * Check a language file for missing and untranslated keys.
+ */
 function check_lang(string $lang) : void
 {
   static $reference;
