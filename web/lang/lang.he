@@ -302,7 +302,6 @@ $vocab["edit"]               = "עדכן";
 $vocab["delete"]             = "מחק";
 $vocab["rooms"]              = "חדרים";
 $vocab["in"]                 = "ב";
-$vocab["in"]                 = "ב";
 $vocab["noareas"]            = "לא הוגדרו אזורים";
 $vocab["noareas_enabled"]    = "אין אזורים במצב פעיל";
 $vocab["addarea"]            = "הוסף אזור";
