@@ -183,6 +183,10 @@ function get_statements(string $lang) : array
     // And if this line is also the end of a statement, close it off and add it to the array.
     if (isset($statement) && is_statement_end($line))
     {
+      if (array_key_exists($token, $result))
+      {
+        trigger_error("Duplicate token '$token' for language '$lang'", E_USER_WARNING);
+      }
       $result[$token] = $statement;
       unset($statement);
     }
