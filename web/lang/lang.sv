@@ -598,7 +598,6 @@ $vocab["events_not_imported"]         = "ej importerade händelser";
 // Used in DataTables
 $vocab["dt_all"]             = "Alla";
 $vocab["show_hide_columns"]  = "Visa / dölj kolumner";
-$vocab["restore_original"]   = "Återställ allt";
 // "csv" already defined above
 $vocab["excel"]              = "Excel";
 $vocab["pdf"]                = "PDF";
