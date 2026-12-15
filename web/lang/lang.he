@@ -192,8 +192,6 @@ $vocab["new_value"]           = "חדש";
 $vocab["old_value"]           = "ישן";
 $vocab["reason"]              = "סיבה";
 $vocab["info_requested"]      = "דרושים פרטים";
-$vocab["min_time_before"]     = "על זמן הזמנת החדר להיות מאוחר לזמן הביצוע לפחות ב:";
-$vocab["max_time_before"]     = "על זמן הזמנת החדר להיות מוקדם מזמן הביצוע לפחות ב";
 
 // Used in pending.php
 $vocab["pending"]            = "הזמנות שמחכות לאישור";

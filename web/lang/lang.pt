@@ -175,8 +175,6 @@ $vocab["mail_body_changed_entry"] = "Uma reserva foi alterada, veja os detalhes:
 $vocab["mail_body_del_entry"] = "Uma reserva foi eliminada, detalhes:";
 $vocab["reason"]              = "Razão";
 $vocab["info_requested"]      = "Pedido de Informação";
-$vocab["min_time_before"]     = "O intervalo mínimo entre hoje e o início da reserva é";
-$vocab["max_time_before"]     = "O intervalo máximo entre hoje e o início da reserva é";
 
 // Used in pending.php
 $vocab["pending"]            = "Reservas pendentes";

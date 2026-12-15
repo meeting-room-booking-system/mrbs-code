@@ -190,8 +190,6 @@ $vocab["new_value"]               = "Yeni";
 $vocab["old_value"]               = "Eski";
 $vocab["reason"]                  = "Sebep";
 $vocab["info_requested"]          = "Bilgi istendi";
-$vocab["min_time_before"]         = "Şimdi ve yer ayırtma başlangıcı arasındaki minimum süre";
-$vocab["max_time_before"]         = "Şimdi ve yer ayırtma başlangıcı arasındaki maksimum süre";
 $vocab["max_booking_duration"]    = "Bir yer ayırtmanın maksimum süresi {duration}";
 
 // Used in pending.php
