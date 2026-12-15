@@ -486,7 +486,6 @@ $vocab["delete_entries_warning"] = "ВНИМАНИЕ! Это удалит все
                                    "Общее количество записей, которые будут удалены: %s";
 $vocab["deleting_n_entries"]    = "Удаление записей: %d ...";
 $vocab["delete_entries_failed"] = "Не удалось удалить записи.";
-$vocab["cancel"]                = "Отмена";
 $vocab["registered"]            = "Зарегистрирован";
 $vocab["na"]                    = "[Н/Д]";
 $vocab["compound_name"]            = '%1$s (%2$s)';  // 1: имя пользователя, 2: отображаемое имя

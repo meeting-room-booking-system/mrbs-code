@@ -439,7 +439,6 @@ $vocab["delete_entries_warning"] = "ATTENZIONE! Questa operazione cancellerà tu
                                    "L’operazione non può essere annullata. Vuoi continuare?\n\n" .
                                    "Numero totale di prenotazioni che verranno cancellate: %s";
 $vocab["delete_entries_failed"] = "Non è stato possibile cancellare i valori.";
-$vocab["cancel"]                = "Annulla";
 $vocab["registered"]            = "Registrato";
 //$vocab["na"]                    = Use the same as above, for consistency.
 //$vocab["compound_name"]            = Use the same as above, for consistency.

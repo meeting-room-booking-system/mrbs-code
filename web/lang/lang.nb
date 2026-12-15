@@ -48,9 +48,6 @@ $vocab["monthbefore"]        = "Gå til forrige måned";
 $vocab["monthafter"]         = "Gå til neste måned";
 $vocab["gotothismonth"]      = "Gå til inneværende måned";
 $vocab["no_rooms_for_area"]  = "Det er ikke opprettet noen rom under dette området";
-$vocab["ok"]                 = "OK";
-
-// Used in trailer.inc
 $vocab["loading"]            = "Laster";
 $vocab["saving"]             = "Lagrer";
 $vocab["week_number"]        = "Uke %s | ";
@@ -64,8 +61,11 @@ $vocab["registration_level_unlimited"]            = ' [%1$d]';
 $vocab["registration_level_unlimited_with_names"] = ' [%1$d: %2$s]';
 $vocab["exit_kiosk_mode_confirm"]    = "Avbryt kioskmodus?";
 $vocab["close"]              = "Lukk";
+$vocab["ok"]                 = "OK";
+$vocab["cancel"]             = "Avbryt";
+
+// Used in trailer.inc
 $vocab["viewday"]            = "Vis dag  ";
-$vocab["cancel"]                = "Avbryt";
 $vocab["viewweek"]           = "Vis uke  ";
 $vocab["viewmonth"]          = "Vis måned";
 $vocab["ppreview"]           = "Forhåndsvisning";
