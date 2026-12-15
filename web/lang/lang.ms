@@ -302,7 +302,6 @@ $vocab["of"]                 = " of ";
 $vocab["previous"]           = "Sebelum";
 $vocab["next"]               = "Berikutnya";
 $vocab["entry"]              = "Entr1";
-$vocab["advanced_search"]    = "Carian Hadapan";
 $vocab["search_button"]      = "Carian";
 $vocab["search_for"]         = "Carian untuk";
 $vocab["from"]               = "daripada";
