@@ -210,7 +210,6 @@ $vocab["mail_body_changed_entry"] = "Entri telah dipinda, berikut adalah butiran
 $vocab["mail_body_del_entry"]     = "Entri telah dipadam, berikut adalah butirannya:";
 $vocab["new_value"]               = "Baru";
 $vocab["old_value"]               = "Lama";
-$vocab["deleted_by"]              = "Dipadam oleh";
 $vocab["reason"]                  = "Sebab";
 $vocab["info_requested"]          = "Maklumat diminta";
 $vocab["min_create_time_before"]  = "Anda tidak boleh membuat tempahan yang kurang dari {duration}";
