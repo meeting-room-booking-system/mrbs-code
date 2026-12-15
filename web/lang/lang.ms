@@ -231,7 +231,6 @@ $vocab["max_per_year_area"]       = "The maximum number of bookings per year per
 $vocab["max_per_future_area"]     = "The maximum number of outstanding bookings per user in this area is";
 $vocab["skip_and_book"]           = "langkau dan tempah";
 $vocab["skip_and_book_note"]      = "Carry on with the booking, skipping past the conflicting entries";
-$vocab["changes_saved"]           = "Perubahan disimpan";
 
 // Used in pending.php
 $vocab["pending"]            = "Tempahan menunggu kelulusan";
