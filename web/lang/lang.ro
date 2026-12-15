@@ -528,6 +528,3 @@ $vocab["fatal_error"]        = "Whoops!  Din nefericire MRBS a intampinat o eroa
 $vocab["fatal_db_error"]     = "Eroare fatala: din nefericire baza de date nu este disponibila momentan.";
 $vocab["fatal_no_tables"]    = "Eroare fatala: tabelele MRBS nu exista sau nu pot fi accesate";
 $vocab["back"]               = "Inapoi";
-
-// Days
-$vocab["Monday"] = "Luni";
