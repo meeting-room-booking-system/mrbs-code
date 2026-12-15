@@ -405,8 +405,16 @@ if (!empty($submit))
   Form::checkToken();
 }
 
-// Check the user is authorised for this page
+// Check the user is authorised for this page ...
 checkAuthorised(this_page());
+
+// ... and also check they are specifically allowed to use this page
+$mrbs_user = session()->getCurrentUser();
+if (!isset($mrbs_user) || !in_array($mrbs_user->username, $auth['check_language_users']))
+{
+  showAccessDenied();
+  exit;
+}
 
 $lang_options = Language::getMrbsLangs();
 // Remove the default language from the options
