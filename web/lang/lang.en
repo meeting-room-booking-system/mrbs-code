@@ -744,9 +744,12 @@ $vocab["value"]                 = "Value";
 $vocab["missing"]               = "Missing";
 $vocab["not_translated"]        = "Not translated?";
 $vocab["translated"]            = "Translated";
-$vocab["added_summary"]         = "{n, plural, zero {No tokens have} one {# token has} other {# tokens have}} been added.";
-$vocab["duplicates_summary"]    = "There {n, plural, zero {are no duplicate tokens} one {is # duplicate token} other {are # duplicate tokens}}.";
-$vocab["removed_summary"]       = "{n, plural, zero {No obsolete tokens have} one {# obsolete token has} other {# obsolete tokens have}} been removed.";
+$vocab["added_summary"]         = "{n, plural, =0 {No tokens have} one {# token has} other {# tokens have}} been added.";
+$vocab["duplicates_summary"]    = "There {n, plural, =0 {are no duplicate tokens} one {is # duplicate token} other {are # duplicate tokens}}.";
+$vocab["removed_summary"]       = "{n, plural, " .
+  "=0 {There are no obsolete tokens.} " .
+  "one {# obsolete token has been removed:} " .
+  "other {# obsolete tokens have been removed:}}";
 $vocab["ref_duplicate_tokens"]  = "Warning: the reference language ({lang}) has " .
   "{n, plural, one{# duplicate token} other{# duplicate tokens}}:";
 
