@@ -8,6 +8,7 @@ use MRBS\Form\FieldInputCheckbox;
 use MRBS\Form\FieldInputSubmit;
 use MRBS\Form\FieldSelect;
 use MRBS\Form\Form;
+use RuntimeException;
 
 require "defaultincludes.inc";
 
@@ -193,14 +194,14 @@ function get_statements(string $lang) : array
 
 
 /**
+ * A wrapper around `fwrite()` that only writes if $stream is set.
+ *
  * @param resource|null $stream
+ * @return int|false
  */
-function write($stream, string $data, bool $dry_run)
+function write($stream, string $data)
 {
-  if (isset($stream) && !$dry_run)
-  {
-    fwrite($stream, $data);
-  }
+  return (isset($stream)) ? fwrite($stream, $data) : 0;
 }
 
 
@@ -251,7 +252,7 @@ function update_lang(string $lang, bool $dry_run) : void
     // If it's not the start of a statement (eg a comment or whitespace), write it to the output file and continue
     if (false === ($token = is_statement_start($line)))
     {
-      write($out_handle, $line, $dry_run);
+      write($out_handle, $line);
       continue;
     }
 
@@ -267,9 +268,9 @@ function update_lang(string $lang, bool $dry_run) : void
              in_array($ref_key, $missing_keys))
       {
         $added[] = $ref_key;
-        write($out_handle, $ref_statements[$ref_key], $dry_run);
+        write($out_handle, $ref_statements[$ref_key]);
       }
-      write($out_handle, $target_statements[$token], $dry_run);
+      write($out_handle, $target_statements[$token]);
     }
     // Advance to the end of the statement
     while (!is_statement_end($line))
@@ -277,7 +278,7 @@ function update_lang(string $lang, bool $dry_run) : void
       if (false === ($line = fgets($in_handle)))
       {
         // Probably due to a syntax error in the target file
-        throw new \RuntimeException("Unexpected end of file");
+        throw new RuntimeException("Unexpected end of file");
       }
     }
   }
@@ -286,7 +287,7 @@ function update_lang(string $lang, bool $dry_run) : void
   foreach ($ref_keys as $ref_key)
   {
     $added[] = $ref_key;
-    write($out_handle, $ref_statements[$ref_key], $dry_run);
+    write($out_handle, $ref_statements[$ref_key]);
   }
 
   // Close the file handles
