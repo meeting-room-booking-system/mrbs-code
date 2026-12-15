@@ -207,13 +207,13 @@ $vocab["new_value"]               = "Noua";
 $vocab["old_value"]               = "Veche";
 $vocab["reason"]                  = "Motiv";
 $vocab["info_requested"]          = "Informatii cerute";
-$vocab["min_create_time_before"]  = 'Nu poti face o rezervare care incepe in mai putin de %1$d %2$s';
-$vocab["max_create_time_before"]  = 'Nu poti face o rezervare care se incheie in mai mult de %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Nu poti modifica sau sterge o rezervare care incepe in mai putin de %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Nu poti modifica sau sterge o rezervare care se incheie in mai mult de %1$d %2$s';
+$vocab["min_create_time_before"]  = "Nu poti face o rezervare care incepe in mai putin de {duration}";
+$vocab["max_create_time_before"]  = "Nu poti face o rezervare care se incheie in mai mult de {duration}";
+$vocab["min_delete_time_before"]  = "Nu poti modifica sau sterge o rezervare care incepe in mai putin de {duration}";
+$vocab["max_delete_time_before"]  = "Nu poti modifica sau sterge o rezervare care se incheie in mai mult de {duration}";
 $vocab["earliest_booking_date"]   = "Cea mai devreme data de rezervare este %s";
 $vocab["latest_booking_date"]     = "Ultima data de rezervare este %s";
-$vocab["max_booking_duration"]    = 'Durata maxima a unei rezervari este %1$d %2$s';
+$vocab["max_booking_duration"]    = "Durata maxima a unei rezervari este {duration}";
 $vocab["max_per_day_global"]      = "Numarul maxim de rezervari pe zi pe utilizator pe intreg sistemul este";
 $vocab["max_per_week_global"]     = "Numarul maxim de rezervari pe saptamana pe utilizator pe intreg sistemul este";
 $vocab["max_per_month_global"]    = "Numarul maxim de rezervari pe luna pe utilizator pe intreg sistemul este";
@@ -449,7 +449,7 @@ $vocab["deletefollowing"]    = "Urmatoarele rezervari vor fi sterse";
 $vocab["sure"]               = "Esti sigur?";
 $vocab["YES"]                = "DA";
 $vocab["NO"]                 = "NU";
-$vocab["delarea"]            = "Trebuie sa stergi toate salile din aceasta zona ca sa o poti sterge<p>";
+$vocab["delarea"]            = "Trebuie sa stergi toate salile din aceasta zona ca sa o poti sterge.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Despre MRBS";

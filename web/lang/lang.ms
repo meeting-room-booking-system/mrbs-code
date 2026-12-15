@@ -216,13 +216,13 @@ $vocab["old_value"]               = "Lama";
 $vocab["deleted_by"]              = "Dipadam oleh";
 $vocab["reason"]                  = "Sebab";
 $vocab["info_requested"]          = "Maklumat diminta";
-$vocab["min_create_time_before"]  = 'Anda tidak boleh membuat tempahan yang kurang dari %1$d %2$s';
-$vocab["max_create_time_before"]  = 'Anda tidak boleh membuat tempahan yang berakhir tidak lebih dari %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Anda tidak boleh meminda atau memadam tempahan yang bermula tidak kurang dari %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Anda tidak boleh meminda atau memadam tempahan yang berakhir lebih dari %1$d %2$s';
+$vocab["min_create_time_before"]  = "Anda tidak boleh membuat tempahan yang kurang dari {duration}";
+$vocab["max_create_time_before"]  = "Anda tidak boleh membuat tempahan yang berakhir tidak lebih dari {duration}";
+$vocab["min_delete_time_before"]  = "Anda tidak boleh meminda atau memadam tempahan yang bermula tidak kurang dari {duration}";
+$vocab["max_delete_time_before"]  = "Anda tidak boleh meminda atau memadam tempahan yang berakhir lebih dari {duration}";
 $vocab["earliest_booking_date"]   = "Tarikh tempahan terawal ialah %s";
 $vocab["latest_booking_date"]     = "Tarikh tempahan terakhir ialah %s";
-$vocab["max_booking_duration"]    = 'tempoh tempahan maksimum adalah %1$d %2$s';
+$vocab["max_booking_duration"]    = "tempoh tempahan maksimum adalah {duration}";
 $vocab["max_per_day_global"]      = "The maximum number of bookings per day per user across the whole system is";
 $vocab["max_per_week_global"]     = "The maximum number of bookings per week per user across the whole system is";
 $vocab["max_per_month_global"]    = "The maximum number of bookings per month per user across the whole system is";
@@ -465,7 +465,7 @@ $vocab["and_n_more"]         = "dan %s lagi";  // %s rather than %d because n is
 $vocab["sure"]               = "Adakah anda pasti?";
 $vocab["YES"]                = "YA";
 $vocab["NO"]                 = "TIDAK";
-$vocab["delarea"]            = "Anda mesti menghapusk<p>";
+$vocab["delarea"]            = "Anda mesti menghapusk";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Mengenai MRBS";

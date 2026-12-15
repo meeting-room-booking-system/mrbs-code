@@ -240,7 +240,7 @@ $vocab["min_time_before"]         = "现在与预约起始之间的最小时间�
 $vocab["max_time_before"]         = "现在与预约起始之间的最大小时间间隔为";
 $vocab["earliest_booking_date"]   = "最早的预约日期是 %s";
 $vocab["latest_booking_date"]     = "最近的预约日期是 %s";
-$vocab["max_booking_duration"]    = '预约的最长时间长度为 %1$d %2$s';
+$vocab["max_booking_duration"]    = "预约的最长时间长度为 {duration}";
 $vocab["max_per_day_global"]      = "全系统中每个用户每天最大预约数为";
 $vocab["max_per_week_global"]     = "全系统中每个用户每周最大预约数为";
 $vocab["max_per_month_global"]    = "全系统中每个用户每月最大预约数为";
@@ -256,16 +256,16 @@ $vocab["max_per_week_area"]       = "该区域中每个用户每周最大预约�
 $vocab["max_per_month_area"]      = "该区域中每个用户每月最大预约数为";
 $vocab["max_per_year_area"]       = "该区域中每个用户每年最大预约数为";
 $vocab["max_per_future_area"]     = "该区域中每个用户的最大未完成预订数为";
-$vocab["max_secs_per_day_global"]     = '全系统中每用户每天最大总预约时长为 %1$s %2$s';  // 如2小时
-$vocab["max_secs_per_week_global"]    = '全系统中每用户每周最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_month_global"]   = '全系统中每用户每月最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_year_global"]    = '全系统中每用户每年最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_future_global"]  = '全系统中每用户未完成最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = '该区域中每用户每天最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = '该区域中每用户每周最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = '该区域中每用户每月最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = '该区域中每用户每年最大总预约时长为 %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = '该区域中每用户未完成最大总预约时长为 %1$s %2$s';
+$vocab["max_secs_per_day_global"]     = "全系统中每用户每天最大总预约时长为 {duration}";
+$vocab["max_secs_per_week_global"]    = "全系统中每用户每周最大总预约时长为 {duration}";
+$vocab["max_secs_per_month_global"]   = "全系统中每用户每月最大总预约时长为 {duration}";
+$vocab["max_secs_per_year_global"]    = "全系统中每用户每年最大总预约时长为 {duration}";
+$vocab["max_secs_per_future_global"]  = "全系统中每用户未完成最大总预约时长为 {duration}";
+$vocab["max_secs_per_day_area"]       = "该区域中每用户每天最大总预约时长为 {duration}";
+$vocab["max_secs_per_week_area"]      = "该区域中每用户每周最大总预约时长为 {duration}";
+$vocab["max_secs_per_month_area"]     = "该区域中每用户每月最大总预约时长为 {duration}";
+$vocab["max_secs_per_year_area"]      = "该区域中每用户每年最大总预约时长为 {duration}";
+$vocab["max_secs_per_future_area"]    = "该区域中每用户未完成最大总预约时长为 {duration}";
 $vocab["skip_and_book"]           = "忽略并预约";
 $vocab["skip_and_book_note"]      = "继续预约, 忽略以前的有冲突的条目";
 
@@ -295,7 +295,7 @@ $vocab["password_reset_subject"]    = "密码重置请求";
 $vocab["password_reset_body"]       = "有人为此邮箱发起了一个密码重置请求。 " .
                                       "如果不是你本人操作请忽略.   " .
                                       "否则请按照下面的链接指引重置密码。 " .
-                                      '该链接有效期： %1$d %2$s.';
+                                      "该链接有效期： {duration}.";
 $vocab["enter_username"]            = "请输入用户登录名.";
 $vocab["enter_username_or_email"]   = "请输入用户登录名或邮件地址.";
 $vocab["will_be_sent_instructions"] = "你将会收到一封邮件指引你如何重置密码。";
@@ -529,7 +529,7 @@ $vocab["and_n_more"]         = "且多 %s ";  // %s rather than %d because n is 
 $vocab["sure"]               = "确定吗?";
 $vocab["YES"]                = "是";
 $vocab["NO"]                 = "否";
-$vocab["delarea"]            = "在删除这个区域前, 你必须先删除在这个区域里的所有房间<p>";
+$vocab["delarea"]            = "在删除这个区域前, 你必须先删除在这个区域里的所有房间";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "关于会议室预约系统";

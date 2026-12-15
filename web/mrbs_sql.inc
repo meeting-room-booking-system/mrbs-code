@@ -10,6 +10,27 @@ use MRBS\ICalendar\Property;
 
 define('INTERVAL_DAY', 0);
 
+/** Return the rooms occupied by entries, including their series when requested. */
+function get_entry_room_ids(array $ids, bool $series = false) : array
+{
+  if (empty($ids))
+  {
+    return [];
+  }
+
+  $table = db()->quote(_tbl('entry'));
+  $marks = implode(',', array_fill(0, count($ids), '?'));
+  $where = "id IN ($marks)";
+  $params = $ids;
+  if ($series)
+  {
+    $where .= " OR repeat_id IN (SELECT repeat_id FROM $table WHERE id IN ($marks) AND repeat_id > 0)";
+    $params = array_merge($params, $ids);
+  }
+  $rows = db()->query("SELECT DISTINCT room_id FROM $table WHERE $where", $params)->all_rows_keyed();
+  return array_map('intval', array_column($rows, 'room_id'));
+}
+
 /**
  * Cast the columns in a row returned by a database query to the appropriate types.
  *
@@ -259,8 +280,7 @@ function check_simultaneous(array $booking, ?int $ignore_entry_id, ?int $ignore_
   // Check whether this would break the rules
   if (($existing[$booking['start_time']] + $proposed[$booking['start_time']]) > $max_simultaneous_bookings)
   {
-    // The number is sent as a string to allow words instead of numbers in the future, eg "two" instead of 2
-    return get_vocab('no_simultaneous_bookings', strval($max_simultaneous_bookings));
+    return get_vocab('no_simultaneous_bookings', ['max' => $max_simultaneous_bookings]);
   }
 
   return null;
@@ -427,16 +447,15 @@ function check_interval(string $interval_type, array $booking, ?int $ignore_entr
       {
         if ($only_area)
         {
-          $max = $max_secs_per_interval_area[$interval_type];
-          toTimeString($max, $units);
-          return get_vocab("max_secs_per_{$interval_type}_area", $max, $units);
+          return get_vocab(
+            "max_secs_per_{$interval_type}_area",
+            ['duration' => get_duration_string_times($max_secs_per_interval_area[$interval_type])]
+          );
         }
-        else
-        {
-          $max = $max_secs_per_interval_global[$interval_type];
-          toTimeString($max, $units);
-          return get_vocab("max_secs_per_{$interval_type}_global", $max, $units);
-        }
+        return get_vocab(
+          "max_secs_per_{$interval_type}_global",
+          ['duration' => get_duration_string_times($max_secs_per_interval_global[$interval_type])]
+        );
       }
     }
     else
@@ -450,10 +469,7 @@ function check_interval(string $interval_type, array $booking, ?int $ignore_entr
         {
           return get_vocab("max_per_{$interval_type}_area") . " $max_per_interval_area[$interval_type]";
         }
-        else
-        {
-          return get_vocab("max_per_{$interval_type}_global") . " $max_per_interval_global[$interval_type]";
-        }
+        return get_vocab("max_per_{$interval_type}_global") . " $max_per_interval_global[$interval_type]";
       }
     }
 
@@ -553,8 +569,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $min_delete_ahead = adjust_ahead_seconds($min_delete_ahead_secs);
       if ($booking['start_time'] - $now < $min_delete_ahead + cross_dst($now, $booking['start_time']))
       {
-        toTimeString($min_delete_ahead, $units);
-        $violations[] = get_vocab('min_delete_time_before', $min_delete_ahead, $units);
+        $violations[] = get_vocab(
+          'min_delete_time_before',
+          ['duration' => get_duration_string_times($min_delete_ahead)]
+        );
       }
     }
 
@@ -564,9 +582,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $edge = ($measure_max_to_start_time) ? $booking['start_time'] : $booking['end_time'];
       if ($edge - $now > $max_delete_ahead + cross_dst($now, $edge))
       {
-        toTimeString($max_delete_ahead, $units);
-        $tag = ($measure_max_to_start_time) ? 'max_delete_time_before_start' : 'max_delete_time_before';
-        $violations[] = get_vocab($tag, $max_delete_ahead, $units);
+        $violations[] = get_vocab(
+          ($measure_max_to_start_time) ? 'max_delete_time_before_start' : 'max_delete_time_before',
+          ['duration' => get_duration_string_times($max_delete_ahead)]
+        );
       }
     }
   }
@@ -610,8 +629,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       if (isset($room_details['invalid_types']) &&
           in_array($booking['type'], $room_details['invalid_types']))
       {
-        // TODO: is this the best place for the escape_html()?  Should it go closer to the output?
-        $violations[] = get_vocab('type_not_allowed', get_type_vocab($booking['type']), escape_html($room_details['room_name']));
+        $violations[] = get_vocab(
+          'type_not_allowed',
+          ['type' => get_type_vocab($booking['type']), 'room' => $room_details['room_name']]
+        );
       }
       // ... on this day
       if (!empty($invalid_types_days[$booking['type']]))
@@ -620,7 +641,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
         if ($overlap_date !== false)
         {
           $overlap_day = datetime_format(['pattern' => 'cccc'], $overlap_date->getTimestamp());
-          $violations[] = get_vocab('type_not_allowed_day', get_type_vocab($booking['type']), $overlap_day);
+          $violations[] = get_vocab(
+            'type_not_allowed_day',
+            ['type' => get_type_vocab($booking['type']), 'day' => $overlap_day]
+          );
         }
       }
     }
@@ -630,8 +654,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       $min_create_ahead = adjust_ahead_seconds($min_create_ahead_secs);
       if ($booking['start_time'] - $now < $min_create_ahead + cross_dst($now, $booking['start_time']))
       {
-        toTimeString($min_create_ahead, $units);
-        $violations[] = get_vocab('min_create_time_before', $min_create_ahead, $units);
+        $violations[] = get_vocab(
+          'min_create_time_before',
+          ['duration' => get_duration_string_times($min_create_ahead)]
+        );
       }
     }
 
@@ -648,7 +674,6 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
       // Test whether the booking is being made too early, compensating for DST transitions.
       if ($edge - $now > $max_create_ahead + cross_dst($now, $edge))
       {
-        toTimeString($max_create_ahead, $units);
         if (empty($exempt_types['max_create_ahead']))
         {
           $tag = ($measure_max_to_start_time) ? 'max_create_time_before_start' : 'max_create_time_before';
@@ -657,7 +682,10 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
         {
           $tag = ($measure_max_to_start_time) ? 'max_create_time_before_start_type' : 'max_create_time_before_type';
         }
-        $message = get_vocab($tag, $max_create_ahead, $units, get_type_vocab($booking['type']));
+        $message = get_vocab(
+          $tag,
+          ['duration' => get_duration_string_times($max_create_ahead), 'type' => get_type_vocab($booking['type'])]
+        );
         if (isset($booking_opens_message))
         {
           $message .= '. ' . $booking_opens_message . '.';
@@ -729,8 +757,8 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
         if ($booking['end_time'] > $max_endtime)
         {
           $tag = (empty($exempt_types['max_duration_periods'])) ? 'max_booking_duration' : 'max_booking_duration_type';
-          $units = ($max_duration_periods > 1) ? get_vocab("periods") : get_vocab("period");
-          $violations[] = get_vocab($tag, $max_duration_periods, $units, get_type_vocab($booking['type']));
+          $duration = get_vocab('duration_periods', $max_duration_periods);
+          $violations[] = get_vocab($tag, ['duration' => $duration, 'type' => get_type_vocab($booking['type'])]);
         }
       }
     }
@@ -738,9 +766,8 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
             ($booking['end_time'] - $booking['start_time'] > $max_duration_secs))
     {
       $tag = (empty($exempt_types['max_duration_secs'])) ? 'max_booking_duration' : 'max_booking_duration_type';
-      $max_duration = $max_duration_secs;
-      toTimeString($max_duration, $units);
-      $violations[] = get_vocab($tag, $max_duration, $units, get_type_vocab($booking['type']));
+      $duration = get_duration_string_times($max_duration_secs);
+      $violations[] = get_vocab($tag, ['duration' => $duration, 'type' => get_type_vocab($booking['type'])]);
     }
   }
 
@@ -2627,11 +2654,31 @@ function update_participants(int $old_id, int $new_id) : bool
 }
 
 
-
-// Makes bookings
-//    $bookings     an array of bookings
-//    $id           the id of the current booking when editing an existing entry
-function mrbsMakeBookings(array $bookings, ?int $id=null, bool $just_check=false, bool $skip=false, ?int $original_room_id=null, bool $send_mail=false, bool $edit_series=false)
+/**
+ * Make bookings.
+ *
+ * @param array $bookings An array of bookings, differing only by room_id.
+ * @param int|null $id The id of the current booking when editing an existing entry.
+ * @param bool $just_check If TRUE, then don't commit the bookings to the database.
+ * @param bool $skip If TRUE, then skip past existing bookings.
+ * @param int|null $original_room_id If editing an existing booking, its original room id.
+ * @param bool $send_mail Whether to send an email notification when the bookings have been made.
+ * @param bool $edit_series Whether the entire series is being edited (if applicable), or just an individual entry.
+ *
+ * @return array{valid_booking: bool, conflicts: array, violations: array, new_details: array, slots: int} `conflicts`
+ * is a list of scheduling conflicts (HTML escaped); `violations` is a list of policy violations (they won't have been
+ * HTML-escaped).
+ * @throws \DateInvalidTimeZoneException
+ */
+function mrbsMakeBookings(
+  array $bookings,
+  ?int $id=null,
+  bool $just_check=false,
+  bool $skip=false,
+  ?int $original_room_id=null,
+  bool $send_mail=false,
+  bool $edit_series=false
+) : array
 {
   global $max_rep_entrys, $enable_periods, $resolution, $mail_settings;
   global $auth;

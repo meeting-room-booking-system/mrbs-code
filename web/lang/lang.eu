@@ -210,7 +210,7 @@ $vocab["deletefollowing"]    = "Ekintza honek hurrengo agenda(k) ezabatuko d(it)
 $vocab["sure"]               = "Ziur al zaude?";
 $vocab["YES"]                = "BAI";
 $vocab["NO"]                 = "EZ";
-$vocab["delarea"]            = "Hau ezabatu aurretik baliabide honetako gela guztiak ezabatu behar dituzu<p>";
+$vocab["delarea"]            = "Hau ezabatu aurretik baliabide honetako gela guztiak ezabatu behar dituzu.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "MRBSri buruz";

@@ -2,7 +2,6 @@
 declare(strict_types=1);
 namespace MRBS;
 
-use MRBS\DB\DBException;
 use MRBS\Form\ElementInputSubmit;
 use MRBS\Form\Form;
 
@@ -83,9 +82,11 @@ if ($type == "room")
   if (!empty($confirm))
   {
     // They have confirmed it already, so go blast!
-    db()->begin();
+    BookingLocks::beginTransaction(db());
     try
     {
+      BookingLocks::lockRooms(db(), [(int) $room]);
+
       // First take out all appointments for this room
       $sql = "DELETE FROM " . _tbl('entry') . " WHERE room_id=?";
       db()->command($sql, array($room));
@@ -97,7 +98,7 @@ if ($type == "room")
       $sql = "DELETE FROM " . _tbl('room') . " WHERE id=?";
       db()->command($sql, array($room));
     }
-    catch (DBException $e)
+    catch (\Throwable $e)
     {
       db()->rollback();
       throw $e;
@@ -187,12 +188,10 @@ if ($type == "area")
   {
     // There are rooms left in the area
     print_header($context);
-    echo "<p>\n";
-    echo get_vocab("delarea");
+    echo "<p>" . get_vocab("delarea") . "</p>\n";
     $query_vars = array('area' => $area);
     $query = http_build_query($query_vars, '', '&');
-    echo '<a href="' . escape_html(multisite("admin.php?$query")) . '">' . get_vocab('back') . '</a>';
-    echo "</p>\n";
+    echo '<p><a href="' . escape_html(multisite("admin.php?$query")) . '">' . get_vocab('back') . "</a></p>\n";
     print_footer();
     exit;
   }

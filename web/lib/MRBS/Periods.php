@@ -110,7 +110,7 @@ class Periods implements Countable, SeekableIterator
   /**
    * Validate the periods, checking that the start and end times are valid and in ascending order.
    *
-   * @return true|string
+   * @return true|string TRUE if valid, otherwise an error message in the user's language.
    */
   public function validate()
   {
