@@ -115,9 +115,9 @@ function print_summary(array $n) : void
 }
 
 
-function print_update_summary(array $added, array $removed) : void
+function print_update_summary(array $added, array $removed, array $duplicates) : void
 {
-  foreach (['removed', 'added'] as $var)
+  foreach (['duplicates', 'removed', 'added'] as $var)
   {
     echo "<p>" . escape_html(get_vocab("{$var}_summary", ['n' => count($$var)])) . "</p>\n";
 
@@ -156,7 +156,7 @@ function is_statement_end(string $line) : bool
 }
 
 
-function get_statements(string $lang) : array
+function get_language(string $lang) : array
 {
   $filename = Language::getMrbsLangPath($lang);
   if (false === ($handle = fopen($filename, 'r')))
@@ -164,7 +164,8 @@ function get_statements(string $lang) : array
     throw new Exception("Unable to open file $filename for reading");
   }
 
-  $result = [];
+  $statements = [];
+  $duplicate_tokens = [];
 
   // Cycle through the file, line by line, assembling the statements, which can consist of one or more lines.
   while (false !== ($line = fgets($handle)))
@@ -183,17 +184,18 @@ function get_statements(string $lang) : array
     // And if this line is also the end of a statement, close it off and add it to the array.
     if (isset($statement) && is_statement_end($line))
     {
-      if (array_key_exists($token, $result))
+      if (array_key_exists($token, $statements))
       {
-        trigger_error("Duplicate token '$token' for language '$lang'", E_USER_WARNING);
+        $duplicate_tokens[] = $token;
       }
-      $result[$token] = $statement;
+      $statements[$token] = $statement;
       unset($statement);
     }
   }
 
   fclose($handle);
-  return $result;
+
+  return ['statements' => $statements, 'duplicates' => $duplicate_tokens];
 }
 
 
@@ -211,12 +213,28 @@ function write($stream, string $data)
 
 function update_lang(string $lang, bool $dry_run) : void
 {
-  static $ref_statements;
+  static $ref_language;
 
-  if (!isset($ref_statements))
+  if (!isset($ref_language))
   {
-    // Get the statements for the reference language
-    $ref_statements = get_statements(Language::DEFAULT_LOCALE);
+    // Get the reference language
+    list('statements' => $ref_statements, 'duplicates' => $ref_duplicates) = get_language(Language::DEFAULT_LOCALE);
+
+    if (count($ref_duplicates) !== 0)
+    {
+      echo "<p>\n";
+      echo get_vocab(
+        'ref_duplicate_tokens',
+        ['lang' => escape_html(Language::DEFAULT_LOCALE), 'n' => count($ref_duplicates)]
+      );
+      echo "</p>";
+      echo "<ul>\n";
+      foreach ($ref_duplicates as $token)
+      {
+        echo "<li>" . escape_html($token) . "</li>\n";
+      }
+      echo "</ul>\n";
+    }
   }
 
   $new_suffix = '.new';
@@ -226,7 +244,7 @@ function update_lang(string $lang, bool $dry_run) : void
   $ref_keys = array_keys($ref_statements);
 
   // Get the statements for the target language
-  $target_statements = get_statements($lang);
+  list('statements' => $target_statements, 'duplicates' => $target_duplicates) = get_language($lang);
   $target_keys = array_keys($target_statements);
 
   // Work out which tokens are missing from the target language
@@ -314,7 +332,7 @@ function update_lang(string $lang, bool $dry_run) : void
     }
   }
 
-  print_update_summary($added, $removed);
+  print_update_summary($added, $removed, $target_duplicates);
 }
 
 
