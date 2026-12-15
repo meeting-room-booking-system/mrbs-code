@@ -460,7 +460,6 @@ $vocab["could_not_import"]            = "Tietojen tuonti epäonnistui";
 $vocab["no_LOCATION"]                 = "VEVENT ei sisältänyt LOCATION arvoa";
 $vocab["invalid_RRULE"]               = "Virheellinen RRULE: FREQ puuttuu";
 $vocab["more_than_one_BYDAY"]         = "MRBS ei tue useampaa BYDAY arvoa kun FREQ=";
-$vocab["negative_BYDAY"]              = "MRBS ei tue negatiivisia BYDAY arvoja";
 $vocab["BYDAY_equals_5"]              = "MRBS ei tue BYDAY arvoa 5";
 $vocab["unsupported_FREQ"]            = "MRBS ei tue arvoa FREQ=";
 $vocab["unsupported_COUNT"]           = "MRBS ei tue arvoa COUNT";
