@@ -105,7 +105,6 @@ $vocab["type"]               = "סוג הפגישה";
 $vocab["internal"]           = "פנימי";
 $vocab["external"]           = "חיצוני";
 $vocab["group"]           = "קבוצה";
-$vocab["unknown"]           = "לא ידוע";
 $vocab["other"]           = "אחר";
 $vocab["save"]               = "שמור";
 $vocab["rep_type"]           = "תדירות הזמנת חדר";
