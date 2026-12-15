@@ -120,7 +120,7 @@ if (empty($errors))
     // same area does not count as a duplicate.
     $sql = "SELECT id
               FROM " . _tbl('room') . "
-             WHERE ((:area_id<>:old_area_id) OR (:area_id=:old_area_id AND room_name<>:old_room_name))
+             WHERE ((area_id<>:old_area_id) OR (area_id=:old_area_id AND room_name<>:old_room_name))
                AND room_name=:room_name
                AND area_id=:area_id
              LIMIT 1

@@ -269,19 +269,20 @@ $vocab["old_value"]               = "Antigo";
 $vocab["reason"]              = "Razão";
 $vocab["info_requested"]      = "Pedido de Informação";
 $vocab["cannot_change_approved_bookings"] = "Bookings that have been approved cannot be edited or deleted";
-$vocab["no_simultaneous_bookings"]        = "You cannot have bookings for more than %s room(s) at the same time";
+$vocab["no_simultaneous_bookings"]        = "You cannot have bookings for more than " .
+  "{max, plural, =1 {one room} =2 {two rooms} other {# rooms}} at the same time";
 $vocab["no_bookings_on_holidays"] = "You have tried to make a booking on a holiday (%s)";
 $vocab["no_bookings_on_weekends"] = "You have tried to make a booking on a weekend day (%s)";
-$vocab["type_not_allowed"]        = 'Bookings of type %1$s are not allowed in %2$s';
-$vocab["min_create_time_before"]  = 'You cannot create a booking which starts in less than %1$d %2$s';
-$vocab["max_create_time_before"]  = 'You cannot create a booking which ends in more than %1$d %2$s';
-$vocab["max_create_time_before_start"]  = 'You cannot create a booking which starts in more than %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'You cannot edit or delete a booking which starts in less than %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'You cannot edit or delete a booking which ends in more than %1$d %2$s';
-$vocab["max_delete_time_before_start"]  = 'You cannot edit or delete a booking which starts in more than %1$d %2$s';
+$vocab["type_not_allowed"]        = "Bookings of type {type} are not allowed in {room}";
+$vocab["min_create_time_before"]  = "You cannot create a booking which starts in less than {duration}";
+$vocab["max_create_time_before"]  = "You cannot create a booking which ends in more than {duration}";
+$vocab["max_create_time_before_start"]  = "You cannot create a booking which starts in more than {duration}";
+$vocab["min_delete_time_before"]  = "You cannot edit or delete a booking which starts in less than {duration}";
+$vocab["max_delete_time_before"]  = "You cannot edit or delete a booking which ends in more than {duration}";
+$vocab["max_delete_time_before_start"]  = "You cannot edit or delete a booking which starts in more than {duration}";
 $vocab["earliest_booking_date"]   = "The earliest booking date is %s";
 $vocab["latest_booking_date"]     = "The latest booking date is %s";
-$vocab["max_booking_duration"]    = 'The maximum duration of a booking is %1$d %2$s';
+$vocab["max_booking_duration"]    = "The maximum duration of a booking is {duration}";
 $vocab["max_per_day_global"]      = "The maximum number of bookings per day per user across the whole system is";
 $vocab["max_per_week_global"]     = "The maximum number of bookings per week per user across the whole system is";
 $vocab["max_per_month_global"]    = "The maximum number of bookings per month per user across the whole system is";
@@ -292,16 +293,16 @@ $vocab["max_per_week_area"]       = "The maximum number of bookings per week per
 $vocab["max_per_month_area"]      = "The maximum number of bookings per month per user in this area is";
 $vocab["max_per_year_area"]       = "The maximum number of bookings per year per user in this area is";
 $vocab["max_per_future_area"]     = "The maximum number of outstanding bookings per user in this area is";
-$vocab["max_secs_per_day_global"]     = 'The maximum total length of bookings per day per user across the whole system is %1$s %2$s';  // eg 2 hours
-$vocab["max_secs_per_week_global"]    = 'The maximum total length of bookings per week per user across the whole system is %1$s %2$s';
-$vocab["max_secs_per_month_global"]   = 'The maximum total length of bookings per month per user across the whole system is %1$s %2$s';
-$vocab["max_secs_per_year_global"]    = 'The maximum total length of bookings per year per user across the whole system is %1$s %2$s';
-$vocab["max_secs_per_future_global"]  = 'The maximum total length of outstanding bookings per user across the whole system is %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'The maximum total length of bookings per day per user in this area is %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'The maximum total length of bookings per week per user in this area is %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'The maximum total length of bookings per month per user in this area is %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'The maximum total length of bookings per year per user in this area is %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'The maximum total length of outstanding bookings per user in this area is %1$s %2$s';
+$vocab["max_secs_per_day_global"]     = "The maximum total length of bookings per day per user across the whole system is {duration}";
+$vocab["max_secs_per_week_global"]    = "The maximum total length of bookings per week per user across the whole system is {duration}";
+$vocab["max_secs_per_month_global"]   = "The maximum total length of bookings per month per user across the whole system is {duration}";
+$vocab["max_secs_per_year_global"]    = "The maximum total length of bookings per year per user across the whole system is {duration}";
+$vocab["max_secs_per_future_global"]  = "The maximum total length of outstanding bookings per user across the whole system is {duration}";
+$vocab["max_secs_per_day_area"]       = "The maximum total length of bookings per day per user in this area is {duration}";
+$vocab["max_secs_per_week_area"]      = "The maximum total length of bookings per week per user in this area is {duration}";
+$vocab["max_secs_per_month_area"]     = "The maximum total length of bookings per month per user in this area is {duration}";
+$vocab["max_secs_per_year_area"]      = "The maximum total length of bookings per year per user in this area is {duration}";
+$vocab["max_secs_per_future_area"]    = "The maximum total length of outstanding bookings per user in this area is {duration}";
 $vocab["skip_and_book"]           = "Skip and book";
 $vocab["skip_and_book_note"]      = "Carry on with the booking, skipping past the conflicting entries";
 
@@ -337,10 +338,10 @@ $vocab["lost_password"]             = "Perdeu sua senha?";
 $vocab["get_new_password"]          = "Obtenha uma nova senha!";
 $vocab["password_reset"]            = "Recuperação de Senha";
 $vocab["password_reset_subject"]    = "Pedido de Recuperação de Senha";
-$vocab["password_reset_body"]       = 'Alguém gerou um pedido de recuperação de senhapara %3$s. ' .
-                                      'Se não foi você, ignore esse e-mail.' .
-                                      'Caso tenha sido você clique no link abaixo para resetar sua senha. ' .
-                                      'Esse link vai parar de funcionar em %1$d %2$s.';
+$vocab["password_reset_body"]       = "Alguém gerou um pedido de recuperação de senhapara {name}. " .
+                                      "Se não foi você, ignore esse e-mail. " .
+                                      "Caso tenha sido você clique no link abaixo para resetar sua senha. " .
+                                      "Esse link vai parar de funcionar em {duration}.";
 $vocab["enter_username"]            = "Por favor, coloque o seu nome de usuário aqui.";
 $vocab["enter_username_or_email"]   = "Por favor coloque seu nome de usuário ou emmail aqui.";
 $vocab["will_be_sent_instructions"] = "Você receberá um e-mail com instruções de como resetar sua senha. " .
@@ -587,7 +588,7 @@ $vocab["and_n_more"]         = "and %s more";  // %s rather than %d because n is
 $vocab["sure"]               = "Tem a certeza?";
 $vocab["YES"]                = "Sim";
 $vocab["NO"]                 = "Não";
-$vocab["delarea"]            = "Tem que apagar todas as salas nesta área antes de a poder apagar<p>";
+$vocab["delarea"]            = "Tem que apagar todas as salas nesta área antes de a poder apagar.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Sobre o MRBS";

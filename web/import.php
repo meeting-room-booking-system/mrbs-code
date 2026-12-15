@@ -667,7 +667,11 @@ function process_event(Event $event) : bool
                                       $am7);
     // Make the bookings
     $bookings = array($booking);
-    $result = mrbsMakeBookings($bookings, null, false, $skip);
+    $result = BookingLocks::transaction(db(), function () use ($bookings, $skip)
+    {
+      BookingLocks::lockRooms(db(), array_column($bookings, 'room_id'));
+      return mrbsMakeBookings($bookings, null, false, $skip);
+    });
 
     if ($result['valid_booking'])
     {
@@ -1257,7 +1261,7 @@ if (!empty($import))
     {
       foreach ($details['files'] as $file)
       {
-        echo "<h3>" . $file['name'] . "</h3>";
+        echo "<h3>" . escape_html($file['name']) . "</h3>";
 
         $n_success = 0;
         $n_failure = 0;

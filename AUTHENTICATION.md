@@ -1,19 +1,16 @@
-MRBS Users Authentication
-=========================
+# MRBS Users Authentication
 
-Principles
-==========
+## Principles
 
-User interface
---------------
+### User interface
 
 MRBS pages can be accessed and used, depending on the user's access level.
 
 There are three levels of access in MRBS:
 
-    - Level 0 - Unknown user
-    - Level 1 - Authenticated user
-    - Level 2 - Administrator
+- Level 0 - Unknown user
+- Level 1 - Authenticated user
+- Level 2 - Administrator
 
 Level 0 users can view most pages, but cannot make any change.
 
@@ -29,30 +26,29 @@ the name is in its list of administrators. Finally MRBS grants access to the
 page at the right level. The name and password are recorded for the duration of
 the session, and won't be asked for again.
 
-Configuration
--------------
+### Configuration
 
 MRBS authentication configuration is done in file config.inc.php.
 
 This file contains a section for authentication parameters, where several
 choices must be made:
 
-    - The session management scheme. (How to prompt for a user/password,
-    and how keep track of it)
-    - The authentication method. (What kind of server will verify the
-    user/password validity)
-    - The list of administrators (not used by the 'db' authentication method)
+- The session management scheme. (How to prompt for a user/password,
+  and how keep track of it)
+- The authentication method. (What kind of server will verify the
+  user/password validity)
+- The list of administrators (not used by the 'db' authentication method)
 
 There are several alternative authentication methods. They differ by the type
 of authentication server they can connect to, and by the kind of program used
 for communicating with that server. Each method is implemented in a pluggable
 module. There are two general categories:
 
-    - Internal PHP modules, which connect directly to an authentication
-    server. These modules may require additional parameter settings in
-    config.inc.php.
-    - External programs, that do the same after being invoked by the
-    special "ext" PHP authentication module.
+- Internal PHP modules, which connect directly to an authentication
+  server. These modules may require additional parameter settings in
+  config.inc.php.
+- External programs, that do the same after being invoked by the
+  special "ext" PHP authentication module.
 
 Internal PHP modules support the following kinds of authentication servers:
 LDAP servers; POP3 email servers; IMAP email servers; NW servers.
@@ -62,8 +58,7 @@ authenticating anybody for the other.
 
 External programs support: NT Domain controllers; Netware servers; PAM servers.
 
-Which authentication scheme to choose
-=====================================
+## Which authentication scheme to choose
 
 The default authentication scheme is 'db', which stores users' details in the
 MRBS database in the 'users' table.  However, the right choice for you will
@@ -78,156 +73,33 @@ If your website is using a Joomla! or WordPress CMS and you already require your
 users to authenticate, then MRBS can be configured to authenticate your users
 against the existing list of users in the CMS.
 
-PHP authentication modules
---------------------------
-+---------+------------------------+-------------------+------------------------+
-|Type     |Description             |Pros               |Cons                    |
-+---------+------------------------+-------------------+------------------------+
-|none     |Every user is accepted. |                   |                        |
-|         |This was for example the|                   |                        |
-|         |case of the MRBS 1.1 IP |  - Very simple to |  - No security at all. |
-|         |address and computer    |  setup.           |                        |
-|         |name "authentications". |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|config   |Users are listed in     |                   |                        |
-|         |config.inc.php.         |                   |                        |
-|         |                        |  - Simple to      |  - Users cannot update |
-|         |                        |  setup.           |  their own password.   |
-|         |                        |                   |                        |
-|         |                        |  - Not dependent  |  - Administrators      |
-|         |                        |  on an external   |  manually set the user |
-|         |                        |  authentication   |  passwords, which is   |
-|         |                        |  server, so usable|  against normal        |
-|         |                        |  on the Internet. |  confidentiality rules.|
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|db       |Users validated using   |                   |                        |
-|(default)|web-based authentication|  - Simple to setup|                        |
-|         |based on a table in mrbs|                   |  - Does not use        |
-|         |database                |  - Built in MRBS  |  existing directory    |
-|         |                        |  but more secure  |                        |
-|         |                        |  than 'config'    |                        |
-|         |                        |                   |                        |
-|         |                        |  - Easy to        |                        |
-|         |                        |  configure        |                        |
-+---------+------------------------+-------------------+------------------------+
-|db_ext   |Users validated using   |                   |                        |
-|         |a table in an external  |  - Uses an        |                        |
-|         |database                |  existing         |                        |
-|         |                        |  authentication   |                        |
-|         |                        |  database thereby |                        |
-|         |                        |  saving directory |                        |
-|         |                        |  duplication.     |                        |
-|         |                        |                   |                        |
-|         |                        |  - easy to        |                        |
-|         |                        |  configure        |                        |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|ldap     |Users validated using   |                   |                        |
-|         |LDAP directory services.|                   |                        |
-|         |                        |  - For corporate  |  - Does not work on the|
-|         |                        |  intranets using  |  Internet?             |
-|         |                        |  LDAP directory   |                        |
-|         |                        |  services.        |                        |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|pop3     |Users validated by a    |                   |                        |
-|         |POP3 mail server.       |                   |                        |
-|         |                        |  - For groups of  |  - Technically works on|
-|         |                        |  users all having |  the Internet, but it's|
-|         |                        |  an Email address |  unlikely all users of |
-|         |                        |  on the same      |  a site will have an   |
-|         |                        |  server.          |  Email address on the  |
-|         |                        |                   |  same mail server.     |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|imap     |Users validated by an   |                   |                        |
-|         |IMAP mail server.       |                   |                        |
-|         |                        |  - For groups of  |  - Technically works on|
-|         |                        |  users all having |  the Internet, but it's|
-|         |                        |  an Email address |  unlikely all users of |
-|         |                        |  on the same      |  a site will have an   |
-|         |                        |  server.          |  Email address on the  |
-|         |                        |                   |  same mail server.     |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|imap_php |A more up to date       |                   |                        |
-|         |version of imap         |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|nw       |Users validated by      |                   |  - This is only going |
-|         |Netware server          |                   |   to work on Linux.    |
-|         |(user contrib.)         |  - ?              |                        |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|ext      |Validation is delegated |                   |                        |
-|         |to an external program. |                   |                        |
-|         |                        |  - Lots of        |  - Most available      |
-|         |                        |  possibilities.   |  programs work only    |
-|         |                        |                   |  under Unix.           |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|joomla   |Users are validated     |                   |                        |
-|         |against a Joomla!       |                   |                        |
-|         |installation running on |                   |                        |
-|         |the same server         |                   |                        |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|wix      |Users are validated     |  - Users don't    |  - Not a single signon/|
-|         |against members         |    need to have   |    signoff solution    |
-|         |registered on a Wix     |    two sets of    |  - Can be slight delays|
-|         |website.                |    login details  |    in retrieving user  |
-|         |                        |  - Administrators |    details from a      |
-|         |                        |    only have to   |    remote Wix site     |
-|         |                        |    manage users in|                        |
-|         |                        |    one place (Wix)|                        |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|wordpress|Users are validated     |                   |                        |
-|         |against a WordPress     |                   |                        |
-|         |installation running on |                   |                        |
-|         |the same server         |                   |                        |
-|         |                        |                   |                        |
-+---------+------------------------+-------------------+------------------------+
-|cas      |Users are validated     |  - Federated login|  - Requires a CAS      |
-|         |against a CAS server    |  - Single signon  |    server              |
-|         |                        |  - Single signoff |                        |
-+---------+------------------------+-------------------+------------------------+
-|saml     |Users are validated     |  - Federated login|  - Must set up         |
-|         |against a SimpleSamlPhp |  - Single signon  |    SimpleSamlPhp       |
-|         |installation running on |  - Single signoff |  - SAML knowledge      |
-|         |the same server         |  - Hooks into     |    recommended         |
-|         |                        |    SAML infra     |                        |
-+---------+------------------------+-------------------+------------------------+
-|idcheck  |For use with mod_idcheck|                   |                        |
-|         |idcheck.sourceforge.net |                   |                        |
-|         |Must be used together   |                   |                        |
-|         |with the 'remote_user'  |                   |                        |
-|         |session scheme.         |                   |                        |
-+---------+------------------------+-------------------+------------------------+
+### PHP authentication modules
+| Type | Description | Pros | Cons |
+| --- | --- | --- | --- |
+| `none` | Every user is accepted. This was for example the case of the MRBS 1.1 IP address and computer name "authentications". | - Very simple to setup. | - No security at all. |
+| `config` | Users are listed in config.inc.php. | - Simple to setup.<br>- Not dependent on an external authentication server, so usable on the Internet. | - Users cannot update their own password.<br>- Administrators manually set the user passwords, which is against normal confidentiality rules. |
+| `db (default)` | Users validated using web-based authentication based on a table in mrbs database | - Simple to setup<br>- Built in MRBS but more secure than 'config'<br>- Easy to configure | - Does not use existing directory |
+| `db_ext` | Users validated using a table in an external database | - Uses an existing authentication database thereby saving directory duplication.<br>- easy to configure |  |
+| `ldap` | Users validated using LDAP directory services. | - For corporate intranets using LDAP directory services. | - Does not work on the Internet? |
+| `pop3` | Users validated by a POP3 mail server. | - For groups of users all having an Email address on the same server. | - Technically works on the Internet, but it's unlikely all users of a site will have an Email address on the same mail server. |
+| `imap` | Users validated by an IMAP mail server. | - For groups of users all having an Email address on the same server. | - Technically works on the Internet, but it's unlikely all users of a site will have an Email address on the same mail server. |
+| `imap_php` | A more up to date version of imap |  |  |
+| `nw` | Users validated by Netware server (user contrib.) | - ? | - This is only going to work on Linux. |
+| `ext` | Validation is delegated to an external program. | - Lots of possibilities. | - Most available programs work only under Unix. |
+| `joomla` | Users are validated against a Joomla! installation running on the same server |  |  |
+| `wix` | Users are validated against members registered on a Wix website. | - Users don't need to have two sets of login details<br>- Administrators only have to manage users in one place (Wix) | - Not a single signon/ signoff solution<br>- Can be slight delays in retrieving user details from a remote Wix site |
+| `wordpress` | Users are validated against a WordPress installation running on the same server |  |  |
+| `cas` | Users are validated against a CAS server | - Federated login<br>- Single signon<br>- Single signoff | - Requires a CAS server |
+| `saml` | Users are validated against a SimpleSamlPhp installation running on the same server | - Federated login<br>- Single signon<br>- Single signoff<br>- Hooks into SAML infra | - Must set up SimpleSamlPhp<br>- SAML knowledge recommended |
+| `idcheck` | For use with mod_idcheck idcheck.sourceforge.net Must be used together with the 'remote_user' session scheme. |  |  |
 
-External authentication programs
---------------------------------
-+------------------+------------------+-----------------+-------------------+
-|Program           |Description       |Pros             |Cons               |
-+------------------+------------------+-----------------+-------------------+
-|crypt_passwd.pl   |Perl script which | - Easy to setup | - Relies upon a   |
-|                  |reads a 'shadow'  |                 | special users     |
-|                  |style file with   |                 | file.             |
-|                  |usernames and     |                 |                   |
-|                  |crypted passwords.|                 |                   |
-+------------------+------------------+-----------------+-------------------+
-|auth_pam.pl       |Uses PAM          |                 |                   |
-|                  |                  |                 |                   |
-|                  |                  |  - For Unix     |                   |
-|                  |                  |  system uses PAM|                   |
-|                  |                  |  (especially    |                   |
-|                  |                  |  Linux, but also|                   |
-|                  |                  |  SUN Solaris)   |                   |
-|                  |                  |                 |                   |
-+------------------+------------------+-----------------+-------------------+
+### External authentication programs
+| Program | Description | Pros | Cons |
+| --- | --- | --- | --- |
+| `crypt_passwd.pl` | Perl script which reads a 'shadow' style file with usernames and crypted passwords. | - Easy to setup | - Relies upon a special users file. |
+| `auth_pam.pl` | Uses PAM | - For Unix system uses PAM (especially Linux, but also SUN Solaris) |  |
 
-Which session scheme to choose
-==============================
+## Which session scheme to choose
 
 The session scheme is the way the user and password is queried and recorded.
 
@@ -235,118 +107,24 @@ The default session scheme is 'php'.  Some authentication schemes, eg 'joomla',
 'wordpress', 'cas' and 'saml' require you to use their own session schemes. The
 others are left in for historical reasons:
 
-+---------+------------------------------+--------------------+----------------+
-|Type     |Description                   |Pros                |Cons            |
-+---------+------------------------------+--------------------+----------------+
-|php      |Use PHP's native session      |                    |                |
-|(default)|handling. Recommended.        |                    |                |
-|         |Session data is saved in the  |  - Recommended by  |  - Any?        |
-|         |MRBS database.                |  PHP doctors, PHP  |                |
-|         |                              |  moms, etc.        |                |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|http     |Use the "HTTP basic           |                    |                |
-|         |authentication" protocol to   |                    |                |
-|         |get a user/password popup.    |  - Simple.         |  - Incompatible|
-|         |                              |                    |  with IIS web  |
-|         |                              |  - This was the    |  servers.      |
-|         |                              |  default in MRBS   |                |
-|         |                              |  1.1 for most      |  - No way to   |
-|         |                              |  authentication    |  log out.      |
-|         |                              |  schemes.          |                |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|cookie   |Save the user/password in     |                    |                |
-|         |cookies on the client's web   |                    |                |
-|         |browser.                      |  - Less demanding  |  - Some users  |
-|         |                              |  for the server    |  disable       |
-|         |                              |  than PHP native   |  cookies on    |
-|         |                              |  sessions. (No     |  their browser.|
-|         |                              |  files stored)     |                |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|nt       |The users identity is queried |                    |                |
-|         |AND validated by an NT/IIS    |                    |                |
-|         |server running in             |  - For corporate   |  - Incompatible|
-|         |authenticated access mode.    |  intranets using   |  with Linux    |
-|         |(That is anonymous access     |  NT/2000/XP servers|  servers by    |
-|         |disabled, or Access Control   |  in authenticated  |  definition.   |
-|         |Lists enabled)                |  access mode.      |                |
-|         |                              |                    |  - Does not    |
-|         |Use in combination with       |                    |  work on the   |
-|         |authentication "none", as the |                    |  Internet.     |
-|         |authentication is already done|                    |                |
-|         |by IIS during the session     |                    |  - Does not    |
-|         |initiation.                   |                    |  allow         |
-|         |                              |                    |  anonymous     |
-|         |                              |                    |  browsing.     |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|omni     |The users identity is queried |                    |                |
-|         |AND validated by an Omnicron  |                    |                |
-|         |OmniHTTPd web server.         |  - For users of    |  - For users of|
-|         |                              |  Omnicron OmniHTTPd|  Omnicron      |
-|         |Use in combination with       |  web servers.      |  OmniHTTPd web |
-|         |authentication "none", as     |                    |  servers.      |
-|         |authentication is already done|                    |                |
-|         |by OmniHTTPd during the       |                    |                |
-|         |session initiation.           |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|remote_  |The user's identity is        |                    |                |
-|user     |determined by reading the     |                    |                |
-|         |REMOTE_USER environment       | - For users that   |  - Requires a  |
-|         |variable.                     | already have an    |  web server    |
-|         |Use in combination with       | wider auth.        |  setup that    |
-|         |authentication "none", as     | scheme that sets   |  sets          |
-|         |authentication has already    | REMOTE_USER, allows|  REMOTE_USER.  |
-|         |been done by the system that  | MRBS to use that   |  Could be hard |
-|         |sets REMOTE_USER              | scheme             |  to set up     |
-+---------+------------------------------+--------------------+----------------+
-|ip       |Users are identified by the IP|                    |                |
-|         |address of their computer.    |                    |                |
-|         |                              |  - Easy to setup,  |  - Incompatible|
-|         |Use in combination with       |  for MRBS          |  with DHCP.    |
-|         |authentication "none" or      |  evaluation.       |                |
-|         |"config".                     |                    |  - Users cannot|
-|         |                              |                    |  make changes  |
-|         |                              |                    |  from a        |
-|         |                              |                    |  different     |
-|         |                              |                    |  computer.     |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|host     |Users are identified by the   |                    |                |
-|         |DNS name of their host        |                    |                |
-|         |computer.                     |  - Easy to setup,  |  - Users cannot|
-|         |                              |  for MRBS          |  make changes  |
-|         |Use in combination of         |  evaluation.       |  from a        |
-|         |authentication "none" or      |                    |  different     |
-|         |"config".                     |                    |  computer.     |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|joomla   |Use when using Joomla!        |                    |                |
-|         |authentication.               |                    |                |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|wordpress|Use when using WordPress      |                    |                |
-|         |authentication.               |                    |                |
-|         |                              |                    |                |
-+---------+------------------------------+--------------------+----------------+
-|cas      |Use when using CAS            |  - Federated login | - Requires a   |
-|         |authentication.               |  - Single signon   |   CAS server   |
-|         |                              |  - Single signoff  |                |
-+---------+------------------------------+--------------------+----------------+
-|saml     |Use when using SAML           |  - Federated login | - Must set up  |
-|         |authentication.               |  - Single signon   |   SimpleSamlPhp|
-|         |                              |  - Single signoff  | - SAML         |
-|         |                              |  - Hooks into      |   knowledge    |
-|         |                              |    SAML infra      |   recommended  |
-+---------+------------------------------+--------------------+----------------+
+| Type | Description | Pros | Cons |
+| --- | --- | --- | --- |
+| `php (default)` | Use PHP's native session handling. Recommended. Session data is saved in the MRBS database. | - Recommended by PHP doctors, PHP moms, etc. | - Any? |
+| `http` | Use the "HTTP basic authentication" protocol to get a user/password popup. | - Simple.<br>- This was the default in MRBS 1.1 for most authentication schemes. | - Incompatible with IIS web servers.<br>- No way to log out. |
+| `cookie` | Save the user/password in cookies on the client's web browser. | - Less demanding for the server than PHP native sessions. (No files stored) | - Some users disable cookies on their browser. |
+| `nt` | The users identity is queried AND validated by an NT/IIS server running in authenticated access mode. (That is anonymous access disabled, or Access Control Lists enabled) Use in combination with authentication "none", as the authentication is already done by IIS during the session initiation. | - For corporate intranets using NT/2000/XP servers in authenticated access mode. | - Incompatible with Linux servers by definition.<br>- Does not work on the Internet.<br>- Does not allow anonymous browsing. |
+| `omni` | The users identity is queried AND validated by an Omnicron OmniHTTPd web server. Use in combination with authentication "none", as authentication is already done by OmniHTTPd during the session initiation. | - For users of Omnicron OmniHTTPd web servers. | - For users of Omnicron OmniHTTPd web servers. |
+| `remote_user` | The user's identity is determined by reading the REMOTE_USER environment variable. Use in combination with authentication "none", as authentication has already been done by the system that sets REMOTE_USER | - For users that already have an wider auth. scheme that sets REMOTE_USER, allows MRBS to use that scheme | - Requires a web server setup that sets REMOTE_USER. Could be hard to set up |
+| `ip` | Users are identified by the IP address of their computer. Use in combination with authentication "none" or "config". | - Easy to setup, for MRBS evaluation. | - Incompatible with DHCP.<br>- Users cannot make changes from a different computer. |
+| `host` | Users are identified by the DNS name of their host computer. Use in combination of authentication "none" or "config". | - Easy to setup, for MRBS evaluation. | - Users cannot make changes from a different computer. |
+| `joomla` | Use when using Joomla! authentication. |  |  |
+| `wordpress` | Use when using WordPress authentication. |  |  |
+| `cas` | Use when using CAS authentication. | - Federated login<br>- Single signon<br>- Single signoff | - Requires a CAS server |
+| `saml` | Use when using SAML authentication. | - Federated login<br>- Single signon<br>- Single signoff<br>- Hooks into SAML infra | - Must set up SimpleSamlPhp<br>- SAML knowledge recommended |
 
-How to configure authentication
-===============================
+## How to configure authentication
 
-Users
------
+### Users
 
 You don't configure users in MRBS. Users (and their password) are configured in
 an external authentication server.
@@ -360,16 +138,17 @@ etc
 - The "db" authentication is managed by MRBS, using a list of names and
 passwords stored in the MRBS database.
 
-Administrators
---------------
+### Administrators
 
 Prerequisite: Administrators are also users. They must have a valid user name
 and password in the selected authentication server.
 
 Administrators are defined in config.inc.php. This is done by specifying:
+```php
 $auth["admin"][] = "username1";
 
 $auth["admin"][] = "username2";
+```
 etc
 
 You can have as many administrators as you want in this list.
@@ -390,32 +169,32 @@ In this case, make sure to define the local host (127.0.0.1) as an
 administrator. This allows to conveniently administer the reservation system
 locally on the server.
 
-Session type
-------------
+### Session type
 
 Choose one type in the list above, and set the $auth["session"] parameter in
 config.inc.php. Example:
 
+```php
 $auth["session"] = "php";
+```
 
-Authentication type
--------------------
+### Authentication type
 
 Choose the internal authentication module you want.
 
-Internal PHP modules
---------------------
+### Internal PHP modules
 
 If it's an internal PHP module, set the $auth["type"] parameter in
 confing.inc.php. Example:
 
+```php
 $auth["type"] = "pop3";
+```
 
 Then set the type-specific parameters in config.inc.php. See details in the
 authentication descriptions below.
 
-External programs
------------------
+### External programs
 
 If you want to use an external authentication program, set $auth["type"] =
 "ext"; and set the additional parameters:
@@ -427,38 +206,47 @@ spaces. On PHP versions before 7.4, MRBS uses exec() on non-Windows systems;
 on Windows, it requires PHP 8.1.29+, 8.2.20+, 8.3.8+ or 8.4+ to avoid unsafe
 process invocation (CVE-2024-5585).
 
-    - The name of the selected program in $auth["prog"].
-    Don't forget to prefix it with "./" under Unix and ensure that the
-    program is executable by the "user" that the webserver runs as.
-    Example:
-    $auth["prog"] = "./crypt_passwd.pl";
+- The name of the selected program in $auth["prog"].
+  Don't forget to prefix it with "./" under Unix and ensure that the
+  program is executable by the "user" that the webserver runs as.
+  Example:
 
-    - The arguments to pass to the above program in $auth["params"].
+  ```php
+  $auth["prog"] = "./crypt_passwd.pl";
+  ```
 
-    $auth["params"] = "passwd_file #USERNAME# #PASSWORD#";
-    // Or, to pass an argument containing spaces:
-    $auth["params"] = ["passwd_file", "#USERNAME#", "#PASSWORD#"];
-    At runtime "#USERNAME#" and "#PASSWORD#" will get replaced with the username
-    and password that the user entered to login. Array elements are passed as
-    individual arguments.
+- The arguments to pass to the above program in $auth["params"].
 
 
-Internal PHP Authentication Modules Configuration
-=================================================
+  ```php
+  $auth["params"] = "passwd_file #USERNAME# #PASSWORD#";
+  // Or, to pass an argument containing spaces:
+  $auth["params"] = ["passwd_file", "#USERNAME#", "#PASSWORD#"];
+  ```
 
-Config Authentication
----------------------
+  At runtime "#USERNAME#" and "#PASSWORD#" will get replaced with the username
+  and password that the user entered to login. Array elements are passed as
+  individual arguments.
+
+
+## Internal PHP Authentication Modules Configuration
+
+### Config Authentication
 
 Config Authentication uses no external server. It uses a list of users
 config.inc.php. Configure it as follows:
 
+```php
 $auth["type"] = "config";
+```
 
 Then add the list of users:
 
+```php
 $auth["user"]["username1"] = "password1";
 
 $auth["user"]["username2"] = "password2";
+```
 etc
 
 Note: If the password contains the characters \ or $, then it's necessary to
@@ -467,13 +255,14 @@ prefix them with a \. For example for password pa$$word, use the string =
 
 Finally put at least one of the users in the administrator's list.
 
+```php
 $auth["admin"][] = "username2";
+```
 
 etc
 
 
-DB Authentication
--------------------
+### DB Authentication
 
 Authentication method, usable on the Internet.
 
@@ -512,7 +301,9 @@ the mrbs_users table. No change is needed to the MRBS code. It will automaticall
 detect the new fields and add columns for them.  You can turn the field names
 into meaningful labels by using the $vocab_override config setting, eg
 
+```php
 $vocab_override['en']['address'] = 'Postal address';
+```
 
 Future improvements
  - Have a second level of administrators (level 3 users), with only such
@@ -521,8 +312,7 @@ Future improvements
  management to an external authority.
 
 
-External DB (db_ext) Authentication
------------------------------------
+### External DB (db_ext) Authentication
 
 Authentication method, usable on the Internet.
 
@@ -534,57 +324,74 @@ use and the names of the "user" and "password" columns.
 
 The configuration items are held in config.inc.php and are as follows:
 
+```php
 $auth['db_ext']['db_system'] = 'mysql'; /* Or 'mysqli', 'pgsql' */
 $auth['db_ext']['db_host'] = 'localhost';
+```
 
 The server to connect to.
 
+```php
 $auth['db_ext']['db_username'] = 'authuser';
 $auth['db_ext']['db_password'] = 'authpass';
+```
 
 The MySQL username and password to connect with.
 
+```php
 $auth['db_ext']['db_name'] = 'authdb';
+```
 
 The name of the database.
 
+```php
 $auth['db_ext']['db_table'] = 'users';
+```
 
 The table that holds the authentication data.
 
+```php
 $auth['db_ext']['column_name_username'] = 'name';
 $auth['db_ext']['column_name_password'] = 'password';
+```
 
 The names of the two columns that hold the authentication data.
 
+```php
 $auth['db_ext']['password_format'] = 'md5';
+```
 
 This is the format of the password entries in the table. You can specify
 'md5', 'sha1', 'sha256', 'crypt' or 'plaintext'.
 
+```php
 $auth['db_ext']['column_name_level'] = 'level';
+```
 
 This configuration item is optional and contains the name of the column
 that hold the access level of the user.
 
 
-POP3 Authentication
--------------------
+### POP3 Authentication
 
 MRBS has POP3 Authentication support.  This method will first try to
 authenticate using APOP, and fall back to standard USER/PASS if that
 fails.  This can be used by setting config.inc.php as follows:
 
+```php
 $auth["type"] = "pop3";
+```
 
 Also you will need to change the section:
 
+```php
 # 'auth_pop3' configuration settings
 
 # Where is the POP3 server
 $pop3_host = "pop3-server-name";
 # The POP3 server port
 $pop3_port = "110";
+```
 
 You will almost certainly not need to change the POP3 port number.
 
@@ -592,14 +399,17 @@ This method supports authentication against multiple servers using
 the syntax below:
 
 Multiple servers all using the same port:
+```php
 # 'auth_pop3' configuration settings
 # Where is the POP3 server
 $pop3_host[] = "localhost";
 $pop3_host[] = "myisp.co.uk";
 # The POP3 server port
 $pop3_port = "110";
+```
 
 Multiple servers with the option of different ports for each server:
+```php
 # 'auth_pop3' configuration settings
 # Where is the POP3 server
 $pop3_host[] = "localhost";
@@ -607,29 +417,33 @@ $pop3_host[] = "myisp.co.uk";
 # The POP3 server ports in the same order as the hosts
 $pop3_port[] = "110";
 $pop3_port[] = "110";
+```
 
 Note: if you use the latter configuration then an equal number of hosts
 and ports must be specified or authentication will fail.
 
 
-IMAP Authentication
---------------------
+### IMAP Authentication
 
 Very similar in principle to the pop3 authentication.
 
 MRBS has IMAP Authentication support. This can be used by setting
 config.inc.php as follows:
 
+```php
 $auth["type"] = "imap";
+```
 
 Also you will need to change the section:
 
+```php
 # 'auth_imap' configuration settings
 
 # Where is the IMAP server
 $imap_host = "imap-server-name";
 # The IMAP server port
 $imap_port = "143";
+```
 
 You will almost certainly not need to change the IMAP port number.
 
@@ -638,14 +452,17 @@ the syntax below.  It will try all the servers until a match is found
 or it fails to authenticate the user.
 
 Multiple servers all using the same port:
+```php
 # 'auth_imap' configuration settings
 # Where is the IMAP server
 $imap_host[] = "localhost";
 $imap_host[] = "myisp.co.uk";
 # The IMAP server port
 $imap_port = "143";
+```
 
 Multiple servers with the option of different ports for each server:
+```php
 # 'auth_imap' configuration settings
 # Where is the IMAP server
 $imap_host[] = "localhost";
@@ -653,37 +470,43 @@ $imap_host[] = "myisp.co.uk";
 # The IMAP server ports in the same order as the hosts
 $imap_port[] = "143";
 $imap_port[] = "143";
+```
 
 Note: if you use the latter configuration then an equal number of hosts
 and ports must be specified or authentication will fail.
 
 
-LDAP Authentication
--------------------
+### LDAP Authentication
 
 This method uses PHP's LDAP extension which must be compiled into PHP
 or installed and loaded as a plugin extension in your php.ini.
 
 This method can be used by setting config.inc.php as follows:
 
+```php
 $auth["type"] = "ldap";
+```
 
 Also you will need to change the section:
 
+```php
 # 'auth_ldap' configuration settings
 # Where is the LDAP server
 $ldap_host = "localhost";
 # If you have a non-standard LDAP port, you can define it here
+```
 #$ldap_port = 389;
+```php
 # If you want to use LDAP v3, change the following to true
 $ldap_v3 = false;
 # If you want to use TLS, change following to true
 $ldap_tls = false;
 # LDAP base distinguish name
-# See AUTHENTICATION for details of how check against multiple base dn's
+# See AUTHENTICATION.md for details on checking multiple base DNs
 $ldap_base_dn = "ou=organizationalunit,dc=my-domain,dc=com";
 # Attribute within the base dn that contains the username
 $ldap_user_attrib = "uid";
+```
 
 You only need to set $ldap_port if your LDAP server uses a non-standard
 port.
@@ -702,56 +525,67 @@ parameters in turn until it succeeds or it fails to authenticate the user.
 
 Multiple base distinguished names with the same user attribute for each
 base dn:
+```php
 # 'auth_ldap' configuration settings
 # Where is the LDAP server
 $ldap_host = "localhost";
 # LDAP base distinguish names
 $ldap_base_dn[] = "ou=People, o=myCompany, c=US";
 $ldap_base_dn[] = "ou=Administrators, o=myCompany, c=US";
+```
 #
+```php
 $ldap_user_attrib = "uid";
+```
 
 Multiple base distinguished names with the option of different user attributes
 for each base dn:
+```php
 # 'auth_ldap' configuration settings
 # Where is the LDAP server
 $ldap_host = "localhost";
 # LDAP base distinguish names
 $ldap_base_dn[] = "ou=People, o=myCompany, c=US";
 $ldap_base_dn[] = "ou=Administrators, o=myCompany, c=US";
+```
 #
+```php
 $ldap_user_attrib[] = "uid";
 $ldap_user_attrib[] = "cn";
+```
 
 Note: if you use the latter configuration then an equal number of base dn's
 and user attributes must be specified or authentication will fail.
 
 
-NT Authentication
------------------
+### NT Authentication
 
 MRBS has Microsoft Windows NT/IIS authentication support. This can be used by
 setting config.inc.php as follows:
 
+```php
 $auth["session"] = "nt";
 
 $auth["type"] = "none";
+```
 
 Note that technically NT authentication is actually an MRBS session scheme. We
 put it in this list as it is related with authentication anyway.
 
 To add an admin, just add his user's Windows user account like this:
 
+```php
 $auth["admin"][] = "nt_username";
+```
 
 Also this scheme is fairly simple (it relies on IIS determining a user's
 Windows user account identity, before allowing the user to establish a network
 connection with the server) there are some requirements for it to work (these
 notes are based on IIS 5.0):
 
-    - You have to configure you mrbs directory (at least) to use either
-    'Basic Authentication' or 'Integrated Windows Authentication' (formerly
-    called NTLM or Windows NT Challenge/Response authentication).
+- You have to configure you mrbs directory (at least) to use either
+  'Basic Authentication' or 'Integrated Windows Authentication' (formerly
+  called NTLM or Windows NT Challenge/Response authentication).
 
 To enable a WWW authentication method in IIS:
 
@@ -775,37 +609,37 @@ So, theoretically, you can log in with a valid domain username/password with a
 non-Microsoft browser, but frankly I did not tested it. The disadvantage is
 that 'Basic authentication' transmit passwords in an unencrypted form.
 
-    - To use 'Integrated Windows Authentication', you HAVE TO use the
-    Microsoft browser too. Currently, only Internet Explorer, version 2.0 and
-    later, supports this.
-    - The 'Anonymous access' must be disabled.
+- To use 'Integrated Windows Authentication', you HAVE TO use the
+  Microsoft browser too. Currently, only Internet Explorer, version 2.0 and
+  later, supports this.
+- The 'Anonymous access' must be disabled.
 
-    - If you enable both Basic and Integrated authentication, Integrated
-    authentication takes precedence over Basic authentication.
-    - 'Integrated Windows authentication' does not work over HTTP Proxy
-    connections or other firewall applications. So this scheme is more suitable
-    for an Intranet, but 'Basic Authentication' should work (not tested).
+- If you enable both Basic and Integrated authentication, Integrated
+  authentication takes precedence over Basic authentication.
+- 'Integrated Windows authentication' does not work over HTTP Proxy
+  connections or other firewall applications. So this scheme is more suitable
+  for an Intranet, but 'Basic Authentication' should work (not tested).
 
 All this was tested against IIS 5.0 on Windows 2000 server and Windows 2000
 workstations using Internet Explorer 6.0, but this should work from IIS 4.0.
 
 
-OMNI Authentication
---------------------
+### OMNI Authentication
 
 OMNI Authentication using Omnicron OmniHTTPd web server security features.
 Very similar in principle to NT authentication.
 
+```php
 $auth["session"] = "omni";
 
 $auth["type"] = "none";
+```
 
 Note that technically Omni authentication is actually an MRBS session scheme.
 We put it in this list as it is related with authentication anyway.
 
 
-REMOTE_USER Authentication
---------------------------
+### REMOTE_USER Authentication
 
 Get user identity/password using the REMOTE_USER environment variable
 
@@ -819,11 +653,11 @@ If you want to display a logout link, set in config.inc.php:
   $auth['remote_user']['logout_link'] = '/logout/link.html'
 
 
-Joomla! Authentication
-----------------------
+### Joomla! Authentication
 
 Set in config.inc.php
 
+```php
 $auth['joomla']['rel_path'] = '..';   // Path to the Joomla! installation relative to MRBS.
 
 // [Note that although in Joomla! access levels are solely used for what users are allowed to *see*, we use
@@ -839,13 +673,14 @@ $auth['joomla']['admin_access_levels'] = array(); // Can either be a single inte
 // As above, but for ordinary user rights.  Create for example a viewing access level called "MRBS User"
 // and assign that level to user groups as appropriate.
 $auth['joomla']['user_access_levels'] = array(); // Can either be a single integer, or an array of integers.
+```
 
 
-WordPress Authentication
-------------------------
+### WordPress Authentication
 
 Set in config.inc.php
 
+```php
 $auth['session'] = 'wordpress';
 $auth['type'] = 'wordpress';
 $auth['wordpress']['rel_path'] = '..';   // Path to the WordPress installation relative to MRBS.
@@ -862,24 +697,29 @@ $auth['wordpress']['admin_roles'] = 'administrator';  // can also be an array, e
 // List of WordPress roles that have MRBS User capabilities.  This allows you to have some WordPress users
 // who are authorised to use MRBS and some who are not.
 $auth['wordpress']['user_roles'] = array('subscriber', 'contributor', 'author', 'editor', 'administrator');
+```
 
 Then in your WordPress wp-config.php file set:
 
+```php
 // Define cookie paths so that login cookies can be shared with MRBS
 $domain_name = 'example.com';  // Set to your domain name
+```
 define('COOKIEPATH', '/');
 define('SITECOOKIEPATH', '/');
+```php
 // In the definition below the '.' is necessary for older browsers (see
 // http://php.net/manual/en/function.setcookie.php).
+```
 define('COOKIE_DOMAIN', ".$domain_name");
 define('COOKIEHASH', md5($domain_name));
 
 
-SAML Authentication
--------------------
+### SAML Authentication
 
 Set in config.inc.php
 
+```php
 $auth['type'] = 'saml';
 $auth['session'] = 'saml';
 $auth['saml']['ssp_path'] = '/opt/simplesamlphp';
@@ -889,6 +729,7 @@ $auth['saml']['attr']['mail'] = 'mail';
 $auth['saml']['admin']['memberOf'] = ['CN=Domain Admins,CN=Users,DC=example,DC=com'];
 // Optional access control filter
 $auth['saml']['user']['memberOf'] = ['CN=Calendar Users,CN=Users,DC=example,DC=com'];
+```
 
 This scheme assumes that you've already configured SimpleSamlPhp, that
 you have configured oid2name mapping, and that you have set up aliases
@@ -900,18 +741,15 @@ https://simplesamlphp.org/docs/stable/simplesamlphp-install
 https://simplesamlphp.org/docs/stable/simplesamlphp-sp
 
 
-Wix Authentication
--------------------
+### Wix Authentication
 
 See wix/README
 
 
-External Authentication Programs Configuration
-==============================================
+## External Authentication Programs Configuration
 
 
-Encrypted password authentication
--------------------------------
+### Encrypted password authentication
 
 crypt_passwd.pl is a short Perl script, which can be used to demonstrate
 how the "ext" authentication provider works.
@@ -920,10 +758,12 @@ It utilises uses a file containing usernames and their encrypted passwords.
 
 config.inc.php should be changed to have a section that reads something like:
 
+```php
 $auth["type"] = "ext";
 
 $auth["prog"] = "../crypt_passwd.pl";
 $auth["params"] = "/etc/httpd/mrbs_passwd #USERNAME# #PASSWORD#";
+```
 
 As you can see the crypt_passwd.pl script takes 3 parameters.
 
@@ -937,8 +777,7 @@ NOTE: Under Unix, make sure crypt_passwd.pl has execution rights: 'chmod +x
 crypt_passwd.pl'
 
 
-PAM Authentication
---------------------
+### PAM Authentication
 
 In case your Unix system uses PAM (especially Linux, but also SUN Solaris)
 you might try the script auth_pam.pl. This script takes two two parameters -
@@ -964,19 +803,20 @@ Now add the configuration to web/config.inc.php in your MRBS directory.
 This looks as follows (adapt the path to auth_pam.pl according to your
 your configuration):
 
+```php
 $auth["realm"] = "MY REALM";
 
 $auth["type"] = "ext";
 $auth["prog"] = "/var/www/html/mrbs/auth_pam.pl";
 $auth["params"] = "#USERNAME# #PASSWORD#";
+```
 
 That's it.
 
 Note that this has been only tested with Red Hat 7.x. Feedback on whether this
 works on other systems ( eg. Solaris) is appreciated.
 
-Creating a new authentication scheme
-====================================
+## Creating a new authentication scheme
 
 Authentication classes are responsible for validating user/password pairs.
 They must not attempt to communicate with the user.
@@ -984,25 +824,27 @@ They must not attempt to communicate with the user.
 Adding support for a new authentication service not yet supported by MRBS can
 be done using one of the two following techniques:
 
-Adding a PHP class
-------------------
+### Adding a PHP class
 
 You must create a new filed called "web/lib/MRBS/Auth/AuthXxx.php".
 
 It will be configured by setting in config.inc.php:
 
+```php
 $auth["type"] = "xxx";
+```
 
 Underscores in the config variable need a CamelCase name.  For example
 
+```php
 $auth["type"] = "xxx_yyy";
+```
 
 requires a file called AuthXxxYyy.php
 
 The class should extend \MRBS\Auth\Auth
 
-Using an external program
--------------------------
+### Using an external program
 
 External authentication programs are invoked via the internal PHP configuration
 proxy class called "AuthExt".
@@ -1013,15 +855,19 @@ for "not OK".
 
 AuthExt takes the following parameters in config.inc.php:
 
+```php
 $auth["type"] = "ext";
 
 $auth["prog"] = "the_pathname_of_your_program";
 $auth["params"] = ["the", "arguments", "your", "program", "needs"];
+```
 
 AuthExt constructs an argument array, replacing placeholders within each
 argument:
 
+```php
 $command = [$auth["prog"], ...$auth["params"]];
+```
 
 On PHP 7.4 and later this is run directly with proc_open(), without a shell.
 On earlier PHP versions it is converted to an escaped command line for exec();
@@ -1032,7 +878,9 @@ For arguments containing spaces, use the array form of $auth["params"].
 The "nw" scheme (Netware) is a variant of "ext", implemented by the class
 "AuthNw" which extends AuthExt.  It runs the program as
 
+```php
 $command = [$auth["prog"], "-S", ...$auth["params"], "-U", $username];
+```
 
 and sends the password to the program on its standard input instead of in
 the arguments.  There are no placeholders.  $auth["params"] is handled in
@@ -1040,8 +888,7 @@ the same way as for "ext": a string is split on whitespace and is not parsed
 as a shell command, so use the array form for arguments containing spaces or
 shell quoting.
 
-Creating a new session scheme
-==============================
+## Creating a new session scheme
 
 Session classes manage the user interface for obtaining the user name and
 password. They also manage the way the name and password are recorded
@@ -1052,11 +899,15 @@ To create a new scheme, you must create a new PHP class called
 
 It will be configured by setting in config.inc.php:
 
+```php
 $auth["session"] = "xxx";
+```
 
 Underscores in the config variable need a CamelCase name.  For example
 
+```php
 $auth["session"] = "xxx_yyy";
+```
 
 requires a file called SessionXxxYyy.php
 
@@ -1069,8 +920,7 @@ session SessionOmni.php files as examples. In this case, use in combination
 with authentication "none", as the real authentication is already done during
 the session initiation, and needs not be done again inside MRBS.
 
-A little bit of history
-=======================
+## A little bit of history
 
 The original version of MRBS, created by Daniel Gardner, did not have
 username/password support. Each booking that was made had the IP address of the
@@ -1087,9 +937,9 @@ Mason <smason@mtc.ricardo.com>.
 
 There are three levels of access in MRBS:
 
-    - Level 0 - not logged in
-    - Level 1 - Authenticated
-    - Level 2 - Administrator
+- Level 0 - not logged in
+- Level 1 - Authenticated
+- Level 2 - Administrator
 
 The administrators are allowed to modify other people's bookings, whereas Level
 1 users can only change their own. Administrators also have the ability to add
@@ -1098,14 +948,14 @@ and remove rooms and areas.
 With time, several alternative authentication methods were introduced.
 All rely on the same basic principles:
 
-    - Each user is identified by a name.
-    - Each name has a corresponding password.
-    - The name/password pair must be valid in the authentication service
-    MRBS connects to.
-    - Some users have additional MRBS administration rights. Their names
-    are listed in the $auth["admin"] list in config.inc.php.
-    - It's the web site creator's responsibility to manually enter the
-    names of all the users that will have administrator rights in this list.
+- Each user is identified by a name.
+- Each name has a corresponding password.
+- The name/password pair must be valid in the authentication service
+  MRBS connects to.
+- Some users have additional MRBS administration rights. Their names
+  are listed in the $auth["admin"] list in config.inc.php.
+- It's the web site creator's responsibility to manually enter the
+  names of all the users that will have administrator rights in this list.
 
 Before accessing a restricted page, MRBS prompts the user for a name and
 password. Then it connects to an authentication server, which is responsible
@@ -1117,11 +967,11 @@ controllers; Netware servers; POP3 email servers; IMAP email servers; etc.
 
 Still the initial authentication system had shortcomings:
 
-    - The user/password prompt relied on the HTTP basic authentication
-    protocol, in a mode not supported by IIS web servers.
-    - MRBS was increasingly used on the Internet, where central
-    authentication servers are not available in the general case.
-    - There was no way to log off.
+- The user/password prompt relied on the HTTP basic authentication
+  protocol, in a mode not supported by IIS web servers.
+- MRBS was increasingly used on the Internet, where central
+  authentication servers are not available in the general case.
+- There was no way to log off.
 
 In MRBS 1.2, the authentication system was restructured by Jean-François
 Larvoire <jf.larvoire@sf.net>

@@ -83,7 +83,7 @@ function get_fieldset_errors(array $errors) : ElementFieldset
   foreach ($errors as $error)
   {
     $element = new ElementP();
-    $element->setText(get_vocab($error));
+    $element->setText($error);
     $fieldset-> addElement($element);
   }
 

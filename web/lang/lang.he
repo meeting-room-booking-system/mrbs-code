@@ -389,7 +389,7 @@ $vocab["deletefollowing"]    = "פעולה זו תמחוק את ההזמנות �
 $vocab["sure"]               = "האם אתה בטוח?";
 $vocab["YES"]                = "כן";
 $vocab["NO"]                 = "לא";
-$vocab["delarea"]            = "אתה חייב למחוק את כל החדרים שבאזור זה לפי שתוכל למחוק את האזור<p>";
+$vocab["delarea"]            = "אתה חייב למחוק את כל החדרים שבאזור זה לפי שתוכל למחוק את האזור";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "About MRBS";

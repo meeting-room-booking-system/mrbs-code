@@ -252,13 +252,13 @@ $vocab["reason"]              = "Anledning";
 $vocab["info_requested"]      = "Information behövs";
 $vocab["cannot_change_approved_bookings"] = "Bokningar som blivit godkända kan inte redigeras eller tas bort";
 $vocab["no_simultaneous_bookings"]        = "Du kan inte har bokningar för två olika rum samtidigt";
-$vocab["min_create_time_before"]  = 'Du kan inte skapa en bokning som startar mindre än %1$d %2$s';
-$vocab["max_create_time_before"]  = 'Du kan inte skapa en bokning som slutar mer än %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Du kan inte ändra eller radera en bokning som startar mindre än %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Du kan inte ändra eller radera en bokning som slutar mindre än %1$d %2$s';
+$vocab["min_create_time_before"]  = "Du kan inte skapa en bokning som startar mindre än {duration}";
+$vocab["max_create_time_before"]  = "Du kan inte skapa en bokning som slutar mer än {duration}";
+$vocab["min_delete_time_before"]  = "Du kan inte ändra eller radera en bokning som startar mindre än {duration}";
+$vocab["max_delete_time_before"]  = "Du kan inte ändra eller radera en bokning som slutar mindre än {duration}";
 $vocab["earliest_booking_date"]   = "Tidigaste bokningsdatum är %s";
 $vocab["latest_booking_date"]     = "Senaste bokningsdatum är %s";
-$vocab["max_booking_duration"]    = 'Maximal löptid på en bokning är %1$d %2$s';
+$vocab["max_booking_duration"]    = "Maximal löptid på en bokning är {duration}";
 $vocab["max_per_day_global"]      = "Maximala antalet bokningar per dag per användare över hela systemet är";
 $vocab["max_per_week_global"]     = "Maximala antalet bokningar per vecka per användare över hela systemet är";
 $vocab["max_per_month_global"]    = "Maximala antalet bokningar per månad per användare över hela systemet är";
@@ -528,7 +528,7 @@ $vocab["and_n_more"]         = "och ytterligare %s";  // %s rather than %d becau
 $vocab["sure"]               = "Är du säker?";
 $vocab["YES"]                = "JA";
 $vocab["NO"]                 = "NEJ";
-$vocab["delarea"]            = "Du måste ta bort alla rum i detta område innan du kan ta bort området!<p>";
+$vocab["delarea"]            = "Du måste ta bort alla rum i detta område innan du kan ta bort området!";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Om MRBS";

@@ -99,14 +99,14 @@ if (empty($area))
   throw new \Exception('$area is empty');
 }
 
-// Initialise the error array
-$errors = array();
+// Initialise the error array, which is an array of any validation error messages that occur.
+$errors = [];
 
 // Check the name hasn't been used in another area
 $id = get_area_id($area_name);
 if (isset($id) && ($id != $area))
 {
-  $errors[] = 'invalid_area_name';
+  $errors[] = get_vocab('invalid_area_name');
 }
 
 // Clean up the address list replacing newlines by commas and removing duplicates
@@ -114,7 +114,7 @@ $area_admin_email = clean_address_list($area_admin_email);
 // Validate email addresses
 if (!validate_email_list($area_admin_email))
 {
-  $errors[] = 'invalid_email';
+  $errors[] = get_vocab('invalid_email');
 }
 
 // Check that the time formats are correct (hh:mm).  They should be, because
@@ -124,7 +124,7 @@ if (!validate_email_list($area_admin_email))
 if (!preg_match(REGEX_HHMM, $area_start_first_slot) ||
     !preg_match(REGEX_HHMM, $area_start_last_slot))
 {
-  $errors[] = 'invalid_time_format';
+  $errors[] = get_vocab('invalid_time_format');
 }
 else
 {
@@ -221,7 +221,7 @@ else
     // Avoid divide by zero errors
     if ($area_res_mins == 0)
     {
-      $errors[] = 'invalid_resolution';
+      $errors[] = get_vocab('invalid_resolution');
     }
     else
     {
@@ -240,7 +240,7 @@ else
 
       if ($start_difference%$area_res_mins != 0)
       {
-        $errors[] = 'invalid_resolution';
+        $errors[] = get_vocab('invalid_resolution');
       }
     }
   }
@@ -249,6 +249,7 @@ else
 // Errors in the form data - go back to the form
 if (!empty($errors))
 {
+  // TODO: pass the errors back as session data, not in the query string?
   $query_string = "area=$area";
   foreach ($errors as $error)
   {
