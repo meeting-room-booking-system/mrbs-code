@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Pindah ke satu bulan sebelum";
 $vocab["monthafter"]         = "Pindah ke satu bulan kedepan";
 $vocab["gotothismonth"]      = "Pindah ke bulan ini";
 $vocab["no_rooms_for_area"]  = "Ruangan pada area ini belum dibuat";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Tampilan Hari";
@@ -274,7 +275,6 @@ $vocab["action"]             = "Aksi";
 $vocab["user"]               = "Pengguna";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Anonim";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Klik untuk menampilkan semua entri yg akan datang";
 $vocab["no_users_initial"]   = "Tidak ada pengguna di database, pembuatan perdana diperbolehkan";
 $vocab["no_users_create_first_admin"] = "Buat sebuah pengguna dengan hak akses admin, setelah itu anda dapat masuk dan membuat lebih banyak pengguna.";

@@ -41,6 +41,7 @@ $vocab["monthbefore"]        = "前の月に移動";
 $vocab["monthafter"]         = "次の月に移動";
 $vocab["gotothismonth"]      = "今月に移動";
 $vocab["no_rooms_for_area"]  = "この部署には部屋が設定されていません";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "日で表示";
@@ -260,7 +261,6 @@ $vocab["action"]             = "処置";
 $vocab["user"]               = "ユーザ";
 $vocab["administrator"]      = "管理者";
 $vocab["unknown"]            = "不明";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "クリックして、今後のエントリを表示する";
 $vocab["no_users_initial"]   = "初期のユーザを作成可能なユーザが、データベースに存在しません。";
 $vocab["no_users_create_first_admin"] = "管理者権限を持つユーザを作成すると、管理者権限ユーザでログインして、他ユーザを作成することが可能になります。";

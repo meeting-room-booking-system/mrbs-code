@@ -44,6 +44,7 @@ $vocab["monthbefore"]        = "Előző hónap";
 $vocab["monthafter"]         = "Következő hónap";
 $vocab["gotothismonth"]      = "Aktuális hónap";
 $vocab["no_rooms_for_area"]  = "Nincsenek tárgyalók definiálva ehhez a területhez.";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Napi nézet";
@@ -253,7 +254,6 @@ $vocab["action"]             = "Művelet";
 $vocab["user"]               = "Felhasználó";
 $vocab["administrator"]      = "Adminisztrátor";
 $vocab["unknown"]            = "Ismeretlen";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Kattints ide az összes bejegyzés megjelenítéséhez";
 $vocab["no_users_initial"]   = "Az adatbázis nem tartalmaz felhasználókat, az első felhasználó létrehozását most megteheted.";
 $vocab["no_users_create_first_admin"] = "Hozz létre egy adminisztrátori jogokkal rendelkező felhasználót, majd jelentkezz be, ha más felhasználókat is szeretnél létrehozni.";

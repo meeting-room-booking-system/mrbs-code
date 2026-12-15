@@ -39,6 +39,7 @@ $vocab["monthbefore"]        = "저번 달로";
 $vocab["monthafter"]         = "다음 달로";
 $vocab["gotothismonth"]      = "이번 달로";
 $vocab["no_rooms_for_area"]  = "등록된 회의실이 없습니다.";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "일 단위";
@@ -143,7 +144,6 @@ $vocab["action"]             = "동작";
 $vocab["user"]               = "사용자";
 $vocab["administrator"]      = "관리자";
 $vocab["unknown"]            = "Unknown";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Click to display all my upcoming entries";
 
 // Used in search.php

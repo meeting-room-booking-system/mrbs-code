@@ -57,6 +57,7 @@ $vocab["registration_level_limited_with_names"]   = ' [%1$d/%2$d: %3$s]';
 $vocab["registration_level_unlimited"]            = ' [%1$d]';
 $vocab["registration_level_unlimited_with_names"] = ' [%1$d: %2$s]';
 $vocab["exit_kiosk_mode_confirm"]    = "Kiosk-modus afsluiten?";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Bekijk dag";
@@ -385,7 +386,6 @@ $vocab["action"]             = "Handelingen";
 $vocab["user"]               = "Gebruiker";
 $vocab["administrator"]      = "Beheerder";
 $vocab["unknown"]            = "Onbekend";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Klikken om al mijn aankomende boekingen te tonen.";
 $vocab["no_users_initial"]   = "Welkom bij het MRBS!";
 $vocab["no_users_create_first_admin"] = "Voordat je iets anders kunt doen is het nodig om een beheerder aan te maken. Vervolgens log je in als die gebruiker en maak je meer gebruikers en defineer je gebouwen en ruimtes.";

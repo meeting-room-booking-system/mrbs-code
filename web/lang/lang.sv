@@ -51,6 +51,7 @@ $vocab["create_new_booking"] = "Skapa ny bokning";
 $vocab["select_area"]        = "Välj område";
 $vocab["select_room"]        = "Välj rum";
 $vocab["all"]                = "<alla>";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Visa dag";
@@ -347,7 +348,6 @@ $vocab["action"]                = "Handling";
 $vocab["user"]                  = "Användare";
 $vocab["administrator"]         = "Administratör";
 $vocab["unknown"]               = "Okänd";
-$vocab["ok"]                    = "OK";
 $vocab["show_my_entries"]       = "Klicka för att visa alla dina aktuella bokningar";
 $vocab["no_users_initial"]      = "Inga användare finns i databasen. Tillåter initialt skapande av användare.";
 $vocab["no_users_create_first_admin"] = "Skapa en administrativ användare först. Därefter kan du logga in och skapa fler användare.";

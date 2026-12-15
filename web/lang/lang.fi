@@ -39,6 +39,7 @@ $vocab["monthbefore"]        = "Edelliseen kuukauteen";
 $vocab["monthafter"]         = "Seuraavaan kuukauteen";
 $vocab["gotothismonth"]      = "Tähän kuukauteen";
 $vocab["no_rooms_for_area"]  = "Tällä alueella ei ole yhtään huonetta.";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Näytä päivä";
@@ -259,7 +260,6 @@ $vocab["action"]             = "Toiminto";
 $vocab["user"]               = "Käyttäjä";
 $vocab["administrator"]      = "Ylläpitäjä";
 $vocab["unknown"]            = "Tuntematon";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Näytä tulevat tapahtumat";
 $vocab["no_users_initial"]   = "Ei käyttäjiä tietokannassa, sallitaan ensimmäisten käyttäjien luominen";
 $vocab["no_users_create_first_admin"] = "Luo tunnus ylläpitäjän oikeuksilla. Tämän jälkeen kirjaudu kyseisellä tunnuksella sisään ja luo kyseisen tunnuksen avulla tunnukset järjestelmän muille käyttäjille.";

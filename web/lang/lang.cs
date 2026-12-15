@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Měsíc dozadu";
 $vocab["monthafter"]         = "Měsic dopředu";
 $vocab["gotothismonth"]      = "Tento měsíc";
 $vocab["no_rooms_for_area"]  = "Pro tuto místnost/zdroj není definována žádná oblast!";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Dny";
@@ -273,7 +274,6 @@ $vocab["action"]             = "Akce";
 $vocab["user"]               = "Uživatel";
 $vocab["administrator"]      = "Administrátor";
 $vocab["unknown"]            = "Neznámý";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Klikněte zde pro zobrazení všech nadcházejících záznamů";
 $vocab["no_users_initial"]   = "V databázi nejsou žádní uživatelé, povolte vytvoření prvního uživatele";
 $vocab["no_users_create_first_admin"] = "Vytvořte uživatele pro administrátora, pak se můžete přihlásit a vytvářet nové uživatele.";

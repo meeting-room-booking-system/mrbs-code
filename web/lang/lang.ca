@@ -399,7 +399,6 @@ $vocab["action"] = "Acció";
 $vocab["user"] = "Usuari";
 $vocab["administrator"] = "Administrador";
 $vocab["unknown"] = "Desconegut";
-$vocab["ok"] = "D'acord";
 $vocab["show_my_entries"] = "Feu clic per mostrar les meves entrades properes";
 $vocab["no_users_initial"] = "Benvingut a MRBS!";
 $vocab["no_users_create_first_admin"] = "Abans de poder fer qualsevol altra cosa que necessiteu per crear un administrador " .

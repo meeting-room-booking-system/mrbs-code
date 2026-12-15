@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Idi na mesec pre";
 $vocab["monthafter"]         = "Idi na mesec posle";
 $vocab["gotothismonth"]      = "Idi na ovaj mesec";
 $vocab["no_rooms_for_area"]  = "Nema definisanih prostorija za ovu oblast";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Prikaži dan";
@@ -261,7 +262,6 @@ $vocab["action"]             = "Akcija";
 $vocab["user"]               = "Korisnik";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Nepoznato";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Click to display all my upcoming entries";
 $vocab["no_users_initial"]   = "No users in database, allowing initial user creation";
 $vocab["no_users_create_first_admin"] = "Create a user configured as an administrator and then you can log in and create more users.";

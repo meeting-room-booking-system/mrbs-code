@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Mergi La Luna Trecuta";
 $vocab["monthafter"]         = "Mergi La Luna Viitoare";
 $vocab["gotothismonth"]      = "Mergi La Luna Curenta";
 $vocab["no_rooms_for_area"]  = "Nicio sala definita pentru aceasta zona";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Vezi ziua";
@@ -280,7 +281,6 @@ $vocab["action"]             = "Actiune";
 $vocab["user"]               = "Utilizator";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Necunoscut";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Click pentru a vedea rezervarile viitoare";
 $vocab["no_users_initial"]   = "Niciun utilizator in baza de date, creare utilizator initial";
 $vocab["no_users_create_first_admin"] = "Creaza un utilizator configurat ca administrator, apoi te poti loga si crea alti utilizatori";

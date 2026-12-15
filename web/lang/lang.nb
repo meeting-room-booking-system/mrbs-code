@@ -48,6 +48,7 @@ $vocab["monthbefore"]        = "Gå til forrige måned";
 $vocab["monthafter"]         = "Gå til neste måned";
 $vocab["gotothismonth"]      = "Gå til inneværende måned";
 $vocab["no_rooms_for_area"]  = "Det er ikke opprettet noen rom under dette området";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["loading"]            = "Laster";
@@ -403,7 +404,6 @@ $vocab["action"]             = "Valg";
 $vocab["user"]               = "Bruker";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Ukjent";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Trykk for å vise kommende innlegg";
 $vocab["no_users_initial"]   = "Ingen brukere i database, tillater initiell bruker-oppretting";
 $vocab["no_users_create_first_admin"] = "Sett opp en bruker som er administrator, så kan denne opprette flere brukere.";

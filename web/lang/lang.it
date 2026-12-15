@@ -374,7 +374,6 @@ $vocab["action"]             = "Azione";
 $vocab["user"]               = "Utente";
 $vocab["administrator"]      = "Amministratore";
 $vocab["unknown"]            = "Sconosciuto";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Clicca per visualizzare tutti gli inserimenti";
 $vocab["no_users_initial"]   = "Non ci sono utenti nel database che permettano la creazione iniziale di utenti";
 $vocab["no_users_create_first_admin"] = "Crea un utente configurato come Amministratore, quindi potrai effettuare il login e creare altri utenti.";

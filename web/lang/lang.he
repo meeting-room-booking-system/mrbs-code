@@ -45,6 +45,7 @@ $vocab["monthbefore"]        = "עבור לחודש הקודם";
 $vocab["monthafter"]         = "עבור לחודש הבא";
 $vocab["gotothismonth"]      = "עבור לחודש הנוכחי";
 $vocab["no_rooms_for_area"]  = "לא הוגדרו חדרים לאזור זה";
+$vocab["ok"]                 = "אוקי";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "הצג לפי יום";
@@ -246,7 +247,6 @@ $vocab["action"]             = "פעולה";
 $vocab["user"]               = "משתמש";
 $vocab["administrator"]      = "מנהל מערכת";
 $vocab["unknown"]            = "לא ידוע";
-$vocab["ok"]                 = "אוקי";
 $vocab["show_my_entries"]    = "לחץ כדי להציג את כל ההזמנות העתידיות שלך";
 $vocab["no_users_initial"]   = "לא רשומים משתמשים במסד הנתונים. מאפשר יצירת משתמש ראשון";
 $vocab["no_users_create_first_admin"] = "צור משתמש המוגדר מנהל מערכת ואז תוכל להתחבר בעזרתו וליצור משתמשים נוספים";

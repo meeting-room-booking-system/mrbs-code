@@ -41,6 +41,7 @@ $vocab["monthbefore"]        = "Bir önceki ayı görüntüle";
 $vocab["monthafter"]         = "Bir sonraki ayı görüntüle";
 $vocab["gotothismonth"]      = "Bu ayı görüntüle";
 $vocab["no_rooms_for_area"]  = "Bu bölge için Toplantı Salonu tanımlı değil.";
+$vocab["ok"]                 = "Tamam";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Günlük gösterim";
@@ -250,7 +251,6 @@ $vocab["action"]             = "Faaliyet";
 $vocab["user"]               = "Kullanıcı";
 $vocab["administrator"]      = "Yönetici";
 $vocab["unknown"]            = "Bilinmeyen";
-$vocab["ok"]                 = "Tamam";
 $vocab["show_my_entries"]    = "Tüm kayıtlarımı Göster";
 
 

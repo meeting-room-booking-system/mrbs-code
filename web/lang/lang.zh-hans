@@ -50,6 +50,7 @@ $vocab["create_new_booking"] = "新建一个预约";
 $vocab["select_area"]        = "选择区域";
 $vocab["select_room"]        = "选择会议房间";
 $vocab["all"]                = "<所有>";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "日视图";
@@ -347,7 +348,6 @@ $vocab["action"]             = "动作";
 $vocab["user"]               = "用户";
 $vocab["administrator"]      = "管理员";
 $vocab["unknown"]            = "未知的";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "显示全部我的预约";
 $vocab["no_users_initial"]   = "在数据库中没有用户, 允许创建初始用户";
 $vocab["no_users_create_first_admin"] = "创建一个用户配置为管理员, 然后你可以登录并创建其他用户.";
