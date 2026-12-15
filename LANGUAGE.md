@@ -69,15 +69,16 @@ so that it can be included in future releases.
 
 ## Improving the Standard MRBS Translations
 If you would like to complete or improve an existing language file, the
-`checklang.php` script included in the distribution can help. Copy this
-to your web server area.
-Now use your browser to access:
-         http://your-host-and-dir/checklang.php?lang=xx
-(where "xx" is the code of the language file you want to check). This
-will report missing or untranslated strings in "lang.xx" compared to
-"lang.en". If you omit the parameter and access:
-         http://your-host-and-dir/checklang.php
-you will see the results of checking all available language files.
+`check_language.php` script included in the distribution can help. This should
+be run in the MRBS web directory, though it is not a good idea to run it on
+a live site, as it will modify the language files.  Instead, run it in a copy
+of the live site.  Note that only those users whose usernames have been added
+to the `$auth['check_language_users']` array in `config.inc.php` will be able
+to use the script.  In addition, they also need to be MRBS administrators.
+
+Running the script with the "Update files" box checked will update the language
+file and save a copy of the original file in lang.xx.old.  There is the option to
+have a dry run, which will not modify the language files.
 
 If you do create or improve a language file, please submit a Pull Request. Thanks!
 
