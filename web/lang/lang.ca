@@ -399,7 +399,6 @@ $vocab["action"] = "Acció";
 $vocab["user"] = "Usuari";
 $vocab["administrator"] = "Administrador";
 $vocab["unknown"] = "Desconegut";
-$vocab["ok"] = "D'acord";
 $vocab["show_my_entries"] = "Feu clic per mostrar les meves entrades properes";
 $vocab["no_users_initial"] = "Benvingut a MRBS!";
 $vocab["no_users_create_first_admin"] = "Abans de poder fer qualsevol altra cosa que necessiteu per crear un administrador " .
@@ -469,7 +468,6 @@ $vocab["delete_entries_warning"] = "ADVERTIMENT! Això esborrarà totes les entr
 "Nombre total d'entrades que s'eliminaran: %s";
 $vocab["deleting_n_entries"] = "S'estan suprimint %d entrades...";
 $vocab["delete_entries_failed"] = "No s'han pogut suprimir les entrades.";
-$vocab["cancel"] = "Cancel·la";
 $vocab["registered"] = "Registrat";
 $vocab["na"] = "[N/A]";
 $vocab["compound_name"] = '%1$s (%2$s)'; // 1: nom d'usuari, 2: nom de visualització

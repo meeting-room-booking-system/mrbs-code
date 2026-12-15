@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Ir para o mês anterior";
 $vocab["monthafter"]         = "Ir para o mês seguinte";
 $vocab["gotothismonth"]      = "Ir para este mês";
 $vocab["no_rooms_for_area"]  = "Não há salas definidas para esta Área";
+$vocab["ok"]                 = "Ok";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Ver Dia";
@@ -174,8 +175,6 @@ $vocab["mail_body_changed_entry"] = "Uma reserva foi alterada, veja os detalhes:
 $vocab["mail_body_del_entry"] = "Uma reserva foi eliminada, detalhes:";
 $vocab["reason"]              = "Razão";
 $vocab["info_requested"]      = "Pedido de Informação";
-$vocab["min_time_before"]     = "O intervalo mínimo entre hoje e o início da reserva é";
-$vocab["max_time_before"]     = "O intervalo máximo entre hoje e o início da reserva é";
 
 // Used in pending.php
 $vocab["pending"]            = "Reservas pendentes";
@@ -229,7 +228,6 @@ $vocab["action"]             = "Acção";
 $vocab["user"]               = "Utilizador";
 $vocab["administrator"]      = "Administrador";
 $vocab["unknown"]            = "Não identificado";
-$vocab["ok"]                 = "Ok";
 $vocab["show_my_entries"]    = "Prima para mostrar todas as entradas";
 $vocab["no_users_initial"]   = "Não existem utilizadores na base de dados, permitir a criação";
 $vocab["no_users_create_first_admin"] = "Crie um utilizador com direitos de administração depois efectue o log in e crie mais utilizadores.";

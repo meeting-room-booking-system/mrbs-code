@@ -45,6 +45,7 @@ $vocab["monthafter"]         = "Pergi ke Bulan Selepasnya";
 $vocab["gotothismonth"]      = "Pergi Ke Bulan Ini";
 $vocab["no_rooms_for_area"]  = "Tiada bilik yang ditetapkan untuk kawasan ini";
 $vocab["create_new_booking"] = "buat tempahan baru";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Lihat Hari";
@@ -120,8 +121,6 @@ $vocab["ord_-4"]             = "keempat terakhir";
 $vocab["ord_-5"]             = "kelima terakhir";
 $vocab["rep_end_date"]       = "Ulang tarikh terakhir";
 $vocab["rep_rep_day"]        = "Ulang hari";
-$vocab["rep_freq"]           = "Kekerapan";
-$vocab["rep_num_weeks"]      = "Ulang setiap";
 $vocab["month_absolute"]     = "Pada hari";
 $vocab["month_relative"]     = "pada";
 $vocab["skip_conflicts"]     = "langkau konflik lalu";
@@ -129,9 +128,7 @@ $vocab["no_mail"]            = "Jangan Hantar Emel";
 $vocab["ctrl_click"]         = "Gunakan Control-Click untuk memilih lebih dari satu bilik";
 $vocab["entryid"]            = "Entri ID ";
 $vocab["repeat_id"]          = "Ulang ID ";
-$vocab["you_have_not_entered"] = "Anda tidak memasukkan";
 $vocab["brief_description"]  = "Deskripsi Ringkas.";
-$vocab["useful_n-weekly_value"] = "ulangan frekuensi berguna.";
 $vocab["status"]             = "Status";
 $vocab["public"]             = "Awam";
 $vocab["private"]            = "Peribadi";
@@ -213,7 +210,6 @@ $vocab["mail_body_changed_entry"] = "Entri telah dipinda, berikut adalah butiran
 $vocab["mail_body_del_entry"]     = "Entri telah dipadam, berikut adalah butirannya:";
 $vocab["new_value"]               = "Baru";
 $vocab["old_value"]               = "Lama";
-$vocab["deleted_by"]              = "Dipadam oleh";
 $vocab["reason"]                  = "Sebab";
 $vocab["info_requested"]          = "Maklumat diminta";
 $vocab["min_create_time_before"]  = "Anda tidak boleh membuat tempahan yang kurang dari {duration}";
@@ -235,7 +231,6 @@ $vocab["max_per_year_area"]       = "The maximum number of bookings per year per
 $vocab["max_per_future_area"]     = "The maximum number of outstanding bookings per user in this area is";
 $vocab["skip_and_book"]           = "langkau dan tempah";
 $vocab["skip_and_book_note"]      = "Carry on with the booking, skipping past the conflicting entries";
-$vocab["changes_saved"]           = "Perubahan disimpan";
 
 // Used in pending.php
 $vocab["pending"]            = "Tempahan menunggu kelulusan";
@@ -291,7 +286,6 @@ $vocab["action"]             = "Tindakan";
 $vocab["user"]               = "Pengguna";
 $vocab["administrator"]      = "Pentadbir";
 $vocab["unknown"]            = "Tidak diketahui";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Klik untuk memaparkan entri kehadapan";
 $vocab["no_users_initial"]   = "tiada pengguna dalam pangkalan data, membenarkan penwujudan pengguna awal";
 $vocab["no_users_create_first_admin"] = "Create a user configured as an administrator and then you can log in and create more users.";
@@ -308,7 +302,6 @@ $vocab["of"]                 = " of ";
 $vocab["previous"]           = "Sebelum";
 $vocab["next"]               = "Berikutnya";
 $vocab["entry"]              = "Entr1";
-$vocab["advanced_search"]    = "Carian Hadapan";
 $vocab["search_button"]      = "Carian";
 $vocab["search_for"]         = "Carian untuk";
 $vocab["from"]               = "daripada";
@@ -525,7 +518,6 @@ $vocab["invalid_RRULE"]               = "Invalid RRULE: missing FREQ part";
 $vocab["more_than_one_BYDAY"]         = "MRBS does not support more than one BYDAY value when FREQ=";
 $vocab["BYDAY_equals_5"]              = "MRBS does not support a BYDAY value of 5";
 $vocab["unsupported_FREQ"]            = "MRBS does not support FREQ=";
-$vocab["unsupported_INTERVAL"]        = "MRBS does not support INTERVAL>1 with FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT not yet supported by MRBS";
 $vocab["no_indefinite_repeats"]       = "Indefinite repeats not yet supported by MRBS";
 $vocab["events_imported"]             = "events imported";

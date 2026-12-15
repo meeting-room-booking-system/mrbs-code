@@ -125,7 +125,7 @@ $vocab["all_day"]            = "Journée entière";
 $vocab["area"]               = "Lieu";
 $vocab["type"]               = "Type";
 $vocab["in_advance_periods"]        = "avant %s";  // une heure, eg 09:00 or 9.00am
-$vocab["n_registered"]              = "Actuellement inscrit";
+$vocab["n_registered"]              = "Actuellement inscrits";
 $vocab["save"]               = "Enregistrer";
 $vocab["rep_type"]           = "Type de périodicité";
 $vocab["rep_type_0"]         = "Aucune";
@@ -218,7 +218,6 @@ $vocab["by"]                 = "par";                           // Used for the 
 $vocab["sent_at"]            = "Envoyée à ";
 $vocab["yes"]                = "Oui";
 $vocab["no"]                 = "Non";
-$vocab["n_registered"]       = "Actuellement inscrits";
 
 // Used in edit_entry_handler.php
 $vocab["error"]              = "Erreur";
@@ -356,7 +355,6 @@ $vocab["action"]             = "Action";
 $vocab["user"]               = "Utilisateur";
 $vocab["administrator"]      = "Administrateur";
 $vocab["unknown"]            = "Inconnu";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Afficher mes réservations à venir";
 $vocab["no_users_initial"]   = "Pas d'utilisateur dans la base de données, vous pouvez créer l'utilisateur initial";
 $vocab["no_users_create_first_admin"] = "Avant de faire quoi que ce soit, vous devez créer un compte administrateur." .

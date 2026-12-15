@@ -41,6 +41,7 @@ $vocab["monthbefore"]        = "前の月に移動";
 $vocab["monthafter"]         = "次の月に移動";
 $vocab["gotothismonth"]      = "今月に移動";
 $vocab["no_rooms_for_area"]  = "この部署には部屋が設定されていません";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "日で表示";
@@ -191,8 +192,6 @@ $vocab["new_value"]               = "新しい内容";
 $vocab["old_value"]               = "以前の内容";
 $vocab["reason"]                  = "理由";
 $vocab["info_requested"]          = "情報が必要です";
-$vocab["min_time_before"]         = "予約開始時刻は、現在時刻から以下の時間以上空けてください - ";
-$vocab["max_time_before"]         = "予約終了時刻は、現在時刻から以下の時間以上空けないでください - ";
 $vocab["latest_booking_date"]     = "最新の予約の日取り: %s";
 $vocab["max_booking_duration"]    = "予約の最大期間は以下のとおりです。 {duration}";
 $vocab["max_per_day_global"]      = "システム全体の、ユーザーあたりの1日の最大予約数: ";
@@ -260,7 +259,6 @@ $vocab["action"]             = "処置";
 $vocab["user"]               = "ユーザ";
 $vocab["administrator"]      = "管理者";
 $vocab["unknown"]            = "不明";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "クリックして、今後のエントリを表示する";
 $vocab["no_users_initial"]   = "初期のユーザを作成可能なユーザが、データベースに存在しません。";
 $vocab["no_users_create_first_admin"] = "管理者権限を持つユーザを作成すると、管理者権限ユーザでログインして、他ユーザを作成することが可能になります。";

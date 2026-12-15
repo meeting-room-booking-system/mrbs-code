@@ -374,7 +374,6 @@ $vocab["action"]             = "Azione";
 $vocab["user"]               = "Utente";
 $vocab["administrator"]      = "Amministratore";
 $vocab["unknown"]            = "Sconosciuto";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Clicca per visualizzare tutti gli inserimenti";
 $vocab["no_users_initial"]   = "Non ci sono utenti nel database che permettano la creazione iniziale di utenti";
 $vocab["no_users_create_first_admin"] = "Crea un utente configurato come Amministratore, quindi potrai effettuare il login e creare altri utenti.";
@@ -440,7 +439,6 @@ $vocab["delete_entries_warning"] = "ATTENZIONE! Questa operazione cancellerà tu
                                    "L’operazione non può essere annullata. Vuoi continuare?\n\n" .
                                    "Numero totale di prenotazioni che verranno cancellate: %s";
 $vocab["delete_entries_failed"] = "Non è stato possibile cancellare i valori.";
-$vocab["cancel"]                = "Annulla";
 $vocab["registered"]            = "Registrato";
 //$vocab["na"]                    = Use the same as above, for consistency.
 //$vocab["compound_name"]            = Use the same as above, for consistency.
@@ -471,7 +469,6 @@ $vocab["empty_name"]         = "Non hai inserito un nome!";
 // Used in edit_area.php and/or edit_room.php
 $vocab["editarea"]           = "Modifica area";
 $vocab["change"]             = "Cambia";
-$vocab["backadmin"]          = "Torna all'amministrazione";
 $vocab["editroom"]           = "Modifica stanza";
 $vocab["viewroom"]           = "Vedi stanza";
 $vocab["not_found"]          = " non trovata";

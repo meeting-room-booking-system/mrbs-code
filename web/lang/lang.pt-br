@@ -396,7 +396,6 @@ $vocab["action"]             = "Ação";
 $vocab["user"]               = "Usuário";
 $vocab["administrator"]      = "Administrador";
 $vocab["unknown"]            = "Não identificado";
-$vocab["ok"]                 = "Ok";
 $vocab["show_my_entries"]    = "Clique para mostrar todas as entradas";
 $vocab["no_users_initial"]   = "Não existem usuários na base de dados, permitir a criação";
 $vocab["no_users_create_first_admin"] = "Crie um usuário com direitos de administração depois entre no sistema e crie mais usuários.";
@@ -463,7 +462,6 @@ $vocab["delete_entries_warning"] = "WARNING!  This will delete all the entries m
                                    "Total number of entries that will be deleted: %s";
 $vocab["deleting_n_entries"]    = "Deleting %d entries ...";
 $vocab["delete_entries_failed"] = "The entries could not be deleted.";
-$vocab["cancel"]                = "Cancelar";
 $vocab["registered"]            = "Registered";
 $vocab["na"]                    = "[N/A]";
 $vocab["compound_name"]            = '%1$s (%2$s)';  // 1: username, 2: display name

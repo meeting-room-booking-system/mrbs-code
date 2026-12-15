@@ -41,6 +41,7 @@ $vocab["monthbefore"]        = "Bir önceki ayı görüntüle";
 $vocab["monthafter"]         = "Bir sonraki ayı görüntüle";
 $vocab["gotothismonth"]      = "Bu ayı görüntüle";
 $vocab["no_rooms_for_area"]  = "Bu bölge için Toplantı Salonu tanımlı değil.";
+$vocab["ok"]                 = "Tamam";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Günlük gösterim";
@@ -98,8 +99,6 @@ $vocab["duration_periods"]   = "{0, plural, one {# dönem} other {# dönem}}";
 $vocab["all_day"]            = "Tüm Gün";
 $vocab["area"]               = "Alan";
 $vocab["type"]               = "Tip";
-$vocab["internal"]           = "İç";
-$vocab["external"]           = "Dış";
 $vocab["save"]               = "Kaydet";
 $vocab["rep_type"]           = "Tekrar Tipi";
 $vocab["rep_type_0"]         = "Hiçbiri";
@@ -179,7 +178,6 @@ $vocab["mail_body_rej_entry"]    = "Yönetici tarafından reddedilmiş bir kayı
 $vocab["mail_body_more_info"]    = "Yönetici ilgili kayıt için daha fazla bilgi istemektedir, Detaylar:";
 $vocab["mail_body_reminder"]     = "Hatırlatma - Bir kayıt onay beklemekte Detaylar:";
 $vocab["mail_subject_new_entry"]     = "Yeni kayıt eklendi %s MRBS"; // $mrbs_company
-$vocab["mail_subject_new_entry"]     = "konu"; // $mrbs_company
 $vocab["mail_subject_changed_entry"] = "konu"; // $mrbs_company
 $vocab["mail_subject_delete"]        = "konu sil"; // $mrbs_company
 $vocab["mail_body_new_entry"]     = "yeni kayıt";
@@ -189,8 +187,6 @@ $vocab["new_value"]               = "Yeni";
 $vocab["old_value"]               = "Eski";
 $vocab["reason"]                  = "Sebep";
 $vocab["info_requested"]          = "Bilgi istendi";
-$vocab["min_time_before"]         = "Şimdi ve yer ayırtma başlangıcı arasındaki minimum süre";
-$vocab["max_time_before"]         = "Şimdi ve yer ayırtma başlangıcı arasındaki maksimum süre";
 $vocab["max_booking_duration"]    = "Bir yer ayırtmanın maksimum süresi {duration}";
 
 // Used in pending.php
@@ -250,7 +246,6 @@ $vocab["action"]             = "Faaliyet";
 $vocab["user"]               = "Kullanıcı";
 $vocab["administrator"]      = "Yönetici";
 $vocab["unknown"]            = "Bilinmeyen";
-$vocab["ok"]                 = "Tamam";
 $vocab["show_my_entries"]    = "Tüm kayıtlarımı Göster";
 
 
@@ -268,7 +263,6 @@ $vocab["of"]                 = " da ";
 $vocab["previous"]           = "Önceki";
 $vocab["next"]               = "Sonraki";
 $vocab["entry"]              = "Kayıt";
-$vocab["view"]               = "Görünüm";
 $vocab["search_button"]      = "Arama";
 $vocab["search_for"]         = "Anahtar kelime";
 $vocab["from"]               = "den";
@@ -301,9 +295,6 @@ $vocab["entries"]               = "kayıtlar";
 $vocab["submitquery"]        = "Raporu Çalıştır";
 $vocab["sort_rep"]           = "Rapora göre sırala";
 $vocab["sort_rep_time"]      = "Başlama Zamanı";
-$vocab["rep_dsp"]            = "Raporda Görüntüle";
-$vocab["rep_dsp_dur"]        = "Devam Süresi";
-$vocab["rep_dsp_end"]        = "Bitiş Zamanı";
 $vocab["fulldescription_short"] = "Tam Tanım";
 $vocab["both"]                  = "Tüm";
 $vocab["privacy_status"]        = "Mahremiyet durumu";
