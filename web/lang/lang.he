@@ -255,7 +255,6 @@ $vocab["of"]                 = "מתוך";
 $vocab["previous"]           = "קודם";
 $vocab["next"]               = "הבא";
 $vocab["entry"]              = "הזמן חדר";
-$vocab["view"]               = "הצג";
 $vocab["search_button"]      = "חיפוש";
 $vocab["search_for"]         = "חפש את";
 $vocab["from"]               = "מתאריך";
