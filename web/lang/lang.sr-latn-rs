@@ -472,14 +472,7 @@ $vocab["show_hide_columns"]  = "Show / hide columns";
 $vocab["restore_original"]   = "Restore original";
 
 // Entry types
-$vocab["type.P"]            = "Predavanje";
-$vocab["type.V"]            = "Vežbe";
-$vocab["type.D"]            = "Događaj";
 $vocab["type.I"]            = "Ispitni rok";
-$vocab["type.N"]            = "Neradni dani";
-$vocab["type.IV"]			= "Izborno veće";
-$vocab["type.NNV"]			= "NN veće";
-$vocab["type.SN"]			= "Studijska nedelja";
 
 // General
 $vocab["fatal_db_error"]     = "Fatal error: unfortunately the database is not available at the moment.";
