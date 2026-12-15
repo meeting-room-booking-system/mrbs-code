@@ -477,11 +477,3 @@ $vocab["type.I"]            = "Ispitni rok";
 // General
 $vocab["fatal_db_error"]     = "Fatal error: unfortunately the database is not available at the moment.";
 $vocab["back"]               = "Back";
-
-// Korišćeno u Custom Fields
-$vocab["entry.nastavnik"]	 = "Nastavnik";
-$vocab["entry.odsek"]	  	 = "Odsek";
-$vocab["entry.st_grupa"]	 = "Studijska grupa";
-$vocab["entry.godina"]		 = "Godina studija";
-$vocab["entry.grupa"]  		 = "Grupa";
-
