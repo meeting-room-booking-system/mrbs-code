@@ -173,7 +173,6 @@ $vocab["too_many_entries"]   = "A kiválasztott beállítások mellett túl sok 
 $vocab["returncal"]          = "Vissza a naptárhoz";
 $vocab["failed_to_acquire"]  = "Nem sikerült exkluzív módon hozzáférni az adatbázishoz";
 $vocab["invalid_booking"]    = "Érvénytelen foglalás";
-$vocab["must_set_description"] = "You must set a brief description for the booking. Please go back and enter one.";
 $vocab["must_set_description"] = "Meg kell adnod egy rövid leírást a foglaláshoz. Kérlek, lépj vissza és pótold a hiányosságot.";
 $vocab["mail_subject_approved"]  = "A bejegyzés jóváhagyva - %s tárgyalófoglaló"; // $mrbs_company
 $vocab["mail_subject_rejected"]  = "A bejegyzés vissza lett utasítva - %s tárgyalófoglaló"; // $mrbs_company
