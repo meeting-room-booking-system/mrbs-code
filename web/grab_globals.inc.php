@@ -37,7 +37,7 @@ namespace MRBS;
  *
  * Arrays of these types are also supported by enclosing the types in square brackets, eg '[int]'.  For backwards
  * compatibility 'array' is also supported and is equivalent to '[string]'.
- * @param $default The default value for the variable.
+ * @param $default mixed The default value for the variable.
  * @param int|null $source If set, then restrict the search to this source.  Can be INPUT_GET or INPUT_POST.
  * @return array|bool|float|int|mixed|string|null
  */
