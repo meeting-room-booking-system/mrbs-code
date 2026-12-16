@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace MRBS;
 
+use LogicException;
 use MRBS\Form\ElementFieldset;
 use MRBS\Form\ElementP;
 use MRBS\Form\FieldInputCheckbox;
@@ -342,6 +343,16 @@ function update_lang(string $lang, bool $dry_run) : void
     {
       throw new RuntimeException("Failed to rename $filename$new_suffix to $$filename");
     }
+  }
+
+  // Internal sanity checks
+  if (count($added) !== count($missing_keys))
+  {
+    throw new LogicException("Internal error: added and missing keys lists have different lengths");
+  }
+  if (count($removed) !== count($extra_keys))
+  {
+    throw new LogicException("Internal error: removed and extra keys lists have different lengths");
   }
 
   print_update_summary($added, $removed, $target_duplicates);
