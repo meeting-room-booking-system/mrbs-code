@@ -216,6 +216,13 @@ function write($stream, string $data)
 }
 
 
+/**
+ * Go through the language file and update it, adding any missing statements and removing any obsolete ones.
+ *
+ * @param string $lang
+ * @param bool $dry_run If set, don't actually write anything to the file.
+ * @throws RuntimeException
+ */
 function update_lang(string $lang, bool $dry_run) : void
 {
   static $ref_language;
@@ -260,7 +267,7 @@ function update_lang(string $lang, bool $dry_run) : void
   $filename = Language::getMrbsLangPath($lang);
   if (false === ($in_handle = fopen($filename, 'r')))
   {
-    throw new Exception("Unable to open file $filename for reading");
+    throw new RuntimeException("Unable to open file $filename for reading");
   }
   if ($dry_run)
   {
@@ -268,7 +275,7 @@ function update_lang(string $lang, bool $dry_run) : void
   }
   elseif (false === ($out_handle = fopen($filename . $new_suffix, 'w')))
   {
-    throw new Exception("Unable to open file $filename$new_suffix for writing");
+    throw new RuntimeException("Unable to open file $filename$new_suffix for writing");
   }
 
   $added = [];
@@ -305,7 +312,7 @@ function update_lang(string $lang, bool $dry_run) : void
       if (false === ($line = fgets($in_handle)))
       {
         // Probably due to a syntax error in the target file
-        throw new RuntimeException("Unexpected end of file");
+        throw new RuntimeException("Unexpected end of file '$filename'");
       }
     }
   }
@@ -329,11 +336,11 @@ function update_lang(string $lang, bool $dry_run) : void
   {
     if (!rename($filename, $filename . $old_suffix))
     {
-      throw new \Exception("Failed to rename $filename to $filename$old_suffix");
+      throw new RuntimeException("Failed to rename $filename to $filename$old_suffix");
     }
     if (!rename($filename . $new_suffix, $filename))
     {
-      throw new \Exception("Failed to rename $filename$new_suffix to $$filename");
+      throw new RuntimeException("Failed to rename $filename$new_suffix to $$filename");
     }
   }
 
@@ -441,7 +448,14 @@ if (!empty($submit))
       {
         echo "<h3>" . get_vocab('dry_run') . "</h3>";
       }
-      update_lang($lang, $dry_run);
+      try
+      {
+        update_lang($lang, $dry_run);
+      }
+      catch (RuntimeException $e)
+      {
+        echo "<p>" . escape_html($e->getMessage()) . "</p>";
+      }
     }
 
     check_lang($lang);
