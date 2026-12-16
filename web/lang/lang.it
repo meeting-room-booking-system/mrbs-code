@@ -18,7 +18,7 @@ $vocab["report"]             = "Report";
 $vocab["admin"]              = "Amministratore";
 $vocab["help"]               = "Aiuto";
 $vocab["search"]             = "Ricerca";
-$vocab["outstanding"]        = "{0, plural, zero {Nessuna prenotazione} one {# prenotazione} other {# prenotazioni}} da confermare";
+$vocab["outstanding"]        = "{0, plural, =0 {Nessuna prenotazione} one {# prenotazione} other {# prenotazioni}} da confermare";
 
 // Used in index.php
 $vocab["bookingsfor"]        = "Prenotazioni per";
