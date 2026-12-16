@@ -23,7 +23,7 @@ namespace MRBS;
  * Get a form variable.
  *
  * @param string $var The variable name.
- * @param string $var_type The variable type. Can be
+ * @param 'bool'|'decimal'|'float'|'int'|'string'|'url_local'|'url_remote' $var_type The variable type. Can be
  * - 'bool'
  * - 'decimal'
  * - 'float'
