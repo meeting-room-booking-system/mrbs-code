@@ -47,6 +47,8 @@ require_once 'lib/autoload.inc';
 /*******************
  * Database settings
  ******************/
+// SECURITY NOTE: as an added precaution it is recommended to keep the database
+// details in a separate file outside the web root and then include it in this file.
 
 // If you are using cPanel on your web server, make sure you include the prefix,
 // typically 8 characters followed by an underscore, in your database name and
