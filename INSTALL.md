@@ -572,3 +572,6 @@ example:
 chown httpd config.inc.php
 chmod 400 config.inc.php
 ```
+
+As an added precaution it is recommended to keep the database
+details in a separate file outside the web root and then include it in `config.inc.php`.
