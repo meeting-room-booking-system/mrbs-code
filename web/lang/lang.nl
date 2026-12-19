@@ -52,10 +52,10 @@ $vocab["create_new_booking"] = "Maak een nieuwe boeking";
 $vocab["select_area"]        = "Selecteer gebouw";
 $vocab["select_room"]        = "Selecteer ruimte";
 $vocab["all"]                = "<alle ruimtes>";
-$vocab["registration_level_limited"]              = ' [%1$d/%2$d]';
-$vocab["registration_level_limited_with_names"]   = ' [%1$d/%2$d: %3$s]';
-$vocab["registration_level_unlimited"]            = ' [%1$d]';
-$vocab["registration_level_unlimited_with_names"] = ' [%1$d: %2$s]';
+$vocab["registration_level_limited"]              = " [{registered}/{limit}]";
+$vocab["registration_level_limited_with_names"]   = " [{registered}/{limit}: {names}]";
+$vocab["registration_level_unlimited"]            = " [{registered}]";
+$vocab["registration_level_unlimited_with_names"] = " [{registered}: {names}]";
 $vocab["exit_kiosk_mode_confirm"]    = "Kiosk-modus afsluiten?";
 $vocab["ok"]                 = "OK";
 

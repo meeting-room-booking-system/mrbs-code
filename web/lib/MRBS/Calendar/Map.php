@@ -194,12 +194,17 @@ class Map
       if ($entry['registrant_limit_enabled'])
       {
         $tag = ($show_names) ? 'registration_level_limited_with_names' : 'registration_level_limited';
-        $entry['name'] .= get_vocab($tag, $entry['n_registered'], $entry['registrant_limit'], $names);
+        $entry['name'] .= get_vocab(
+          $tag,
+          ['registered' =>$entry['n_registered'], 'limit' => $entry['registrant_limit'], 'names' => $names]
+        );
       }
       else
       {
         $tag = ($show_names) ? 'registration_level_unlimited_with_names' : 'registration_level_unlimited';
-        $entry['name'] .= get_vocab($tag, $entry['n_registered'], $names);
+        $entry['name'] .= get_vocab($tag,
+          ['registered' => $entry['n_registered'], 'names' => $names]
+        );
       }
     }
 
