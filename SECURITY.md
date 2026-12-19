@@ -10,7 +10,7 @@ Please check the latest release and upgrade notes before reporting an issue:
 
 ## Reporting a Vulnerability
 
-If you believe you have found a security vulnerability in MRBS, please report it privately through GitHub's [private vulnerability reporting form](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/new) instead of opening a public issue.
+If you believe you have found a security vulnerability in MRBS, please report it privately through GitHub's [private vulnerability reporting form](https://github.com/meeting-room-booking-system/mrbs-code/security/advisories/new) instead of opening a public issue.  Please open a separate form for each vulnerability.
 
 General support requests and non-security bugs should continue to use the public issue tracker. Use the private vulnerability reporting form only for security-sensitive reports that should not be disclosed before maintainers can investigate.
 
