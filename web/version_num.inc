@@ -4,4 +4,4 @@ namespace MRBS;
 
 // MRBS developers, make sure to update this string before each release
 
-$mrbs_version_number = '1.13.4';
+$mrbs_version_number = '1.14.0';
