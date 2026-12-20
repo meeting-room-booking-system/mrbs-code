@@ -255,6 +255,22 @@ class TestConfiguration:
       )
       assert language_select is not None
       assert re.search(r'<option\b[^>]*value=""', language_select.group(1))
+      regional_form = find_form(
+        language_page,
+        lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+      )
+      for regional_language in ["en-GB", "fr-CA"]:
+        assert "Settings saved." in admin.submit(regional_form, {
+          "default_language_tokens": regional_language
+        })
+        regional_form = find_form(
+          admin.get("edit_config.php"),
+          lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+        )
+        assert regional_form["fields"]["default_language_tokens"] == regional_language
+        assert "Settings saved." in admin.submit(regional_form, {})
+
+      language_page = admin.get("edit_config.php")
       empty_language_form = find_form(
         language_page,
         lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")

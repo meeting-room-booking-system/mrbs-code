@@ -4,6 +4,7 @@ namespace MRBS;
 
 use Email\Parse;
 use MRBS\Form\Form;
+use MRBS\Intl\Locale;
 
 require "defaultincludes.inc";
 
@@ -54,7 +55,7 @@ if ($new_url_base !== '')
   }
 }
 if (($new_default_language !== '') &&
-    !in_array(strtolower($new_default_language), Language::getMrbsLangs(), true))
+    !Locale::lookup(Language::getMrbsLangs(), $new_default_language))
 {
   $invalid_fields[] = 'default_language_tokens';
 }
