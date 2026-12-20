@@ -5,7 +5,33 @@ Legend:
 - **[*]** Improved/changed feature
 - **[-]** Bug fixed (we hope)
 
-## Version 1.13.4 (Sun 20th December 2026):
+## Version 1.14.0 (Sun 20th December 2026):
+
+- **[-]** Fix cross-site scripting in calendar import progress messages when creating
+  areas and rooms.  Thanks to @hgrgr for reporting the vulnerability.  See GitHub
+  Security Advisory GHSA-3633-4299-j7gp.
+
+- **[-]** Remove the example accounts from the default config authentication user list.
+  Thanks to @glyphanchor for reporting the vulnerability.  See GitHub Security Advisory
+  GHSA-jvcm-rprf-v8w7.
+
+- **[-]** Require an encrypted connection for POP3 USER/PASS authentication by default,
+  preventing fallback to plaintext passwords unless explicitly allowed.  Thanks to
+  @glenaster and @glacieraxiom for reporting the vulnerability.  See GitHub Security
+  Advisories GHSA-956r-34r9-jw6q and GHSA-42hc-9jg8-4w97.
+
+- **[-]** Require an encrypted connection for LDAP password binds by default and fail
+  if requested StartTLS negotiation fails.  Thanks to @swinshu1 and @glenaster for
+  reporting the vulnerability.  See GitHub Security Advisories GHSA-hrcp-5jwx-32hx
+  and GHSA-xggv-4m88-cf5m.
+
+- **[-]** Require TLS by default for authenticated SMTP to prevent credentials being
+  sent without encryption after a STARTTLS downgrade.  Thanks to @rezhv for reporting
+  the vulnerability.  See GitHub Security Advisory GHSA-4f28-36q2-hxv8.
+
+- **[-]** Fix cross-site scripting in DataTables print output when editable fields
+  contain HTML.  Thanks to @garbleartistry for reporting the vulnerability.  See
+  GitHub Security Advisory GHSA-42mr-63hc-3hhv.
 
 - **[-]** Fix path traversal in the optional Language File Checker that could allow
   unauthenticated users to read files accessible to the web server.  Remove any

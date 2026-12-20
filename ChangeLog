@@ -1,4 +1,63 @@
-commit 0360701d8 (HEAD -> main)
+commit 1ab2b790e (HEAD -> main)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 13:45:05 2026 +0000
+
+    Update version number for release of 1.14.0
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ web/version_num.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 5f2592783
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 13:44:00 2026 +0000
+
+    Harden authentication and escape HTML output
+    
+    Escape imported area and room names in progress messages. Thanks to @hgrgr for reporting GHSA-3633-4299-j7gp.
+    
+    Remove default config authentication accounts. Thanks to @glyphanchor for reporting GHSA-jvcm-rprf-v8w7.
+    
+    Require an encrypted connection for POP3 USER/PASS authentication by default. Thanks to @glenaster and @glacieraxiom for reporting GHSA-956r-34r9-jw6q and GHSA-42hc-9jg8-4w97.
+    
+    Require an encrypted connection for LDAP password binds by default and fail closed if StartTLS fails. Thanks to @swinshu1 and @glenaster for reporting GHSA-hrcp-5jwx-32hx and GHSA-xggv-4m88-cf5m.
+    
+    Require TLS for authenticated SMTP by default. Thanks to @rezhv for reporting GHSA-4f28-36q2-hxv8.
+    
+    Escape DataTables print output. Thanks to @garbleartistry for reporting GHSA-42mr-63hc-3hhv.
+    
+    Add regression tests and upgrade guidance for these changes.
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ .github/workflows/docker-image.yml |   1 +
+ AUTHENTICATION.md                  |  28 ++-
+ UPGRADE.md                         |  17 ++
+ test/ci/run-local.sh               |   2 +
+ test/ci/security-checks.php (new)  | 301 +++++++++++++++++++++++++++
+ test/ci/test_import.py (new)       |  59 ++++++
+ web/import.php                     |   4 +-
+ web/js/datatables.js.php           |  10 +-
+ web/lib/MRBS/Auth/AuthLdap.php     |  38 +++-
+ web/lib/MRBS/Auth/AuthPop3.php     |  11 +
+ web/lib/MRBS/Mailer.php            |  11 +
+ web/systemdefaults.inc.php         |  18 +-
+ 12 files changed, 474 insertions(+), 26 deletions(-)
+
+commit a1c2d7bb5
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 12:55:24 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.13.4
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ ChangeLog | 1238 ++++++++++++++++++++++++++++++++++++++++++++++++++-
+ NEWS.md   |   35 ++
+ 2 files changed, 1264 insertions(+), 9 deletions(-)
+
+commit 0360701d8
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Sun Dec 20 12:53:31 2026 +0000
 
