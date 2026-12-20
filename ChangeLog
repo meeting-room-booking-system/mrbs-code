@@ -1,4 +1,27 @@
-commit 1ab2b790e (HEAD -> main)
+commit df8e47a76 (HEAD -> main)
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 20 11:53:03 2026 +0000
+
+    Add missing HTML escaping
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ web/import.php | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+commit 88e9ac22e
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 13:47:24 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.14.0
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ ChangeLog | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ NEWS.md   | 28 +++++++++++++++++++++++-
+ 2 files changed, 87 insertions(+), 2 deletions(-)
+
+commit 1ab2b790e
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Sun Dec 20 13:45:05 2026 +0000
 

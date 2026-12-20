@@ -11,6 +11,9 @@ Legend:
   areas and rooms.  Thanks to @hgrgr for reporting the vulnerability.  See GitHub
   Security Advisory GHSA-3633-4299-j7gp.
 
+- **[-]** Escape booking policy errors and the configured upload-size limit in calendar
+  import output.
+
 - **[-]** Remove the example accounts from the default config authentication user list.
   Thanks to @glyphanchor for reporting the vulnerability.  See GitHub Security Advisory
   GHSA-jvcm-rprf-v8w7.
