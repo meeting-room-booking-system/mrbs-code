@@ -1706,6 +1706,9 @@ $allow_cli = false;
 // replaced by '****', unless they are the empty string ''.
 $auth['log_credentials'] = false;
 
+// A list of usernames allowed to use check_lanuage.php. Note, they also have to be admins.
+$auth['check_language_users'] = [];
+
 
 /**********************************************
  * Email settings

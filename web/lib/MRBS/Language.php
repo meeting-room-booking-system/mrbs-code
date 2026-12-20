@@ -24,7 +24,7 @@ class Language
   /**
    * The fall-back locale if nothing else is suitable.
    */
-  private const DEFAULT_LOCALE = 'en';
+  public const DEFAULT_LOCALE = 'en';
 
   /**
    * A map of language aliases, indexed by the alias, mapping non-standard language tags
@@ -487,6 +487,24 @@ class Language
 
 
   /**
+   * Get a list of the languages supported for MRBS text strings.
+   *
+   * @return string[] For example ['en', 'fr', 'sv']
+   */
+  public static function getMrbsLangs() : array
+  {
+    $mrbs = self::LANG_DIRS['mrbs'];
+    return self::getLangtags($mrbs['dir'], $mrbs['prefix']);
+  }
+
+
+  public static function getMrbsLangPath(string $lang) : string
+  {
+    return self::getLangPath('mrbs', $lang);
+  }
+
+
+  /**
    * Sets the locale, removing any aliases and trying the possible variants appropriate to the OS.
    *
    * @return string|false The new current locale, or false if the locale functionality is not implemented
@@ -579,23 +597,29 @@ class Language
 
 
   /**
-   * Gets the vocab array for a given language, taking into account $vocab_override.
+   * Gets the vocab array for a given language.
    *
    * @param string $lang a BCP 47 language tag
+   * @param bool $only_this_lang if true, only load the vocab for the given language and ignore fallback and override
+   * languages
    * @return array<string, string>
    */
-  private function loadVocab(string $lang) : array
+  public function loadVocab(string $lang, bool $only_this_lang = false) : array
   {
     global $vocab_override;
 
     $vocab = [];
+    $langs = [];
 
-    // Set the final fallback language as some of the translations are incomplete.
-    $langs = [self::DEFAULT_LOCALE];
-    // Then set the default language as the fallback before that.
-    if (isset($this->default_language_tokens) && ($this->default_language_tokens !== ''))
+    if (!$only_this_lang)
     {
-      $langs[] = mb_strtolower($this->default_language_tokens);
+      // Set the final fallback language as some of the translations are incomplete.
+      $langs[] = self::DEFAULT_LOCALE;
+      // Then set the default language as the fallback before that.
+      if (isset($this->default_language_tokens) && ($this->default_language_tokens !== ''))
+      {
+        $langs[] = mb_strtolower($this->default_language_tokens);
+      }
     }
     // Then set the language we want
     $langs[] = mb_strtolower($lang);  // This is the language we want
@@ -620,7 +644,7 @@ class Language
     }
 
     // And apply any site overrides for this language
-    if (isset($vocab_override[$lang]))
+    if (!$only_this_lang && isset($vocab_override[$lang]))
     {
       foreach ($vocab_override[$lang] as $tag => $str)
       {
