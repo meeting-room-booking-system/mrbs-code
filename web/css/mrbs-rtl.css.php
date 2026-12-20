@@ -6,7 +6,11 @@ namespace MRBS;
 
 require_once "../systemdefaults.inc.php";
 require_once "../config.inc.php";
+require_once "../site_config.inc";
 require_once "../functions.inc";
+require_once "../dbsys.inc";
+require_once "../config_settings.inc";
+load_ui_config_settings();
 require_once "../theme.inc";
 
 http_headers(array("Content-type: text/css"),

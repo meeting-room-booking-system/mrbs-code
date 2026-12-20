@@ -98,4 +98,11 @@ $db_persist = false;
    to change the default configuration. Do _NOT_ modify systemdefaults.inc.php
    or areadefaults.inc.php.  */
 
+/* Common site, calendar, booking-limit and booking email settings (recipients,
+   triggers, content and delivery) can also be managed from the System
+   configuration page in the admin UI. Those values are stored in the database
+   and take precedence over matching values in this file. Database access,
+   custom field definitions, advanced authentication and mail settings, and
+   the SMTP password remain here. */
+
 

@@ -322,7 +322,7 @@ function makeDataTable(id, specificOptions, fixedColumnsOptions)
       $base .= '/';
     }
     ?>
-    defaultOptions.language = {url: '<?php echo $base . $lang_file ?>'}
+    defaultOptions.language = {url: <?php echo json_encode($base . $lang_file, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>}
     <?php
   }
   ?>
