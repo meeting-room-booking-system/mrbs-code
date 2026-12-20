@@ -313,7 +313,7 @@ function get_room_id($location, &$error)
       }
       else
       {
-        echo get_vocab("creating_new_area") . " '$location_area'<br>\n";
+        echo get_vocab("creating_new_area") . " '" . escape_html($location_area) . "'<br>\n";
         $error_add_area = '';
         $area_id = mrbsAddArea($location_area, $error_add_area);
         if ($area_id === false)
@@ -341,7 +341,7 @@ function get_room_id($location, &$error)
     }
     else
     {
-      echo get_vocab("creating_new_room") . " '$location_room'<br>\n";
+      echo get_vocab("creating_new_room") . " '" . escape_html($location_room) . "'<br>\n";
       $error_add_room = '';
       $room_id = mrbsAddRoom($location_room, $area_id, $error_add_room);
       if ($room_id === false)

@@ -53,6 +53,17 @@ class Mailer extends PHPMailer
         $this->Port = $smtp_settings['port'];
         $this->SMTPAuth = $smtp_settings['auth'];
         $this->SMTPSecure = $smtp_settings['secure'];
+        if ($this->SMTPAuth && !$smtp_settings['allow_insecure_auth'])
+        {
+          if ($this->SMTPSecure === '')
+          {
+            $this->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+          }
+          elseif (!in_array($this->SMTPSecure, [PHPMailer::ENCRYPTION_STARTTLS, PHPMailer::ENCRYPTION_SMTPS], true))
+          {
+            throw new Exception("Invalid SMTP security setting for authenticated SMTP");
+          }
+        }
         $this->Username = $smtp_settings['username'];
         $this->Password = $smtp_settings['password'];
         $this->Hostname = $smtp_settings['hostname'];
