@@ -146,11 +146,9 @@ $site_fieldset->addElement($note);
 
 $languages = Language::getMrbsLangs();
 $language_options = array_combine($languages, $languages);
-if (($default_language_tokens ?? '') === '')
-{
-  $language_options = ['' => get_vocab('configuration_language_none')] + $language_options;
-}
-elseif (!isset($language_options[$default_language_tokens]))
+$language_options = ['' => get_vocab('configuration_language_none')] + $language_options;
+if ((($default_language_tokens ?? '') !== '') &&
+    !isset($language_options[$default_language_tokens]))
 {
   $language_options[$default_language_tokens] = $default_language_tokens;
 }

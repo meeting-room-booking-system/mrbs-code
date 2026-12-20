@@ -114,6 +114,10 @@ foreach ([
 {
   if ($address_string === '')
   {
+    if ($field_name === 'mail_from')
+    {
+      $invalid_fields[] = $field_name;
+    }
     continue;
   }
 

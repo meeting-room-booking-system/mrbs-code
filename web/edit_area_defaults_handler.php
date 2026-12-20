@@ -31,25 +31,5 @@ if (!isset($area_details))
   exit;
 }
 
-$settings = [];
-foreach (array_keys($area_defaults) as $name)
-{
-  if (!array_key_exists($name, $area_details))
-  {
-    continue;
-  }
-
-  $value = $area_details[$name];
-  if (($name === 'periods') && is_string($value))
-  {
-    $value = json_decode($value, true);
-    if (json_last_error() !== JSON_ERROR_NONE || !is_array($value))
-    {
-      throw new \UnexpectedValueException('Invalid periods data in the selected area.');
-    }
-  }
-  $settings[$name] = $value;
-}
-
-save_ui_config_variable(UI_AREA_DEFAULTS_VARIABLE, $settings);
+save_ui_config_variable(UI_AREA_DEFAULTS_VARIABLE, get_ui_area_template($area_details));
 location_header('edit_area_defaults.php?updated=1');

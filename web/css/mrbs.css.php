@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace MRBS;
 
+require_once "../min_php_version.inc";
 require_once "../systemdefaults.inc.php";
 require_once "../config.inc.php";
 require_once "../site_config.inc";

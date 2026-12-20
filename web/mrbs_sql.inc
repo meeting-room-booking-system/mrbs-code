@@ -2510,7 +2510,7 @@ function get_period_names() : array
 // error in $error
 function mrbsAddArea($name, &$error)
 {
-  global $area_defaults, $boolean_fields;
+  global $new_area_defaults, $boolean_fields;
 
   // First of all check that we've got a name
   if (!isset($name) || ($name === ''))
@@ -2544,17 +2544,17 @@ function mrbsAddArea($name, &$error)
       case 'periods':
         $sql_col[] = $key;
         $sql_val[] = "?";
-        $sql_params[] = json_encode($area_defaults[$key]);
+        $sql_params[] = json_encode($new_area_defaults[$key]);
         break;
       default:
-        if (array_key_exists($key, $area_defaults)) {
+        if (array_key_exists($key, $new_area_defaults)) {
           $sql_col[] = $key;
           $sql_val[] = "?";
           if (in_array($key, $boolean_fields['area'])) {
-            $sql_params[] = ($area_defaults[$key]) ? 1 : 0;
+            $sql_params[] = ($new_area_defaults[$key]) ? 1 : 0;
           }
           else {
-            $sql_params[] = $area_defaults[$key];
+            $sql_params[] = $new_area_defaults[$key];
           }
         }
         break;

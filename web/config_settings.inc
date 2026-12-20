@@ -91,6 +91,7 @@ function get_ui_dynamic_assets_cache_key() : string
     'weekstarts',
     'timezone',
     'autoscroll',
+    'show_timeline',
     'url_base',
     'default_language_tokens'
   ];
@@ -174,9 +175,10 @@ function load_ui_config_settings() : void
 
 function load_ui_area_defaults() : void
 {
-  global $area_defaults;
+  global $area_defaults, $new_area_defaults;
 
   $settings = get_ui_config_variable(UI_AREA_DEFAULTS_VARIABLE);
+  $new_area_defaults = $area_defaults;
   if (!isset($settings))
   {
     return;
@@ -190,7 +192,30 @@ function load_ui_area_defaults() : void
     }
   }
 
-  $area_defaults = array_replace($area_defaults, $settings);
+  foreach ($settings as $name => $value)
+  {
+    if ($value !== null)
+    {
+      $new_area_defaults[$name] = $value;
+    }
+  }
+}
+
+
+function get_ui_area_template(array $area_details) : array
+{
+  global $area_defaults;
+
+  if (isset($area_details['periods']) && is_string($area_details['periods']))
+  {
+    $area_details['periods'] = json_decode($area_details['periods'], true);
+    if (json_last_error() !== JSON_ERROR_NONE || !is_array($area_details['periods']))
+    {
+      throw new \UnexpectedValueException('Invalid periods data in the selected area.');
+    }
+  }
+
+  return array_intersect_key(clean_area_row($area_details), $area_defaults);
 }
 
 

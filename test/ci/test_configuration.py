@@ -29,6 +29,45 @@ class TestConfiguration:
     assert "edit_config_handler.php" not in alice.get("edit_config.php")
     assert "edit_area_defaults_handler.php" not in alice.get("edit_area_defaults.php")
 
+  def test_dynamic_stylesheets_render(self, admin):
+    stylesheets = {
+      "css/mrbs.css.php": ".unsupported_browser body > *",
+      "css/mrbs-rtl.css.php": "direction: rtl;",
+      "css/mrbs-print.css.php": "nav.arrow, nav.view"
+    }
+    for path, content in stylesheets.items():
+      assert content in admin.get(path)
+
+  def test_show_timeline_changes_refresh_script_url(self, admin):
+    def refresh_url():
+      page = admin.get("index.php")
+      return html.unescape(re.search(
+        r'<script src="([^"]*js/refresh\.js\.php[^"]*)"', page
+      ).group(1))
+
+    form = find_form(
+      admin.get("edit_config.php"),
+      lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+    )
+    original = form["fields"].get("show_timeline")
+    updated = "1" if original is None else None
+    before_url = refresh_url()
+
+    try:
+      assert "Settings saved." in admin.submit(form, {"show_timeline": updated})
+      saved_form = find_form(
+        admin.get("edit_config.php"),
+        lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+      )
+      assert saved_form["fields"].get("show_timeline") == updated
+      assert refresh_url() != before_url
+    finally:
+      form = find_form(
+        admin.get("edit_config.php"),
+        lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+      )
+      admin.submit(form, {"show_timeline": original})
+
   def test_common_settings_are_saved(self, admin):
     original_company = find_form(
       admin.get("edit_config.php"),
@@ -146,7 +185,10 @@ class TestConfiguration:
       assert form["fields"]["mail_recipients"] == recipients
 
       for field in original:
-        for invalid in ["jane@example.com, invalid", ","]:
+        invalid_values = ["jane@example.com, invalid", ","]
+        if field == "mail_from":
+          invalid_values.insert(0, "")
+        for invalid in invalid_values:
           response = admin.submit(form, {field: invalid})
           assert "One or more settings are invalid." in response
           form = find_form(
@@ -206,6 +248,34 @@ class TestConfiguration:
       assert json.loads(language_url.group(1)).startswith(new_base + "/jquery/datatables/")
       del admin.http.headers["Accept-Language"]
 
+      language_page = admin.get("edit_config.php")
+      language_select = re.search(
+        r'<select\b[^>]*name="default_language_tokens"[^>]*>(.*?)</select>',
+        language_page, re.DOTALL
+      )
+      assert language_select is not None
+      assert re.search(r'<option\b[^>]*value=""', language_select.group(1))
+      empty_language_form = find_form(
+        language_page,
+        lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+      )
+      assert "Settings saved." in admin.submit(empty_language_form, {
+        "default_language_tokens": ""
+      })
+      empty_language_form = find_form(
+        admin.get("edit_config.php"),
+        lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+      )
+      assert empty_language_form["fields"]["default_language_tokens"] == ""
+
+      fr_form = find_form(
+        admin.get("edit_config.php"),
+        lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
+      )
+      assert "Settings saved." in admin.submit(fr_form, {
+        "default_language_tokens": "fr"
+      })
+
       invalid_form = find_form(
         admin.get("edit_config.php"),
         lambda attrs: "edit_config_handler.php" in (attrs.get("action") or "")
@@ -245,7 +315,6 @@ class TestConfiguration:
       lambda attrs: "edit_area_handler.php" in (attrs.get("action") or "")
     )
     expected_resolution = source_form["fields"]["area_res_mins"]
-
     template_form = find_form(
       admin.get("edit_area_defaults.php"),
       lambda attrs: "edit_area_defaults_handler.php" in (attrs.get("action") or "")
