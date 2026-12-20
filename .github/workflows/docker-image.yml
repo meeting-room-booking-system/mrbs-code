@@ -81,6 +81,7 @@ jobs:
             -e MRBS_DB_USER=mrbs \
             -e MRBS_DB_PASSWORD=mrbs \
             -e MRBS_URL_BASE=http://localhost:8080/ \
+            -e MRBS_CHECK_LANGUAGE_USERS=admin \
             -p 8080:80 \
             --name mrbs-test $IMAGE_NAME
           docker run --rm -d \
