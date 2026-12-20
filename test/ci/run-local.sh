@@ -72,8 +72,12 @@ run_app() { # name port extra-env...
 }
 
 # The main instance sets $url_base, so password reset is enabled; the nobase instance does not
-run_app "$APP" "$MRBS_PORT" -e MRBS_URL_BASE="http://localhost:$MRBS_PORT/"
-run_app "$NOBASE" "$NOBASE_PORT"
+run_app "$APP" "$MRBS_PORT" \
+  -e MRBS_URL_BASE="http://localhost:$MRBS_PORT/" \
+  -e MRBS_CHECK_LANGUAGE_USERS="admin"
+run_app "$NOBASE" "$NOBASE_PORT" -e MRBS_CHECK_LANGUAGE_USERS="admin"
+
+docker exec -i "$APP" php < test/ci/security-checks.php
 
 echo "Running tests against http://localhost:$MRBS_PORT/ and http://localhost:$NOBASE_PORT/"
 MRBS_URL="http://localhost:$MRBS_PORT/" MRBS_URL_NOBASE="http://localhost:$NOBASE_PORT/" \

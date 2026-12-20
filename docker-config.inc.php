@@ -78,6 +78,14 @@ if (!empty($_ENV['MRBS_URL_BASE']))
   $url_base = $_ENV['MRBS_URL_BASE'];
 }
 
+if (!empty($_ENV['MRBS_CHECK_LANGUAGE_USERS']))
+{
+  $auth['check_language_users'] = array_map(
+    'trim',
+    explode(',', $_ENV['MRBS_CHECK_LANGUAGE_USERS'])
+  );
+}
+
 
 /* Add lines from systemdefaults.inc.php and areadefaults.inc.php below here
    to change the default configuration. Do _NOT_ modify systemdefaults.inc.php

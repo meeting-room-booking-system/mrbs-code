@@ -105,6 +105,7 @@ class AuthLdap extends Auth
     global $ldap_port;
     global $ldap_v3;
     global $ldap_tls;
+    global $ldap_allow_insecure_auth;
     global $ldap_base_dn;
     global $ldap_user_attrib;
     global $ldap_dn_search_attrib;
@@ -141,6 +142,7 @@ class AuthLdap extends Auth
                                 'ldap_admin_group_dn',
                                 'ldap_v3',
                                 'ldap_tls',
+                                'ldap_allow_insecure_auth',
                                 'ldap_email_attrib',
                                 'ldap_name_attrib',
                                 'ldap_disable_referrals',
@@ -240,7 +242,7 @@ class AuthLdap extends Auth
 
     // try an authenticated bind
     // use this to confirm that the user/password pair
-    if ($dn && self::ldapBind($ldap, $dn, $pass))
+    if ($dn && self::ldapBind($ldap, $dn, $pass, $object['ldap_password_bind_allowed']))
     {
       // however if there is a filter check that the
       // user is part of the group defined by the filter
@@ -258,7 +260,8 @@ class AuthLdap extends Auth
           isset($object['config']['ldap_dn_search_password']))
         {
           self::debug("rebinding as '" . $object['config']['ldap_dn_search_dn'] . "'");
-          if (!self::ldapBind($ldap, $object['config']['ldap_dn_search_dn'], $object['config']['ldap_dn_search_password']))
+          if (!self::ldapBind($ldap, $object['config']['ldap_dn_search_dn'],
+                              $object['config']['ldap_dn_search_password'], $object['ldap_password_bind_allowed']))
           {
             self::debug("rebinding failed: " . self::ldapError($ldap));
             return false;
@@ -765,6 +768,9 @@ class AuthLdap extends Auth
     {
       // Establish LDAP connection
       $uri = self::getUri($idx);
+      $password_bind_allowed = (stripos($uri, 'ldaps://') === 0) ||
+                               !empty(self::$all_ldap_opts['ldap_tls'][$idx]) ||
+                               !empty(self::$all_ldap_opts['ldap_allow_insecure_auth'][$idx]);
       $ldap = ldap_connect($uri);
 
       // Check that connection was established
@@ -773,7 +779,11 @@ class AuthLdap extends Auth
         self::debug("got LDAP connection using $uri");
 
         // Set any applicable LDAP options
-        self::setOptions($ldap, $idx);
+        if (!self::setOptions($ldap, $idx))
+        {
+          ldap_unbind($ldap);
+          continue;
+        }
 
         if (isset(self::$all_ldap_opts['ldap_dn_search_attrib'][$idx]))
         {
@@ -783,7 +793,7 @@ class AuthLdap extends Auth
             // Bind with DN and password
             self::debug("binding with search_dn and search_password");
             $res = self::ldapBind($ldap, self::$all_ldap_opts['ldap_dn_search_dn'][$idx],
-                                  self::$all_ldap_opts['ldap_dn_search_password'][$idx]);
+                                  self::$all_ldap_opts['ldap_dn_search_password'][$idx], $password_bind_allowed);
           }
           else
           {
@@ -849,6 +859,7 @@ class AuthLdap extends Auth
             $object['config'][$item] = null;
           }
         }
+        $object['ldap_password_bind_allowed'] = $password_bind_allowed;
 
         if (empty($dn))
         {
@@ -922,10 +933,17 @@ class AuthLdap extends Auth
     $link_identifier,
     ?string $bind_rdn=null,
     #[\SensitiveParameter]
-    ?string $bind_password=null
+    ?string $bind_password=null,
+    bool $password_bind_allowed=false
   ) : bool
   {
     global $ldap_suppress_invalid_credentials;
+
+    if (isset($bind_password) && ($bind_password !== '') && !$password_bind_allowed)
+    {
+      trigger_error('LDAP password authentication requires an encrypted connection', E_USER_WARNING);
+      return false;
+    }
 
     // Suppress all errors and then look to see what the error was and then
     // trigger the error again, depending on config settings.
@@ -981,7 +999,7 @@ class AuthLdap extends Auth
   }
 
 
-  private static function setOptions($ldap, int $idx) : void
+  private static function setOptions($ldap, int $idx) : bool
   {
     if (isset(self::$all_ldap_opts['ldap_deref'][$idx]))
     {
@@ -1011,7 +1029,11 @@ class AuthLdap extends Auth
     if (isset(self::$all_ldap_opts['ldap_tls'][$idx]) &&
         self::$all_ldap_opts['ldap_tls'][$idx])
     {
-      ldap_start_tls($ldap);
+      if (!ldap_start_tls($ldap))
+      {
+        trigger_error("LDAP StartTLS failed: " . self::ldapError($ldap), E_USER_WARNING);
+        return false;
+      }
     }
 
     if (isset(self::$all_ldap_opts['ldap_disable_referrals'][$idx]) &&
@@ -1020,6 +1042,8 @@ class AuthLdap extends Auth
       // Required to do a search on Active Directory for Win 2003+
       ldap_set_option($ldap, LDAP_OPT_REFERRALS, 0);
     }
+
+    return true;
   }
 
 

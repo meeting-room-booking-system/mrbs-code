@@ -1,4 +1,1013 @@
-commit 846fa17b7 (HEAD -> main)
+commit df8e47a76 (HEAD -> main)
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 20 11:53:03 2026 +0000
+
+    Add missing HTML escaping
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ web/import.php | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+commit 88e9ac22e
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 13:47:24 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.14.0
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ ChangeLog | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ NEWS.md   | 28 +++++++++++++++++++++++-
+ 2 files changed, 87 insertions(+), 2 deletions(-)
+
+commit 1ab2b790e
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 13:45:05 2026 +0000
+
+    Update version number for release of 1.14.0
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ web/version_num.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 5f2592783
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 13:44:00 2026 +0000
+
+    Harden authentication and escape HTML output
+    
+    Escape imported area and room names in progress messages. Thanks to @hgrgr for reporting GHSA-3633-4299-j7gp.
+    
+    Remove default config authentication accounts. Thanks to @glyphanchor for reporting GHSA-jvcm-rprf-v8w7.
+    
+    Require an encrypted connection for POP3 USER/PASS authentication by default. Thanks to @glenaster and @glacieraxiom for reporting GHSA-956r-34r9-jw6q and GHSA-42hc-9jg8-4w97.
+    
+    Require an encrypted connection for LDAP password binds by default and fail closed if StartTLS fails. Thanks to @swinshu1 and @glenaster for reporting GHSA-hrcp-5jwx-32hx and GHSA-xggv-4m88-cf5m.
+    
+    Require TLS for authenticated SMTP by default. Thanks to @rezhv for reporting GHSA-4f28-36q2-hxv8.
+    
+    Escape DataTables print output. Thanks to @garbleartistry for reporting GHSA-42mr-63hc-3hhv.
+    
+    Add regression tests and upgrade guidance for these changes.
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ .github/workflows/docker-image.yml |   1 +
+ AUTHENTICATION.md                  |  28 ++-
+ UPGRADE.md                         |  17 ++
+ test/ci/run-local.sh               |   2 +
+ test/ci/security-checks.php (new)  | 301 +++++++++++++++++++++++++++
+ test/ci/test_import.py (new)       |  59 ++++++
+ web/import.php                     |   4 +-
+ web/js/datatables.js.php           |  10 +-
+ web/lib/MRBS/Auth/AuthLdap.php     |  38 +++-
+ web/lib/MRBS/Auth/AuthPop3.php     |  11 +
+ web/lib/MRBS/Mailer.php            |  11 +
+ web/systemdefaults.inc.php         |  18 +-
+ 12 files changed, 474 insertions(+), 26 deletions(-)
+
+commit a1c2d7bb5
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 12:55:24 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.13.4
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ ChangeLog | 1238 ++++++++++++++++++++++++++++++++++++++++++++++++++-
+ NEWS.md   |   35 ++
+ 2 files changed, 1264 insertions(+), 9 deletions(-)
+
+commit 0360701d8
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 12:53:31 2026 +0000
+
+    Update version number for release of 1.13.4
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ web/version_num.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1455bd847
+Merge: 07717e12c f03fe418f
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 12:50:27 2026 +0000
+
+    Merge origin/main
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+commit 07717e12c
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 12:49:30 2026 +0000
+
+    Add functional tests for language checker
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ .github/workflows/docker-image.yml     |  1 +
+ docker-config.inc.php                  |  8 ++++
+ test/ci/fixtures.my.sql                |  3 +-
+ test/ci/run-local.sh                   |  6 ++-
+ test/ci/test_language_checker.py (new) | 52 ++++++++++++++++++++++++
+ 5 files changed, 67 insertions(+), 3 deletions(-)
+
+commit 5ec8454a8
+Merge: 87380b145 247d2a8a4
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 12:40:09 2026 +0000
+
+    Merge combined_fixes
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+commit f03fe418f (origin/main, origin/HEAD)
+Merge: 05d97e3bc fa1e6f127
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 19 18:01:36 2026 +0000
+
+    Merge branch 'messageformatter'
+
+commit fa1e6f127
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 19 17:58:39 2026 +0000
+
+    Upgrade registration_level_* tags to MessageFormatter patterns.
+
+ web/lang/lang.ca              | 8 ++++----
+ web/lang/lang.en              | 8 ++++----
+ web/lang/lang.es              | 8 ++++----
+ web/lang/lang.fr              | 8 ++++----
+ web/lang/lang.gl              | 8 ++++----
+ web/lang/lang.nb              | 8 ++++----
+ web/lang/lang.nl              | 8 ++++----
+ web/lang/lang.pt-br           | 8 ++++----
+ web/lang/lang.ru              | 8 ++++----
+ web/lib/MRBS/Calendar/Map.php | 9 +++++++--
+ 10 files changed, 43 insertions(+), 38 deletions(-)
+
+commit 05d97e3bc
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 17 16:55:24 2026 +0000
+
+    Add note asking reporters to limit reports to one vulnerability per report.
+
+ SECURITY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 96f59cf4c
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 17 16:46:07 2026 +0000
+
+    Add note about keeping database credentials outside the web root.
+
+ web/config.inc.php-sample | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit 2832273d1
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 17 16:42:50 2026 +0000
+
+    Add notes about keeping database credentials outside the web root.
+
+ INSTALL.md                 | 3 +++
+ web/systemdefaults.inc.php | 3 +++
+ 2 files changed, 6 insertions(+)
+
+commit bc149f00d
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 17 16:30:17 2026 +0000
+
+    Remove reference to testdata.php, which no longer exists.
+
+ INSTALL.md | 5 -----
+ 1 file changed, 5 deletions(-)
+
+commit c051def7a
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 17 05:58:24 2026 +0000
+
+    Upgrade to Guzzle Version 7.19.1
+
+ web/lib/GuzzleHttp/CHANGELOG.md | 7 +++++++
+ web/lib/GuzzleHttp/Client.php   | 5 +++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+commit dd3a15eb0
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 16 17:56:06 2026 +0000
+
+    Update DocBlock
+
+ web/grab_globals.inc.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 60213ee12
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 16 17:55:23 2026 +0000
+
+    Update DocBlock
+
+ web/grab_globals.inc.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit c4dc96aaf
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 16 17:53:43 2026 +0000
+
+    Update DocBlock
+
+ web/grab_globals.inc.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1639a8569
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 16 17:23:21 2026 +0000
+
+    Upgrade to GuzzleHttp Version 7.19.0, Promises 2.6.2 and Psr7 2.13.8
+
+ web/lib/GuzzleHttp/CHANGELOG.md              | 136 +++++
+ web/lib/GuzzleHttp/Cookie/SetCookie.php      |   5 +
+ web/lib/GuzzleHttp/Handler/CurlFactory.php   | 540 +++++++++++++++--
+ web/lib/GuzzleHttp/Handler/CurlHandler.php   |   9 +-
+ .../GuzzleHttp/Handler/CurlMultiHandler.php  |  76 ++-
+ web/lib/GuzzleHttp/Handler/CurlVersion.php   |  69 +++
+ web/lib/GuzzleHttp/Handler/EasyHandle.php    |  45 +-
+ .../GuzzleHttp/Handler/HeaderProcessor.php   |  41 +-
+ web/lib/GuzzleHttp/Handler/HostValidator.php | 103 +++-
+ web/lib/GuzzleHttp/Handler/StreamHandler.php |  95 ++-
+ web/lib/GuzzleHttp/Handler/TlsVersion.php    |  74 +++
+ web/lib/GuzzleHttp/Promise/Create.php        |  10 +-
+ .../GuzzleHttp/Promise/FulfilledPromise.php  |   8 +-
+ web/lib/GuzzleHttp/Promise/Promise.php       |  61 +-
+ .../GuzzleHttp/Promise/RejectedPromise.php   |  10 +-
+ web/lib/GuzzleHttp/Promise/Utils.php         |   4 +-
+ web/lib/GuzzleHttp/Psr7/AppendStream.php     |   2 +
+ web/lib/GuzzleHttp/Psr7/CachingStream.php    |  21 +-
+ web/lib/GuzzleHttp/Psr7/InflateStream.php    |  53 +-
+ web/lib/GuzzleHttp/Psr7/Message.php          |   5 +-
+ web/lib/GuzzleHttp/Psr7/Uri.php              |  13 +-
+ web/lib/GuzzleHttp/Psr7/Utils.php            |   2 +-
+ web/lib/GuzzleHttp/README.md                 |  21 +-
+ web/lib/GuzzleHttp/RequestOptions.php        |  22 +-
+ web/lib/GuzzleHttp/Utils.php                 |  21 +-
+ web/lib/GuzzleHttp/functions.php             |   2 +-
+ 26 files changed, 1285 insertions(+), 163 deletions(-)
+
+commit 247d2a8a4
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 16 10:03:55 2026 +0000
+
+    Add some sanity checks.
+
+ web/check_language.php | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+commit d103d3fa3
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 16 09:52:38 2026 +0000
+
+    Improve error handling by catching exceptions caused by incorrect file permissions.
+
+ web/check_language.php | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+commit 07c3fdfac
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 15:46:41 2026 +0000
+
+    Remove checklang.php - superseded by web/check_language.php.
+
+ checklang.php (gone) | 279 -----------------------------------------
+ 1 file changed, 279 deletions(-)
+
+commit aff07bea3
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 15:32:53 2026 +0000
+
+    Fix plural string patterns for languages that don't produce a zero.
+
+ web/lang/lang.en | 2 +-
+ web/lang/lang.it | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 69e95e8c0
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 15:24:52 2026 +0000
+
+    Fix English language strings for zero (English doesn't produce a "zero").
+
+ web/lang/lang.en | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+commit 5979db4d6
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 15:08:01 2026 +0000
+
+    Update documentation
+
+ LANGUAGE.md | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+commit 70a236c75
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:57:00 2026 +0000
+
+    Add config variable to restrict access to the page
+
+ web/check_language.php     | 10 +++++++++-
+ web/systemdefaults.inc.php |  3 +++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+commit 7b8592ca6
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:30:49 2026 +0000
+
+    Add missing tag
+
+ web/lang/lang.zh-hans | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit a67ae1054
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:22:53 2026 +0000
+
+    Remove REMOVED tags
+
+ web/lang/lang.nb | 3 ---
+ 1 file changed, 3 deletions(-)
+
+commit c12d3b42d
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:20:10 2026 +0000
+
+    Remove obsolete tag 'enable_registrant_limit'.
+
+ web/lang/lang.zh-hans | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 3e5aace4f
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:18:59 2026 +0000
+
+    Remove duplicate tag 'invalid_resolution'.
+
+ web/lang/lang.zh-hans | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit fd0d6bfee
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:17:50 2026 +0000
+
+    Remove duplicate tags 'upgrade_*'.
+
+ web/lang/lang.zh-hans | 3 ---
+ 1 file changed, 3 deletions(-)
+
+commit 06e0db031
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:16:30 2026 +0000
+
+    Remove duplicate tags 'max_per_*_area'.
+
+ web/lang/lang.zh-hans | 5 -----
+ 1 file changed, 5 deletions(-)
+
+commit e92b810fe
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:14:42 2026 +0000
+
+    Remove duplicate tag 'failed_to_acquire'.
+
+ web/lang/lang.zh-hans | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 0da242f82
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:13:03 2026 +0000
+
+    Remove duplicate tag 'mail_subject_new_entry'.
+
+ web/lang/lang.tr | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 555512e88
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:10:21 2026 +0000
+
+    Remove duplicate tag 'restore_original'.
+
+ web/lang/lang.sv | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit d645f7722
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:08:14 2026 +0000
+
+    Remove private entry type tags.
+
+ web/lang/lang.sr-latn-rs | 8 --------
+ 1 file changed, 8 deletions(-)
+
+commit 1c84fddeb
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:06:54 2026 +0000
+
+    Remove private entry type tags.
+
+ web/lang/lang.sr-latn-rs | 7 -------
+ 1 file changed, 7 deletions(-)
+
+commit bfe1ffa99
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 14:02:18 2026 +0000
+
+    Remove obsolete tags 'rep_type_5' and 'rep_type_6'.
+
+ web/lang/lang.sr-latn-rs | 2 --
+ 1 file changed, 2 deletions(-)
+
+commit 4658d0933
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:59:41 2026 +0000
+
+    Remove obsolete tag 'Monday'.
+
+ web/lang/lang.ro | 3 ---
+ 1 file changed, 3 deletions(-)
+
+commit ca3666c0e
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:56:59 2026 +0000
+
+    Remove obsolete tag 'unsupported_INTERVAL'.
+
+ web/lang/lang.ms | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 5fecc2c6a
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:55:52 2026 +0000
+
+    Remove obsolete tag 'advanced_search'.
+
+ web/lang/lang.ms | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 87884ee72
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:54:48 2026 +0000
+
+    Remove obsolete tag 'changes_saved'.
+
+ web/lang/lang.ms | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit f86eb963f
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:53:46 2026 +0000
+
+    Remove obsolete tag 'deleted_by'.
+
+ web/lang/lang.ms | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit b29aa1cdc
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:52:32 2026 +0000
+
+    Remove obsolete tags 'useful_n-weekly_value' and 'you_have_not_entered'.
+
+ web/lang/lang.ms | 2 --
+ 1 file changed, 2 deletions(-)
+
+commit 82a9845ae
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:50:32 2026 +0000
+
+    Remove obsolete tags 'rep_freq' and 'rep_num_weeks'.
+
+ web/lang/lang.ms | 2 --
+ 1 file changed, 2 deletions(-)
+
+commit a9d5754ee
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:48:18 2026 +0000
+
+    Remove obsolete tag 'report_and_summary'.
+
+ web/lang/lang.ko | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit b98bd69cd
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:47:00 2026 +0000
+
+    Remove obsolete tag 'backadmin'.
+
+ web/lang/lang.it | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 6d69d14b6
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:45:24 2026 +0000
+
+    Remove duplicate tag 'must_set_description'.
+
+ web/lang/lang.hu | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit fc84f8b40
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:43:37 2026 +0000
+
+    Remove obsolete tags 'rep_dsp*'.
+
+ web/lang/lang.he | 3 ---
+ web/lang/lang.tr | 3 ---
+ 2 files changed, 6 deletions(-)
+
+commit aad84e09c
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:41:42 2026 +0000
+
+    Remove obsolete tag 'view'.
+
+ web/lang/lang.he | 1 -
+ web/lang/lang.tr | 1 -
+ 2 files changed, 2 deletions(-)
+
+commit 874724d5c
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:40:28 2026 +0000
+
+    Remove obsolete tags 'group' and 'other'.
+
+ web/lang/lang.he | 2 --
+ 1 file changed, 2 deletions(-)
+
+commit 9719d9033
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 13:38:50 2026 +0000
+
+    Remove obsolete tags 'internal' and 'external'.
+
+ web/lang/lang.he | 2 --
+ web/lang/lang.tr | 2 --
+ 2 files changed, 4 deletions(-)
+
+commit 97f38ac9c
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:48:13 2026 +0000
+
+    Remove duplicate tag 'in'.
+
+ web/lang/lang.he | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 7fe069d00
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:46:31 2026 +0000
+
+    Remove duplicate tag 'unknown'.
+
+ web/lang/lang.he | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit c238cadaf
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:43:18 2026 +0000
+
+    Remove duplicate tag 'n_registered'.
+
+ web/lang/lang.fr | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 77a90fc72
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:39:48 2026 +0000
+
+    Remove obsolete tag 'negative_BYDAY'.
+
+ web/lang/lang.fi         | 1 -
+ web/lang/lang.sr-latn-rs | 1 -
+ 2 files changed, 2 deletions(-)
+
+commit a30f08eff
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:38:11 2026 +0000
+
+    Remove obsolete tag 'rep_for_nweekly'.
+
+ web/lang/lang.fi         | 1 -
+ web/lang/lang.sr-latn-rs | 1 -
+ 2 files changed, 2 deletions(-)
+
+commit 8f94fd91e
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:36:44 2026 +0000
+
+    Remove obsolete tag 'rep_for_weekly'.
+
+ web/lang/lang.fi         | 1 -
+ web/lang/lang.sr-latn-rs | 1 -
+ 2 files changed, 2 deletions(-)
+
+commit 7a580a248
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:32:53 2026 +0000
+
+    Remove obsolete tags 'min_time_before' and 'max_time_before'.
+
+ web/lang/lang.cs         | 2 --
+ web/lang/lang.fi         | 2 --
+ web/lang/lang.he         | 2 --
+ web/lang/lang.hu         | 2 --
+ web/lang/lang.id         | 2 --
+ web/lang/lang.ja         | 2 --
+ web/lang/lang.nb         | 2 --
+ web/lang/lang.pt         | 2 --
+ web/lang/lang.sk         | 2 --
+ web/lang/lang.sr-latn-rs | 2 --
+ web/lang/lang.th         | 2 --
+ web/lang/lang.tr         | 2 --
+ web/lang/lang.zh-hans    | 2 --
+ 13 files changed, 26 deletions(-)
+
+commit d60b9e6be
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:23:57 2026 +0000
+
+    Eliminate duplicate cases of the "cancel" tag, or move the tag to the same position in the file as in English.
+
+ web/lang/lang.ca    | 1 -
+ web/lang/lang.en    | 1 -
+ web/lang/lang.it    | 1 -
+ web/lang/lang.nb    | 8 ++++----
+ web/lang/lang.pt-br | 1 -
+ web/lang/lang.ru    | 1 -
+ 6 files changed, 4 insertions(+), 9 deletions(-)
+
+commit 9fe73bbae
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 12:14:21 2026 +0000
+
+    Eliminate duplicate cases of the "ok" tag, or move the tag to the same position in the file as in English.
+
+ web/lang/lang.ca         | 1 -
+ web/lang/lang.cs         | 2 +-
+ web/lang/lang.da         | 2 +-
+ web/lang/lang.de         | 1 -
+ web/lang/lang.el         | 2 +-
+ web/lang/lang.en         | 1 -
+ web/lang/lang.eu         | 2 +-
+ web/lang/lang.fi         | 2 +-
+ web/lang/lang.fr         | 1 -
+ web/lang/lang.he         | 2 +-
+ web/lang/lang.hu         | 2 +-
+ web/lang/lang.id         | 2 +-
+ web/lang/lang.it         | 1 -
+ web/lang/lang.ja         | 2 +-
+ web/lang/lang.ko         | 2 +-
+ web/lang/lang.ms         | 2 +-
+ web/lang/lang.nb         | 2 +-
+ web/lang/lang.nl         | 2 +-
+ web/lang/lang.pl         | 2 +-
+ web/lang/lang.pt         | 2 +-
+ web/lang/lang.pt-br      | 1 -
+ web/lang/lang.ro         | 2 +-
+ web/lang/lang.ru         | 1 -
+ web/lang/lang.sk         | 2 +-
+ web/lang/lang.sl         | 2 +-
+ web/lang/lang.sr-latn-rs | 2 +-
+ web/lang/lang.sv         | 2 +-
+ web/lang/lang.th         | 2 +-
+ web/lang/lang.tr         | 2 +-
+ web/lang/lang.zh-hans    | 2 +-
+ web/lang/lang.zh-hant    | 2 +-
+ 31 files changed, 24 insertions(+), 31 deletions(-)
+
+commit abc9ab972
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 11:09:06 2026 +0000
+
+    Add DocBlock
+
+ web/check_language.php | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+commit 46b791e5e
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 10:58:12 2026 +0000
+
+    Move warnings about duplicates into the checking, rather than triggering errors.
+
+ web/check_language.php | 46 ++++++++++++++++++++++++++++------------
+ web/lang/lang.en       |  5 ++++-
+ 2 files changed, 36 insertions(+), 15 deletions(-)
+
+commit e58c301d3
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 09:49:02 2026 +0000
+
+    Add warning for duplicate tokens
+
+ web/check_language.php | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit 26c35b2ba
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 15 09:28:43 2026 +0000
+
+    Simplify code
+
+ web/check_language.php | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+commit 63e2e9e28
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 19:05:43 2026 +0000
+
+    Add dry run option
+
+ web/check_language.php | 70 +++++++++++++++++++++++++++++-----------
+ web/lang/lang.en       |  1 +
+ 2 files changed, 53 insertions(+), 18 deletions(-)
+
+commit 67323ecc0
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 18:35:18 2026 +0000
+
+    Fix bug causing the removed tokens not to be listed.
+
+ web/check_language.php | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+commit 242e84aca
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 18:23:12 2026 +0000
+
+    Change loop ordering so that language updating and checking are in the inner loop.
+
+ web/check_language.php | 244 ++++++++++++++++++++-------------------
+ 1 file changed, 126 insertions(+), 118 deletions(-)
+
+commit 47af037b1
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 18:09:19 2026 +0000
+
+    Add update summary
+
+ web/check_language.php | 21 +++++++++++++++++++++
+ web/lang/lang.en       |  2 ++
+ 2 files changed, 23 insertions(+)
+
+commit 4e16fc2b6
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 17:42:24 2026 +0000
+
+    Close file handles and rename files
+
+ web/check_language.php | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+commit b02ab9366
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 17:31:48 2026 +0000
+
+    First stab at updating files
+
+ checklang.php          |  2 +-
+ web/check_language.php | 71 +++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 71 insertions(+), 2 deletions(-)
+
+commit ba0fcaae7
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 13:52:45 2026 +0000
+
+    Move HTML tag out of lang files and also provide matching closing tag.
+
+ web/del.php              | 6 ++----
+ web/lang/lang.ca         | 2 +-
+ web/lang/lang.cs         | 2 +-
+ web/lang/lang.da         | 2 +-
+ web/lang/lang.de         | 2 +-
+ web/lang/lang.el         | 2 +-
+ web/lang/lang.en         | 2 +-
+ web/lang/lang.es         | 2 +-
+ web/lang/lang.eu         | 2 +-
+ web/lang/lang.fi         | 2 +-
+ web/lang/lang.fr         | 2 +-
+ web/lang/lang.gl         | 2 +-
+ web/lang/lang.he         | 2 +-
+ web/lang/lang.hu         | 2 +-
+ web/lang/lang.id         | 2 +-
+ web/lang/lang.ja         | 2 +-
+ web/lang/lang.ko         | 2 +-
+ web/lang/lang.ms         | 2 +-
+ web/lang/lang.nb         | 2 +-
+ web/lang/lang.nl         | 2 +-
+ web/lang/lang.pl         | 2 +-
+ web/lang/lang.pt         | 2 +-
+ web/lang/lang.pt-br      | 2 +-
+ web/lang/lang.ro         | 2 +-
+ web/lang/lang.ru         | 2 +-
+ web/lang/lang.sk         | 2 +-
+ web/lang/lang.sl         | 2 +-
+ web/lang/lang.sr-latn-rs | 2 +-
+ web/lang/lang.sv         | 2 +-
+ web/lang/lang.th         | 2 +-
+ web/lang/lang.tr         | 2 +-
+ web/lang/lang.zh-hans    | 2 +-
+ web/lang/lang.zh-hant    | 2 +-
+ 33 files changed, 34 insertions(+), 36 deletions(-)
+
+commit 450fcba32
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 12:25:56 2026 +0000
+
+    Enhance checklang.php so that update files looks for vocab keys enclosed in single as well as double quotes (some of the keys in lang.en are enclosed in single quotes).
+
+ checklang.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 47efbca6b
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 11:03:15 2026 +0000
+
+    Fix pattern start regex so that it matches keys enclosed in single quotes as well as double quotes.
+
+ web/check_language.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 96dbe206c
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 10:53:07 2026 +0000
+
+    Read reference statements
+
+ web/check_language.php    | 76 +++++++++++++++++++++++++++++++++++++
+ web/lib/MRBS/Language.php |  6 +++
+ 2 files changed, 82 insertions(+)
+
+commit 4150156b7
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 14 09:26:45 2026 +0000
+
+    Add CSRF token checking
+
+ web/check_language.php | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+commit 2e47804bb
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 16:42:26 2026 +0000
+
+    Add update checkbox to the form (doesn't do anything yet).
+
+ web/check_language.php | 18 ++++++++++++++----
+ web/lang/lang.en       |  4 +++-
+ 2 files changed, 17 insertions(+), 5 deletions(-)
+
+commit 9284b1fee
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 16:19:46 2026 +0000
+
+    Remove redundant use statement
+
+ web/check_language.php | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 8fc87dd6d
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 15:33:39 2026 +0000
+
+    Make the select element required.
+
+ web/check_language.php | 6 +++++-
+ web/lang/lang.en       | 3 ++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+commit c9c286e24
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 12:53:38 2026 +0000
+
+    Transpose summary table and add styling
+
+ web/check_language.php | 18 ++++++------------
+ web/css/mrbs.css.php   | 13 +++++++++++++
+ 2 files changed, 19 insertions(+), 12 deletions(-)
+
+commit 93252afff
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 12:27:19 2026 +0000
+
+    Add a summary table
+
+ web/check_language.php | 27 +++++++++++++++++++++++++++
+ web/lang/lang.en       |  1 +
+ 2 files changed, 28 insertions(+)
+
+commit 829d4d4ff
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 12:10:02 2026 +0000
+
+    Remove the reference language from the list of options
+
+ web/check_language.php | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+commit 0ecaf391c
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 11:56:57 2026 +0000
+
+    Tweak styling
+
+ web/css/mrbs.css.php | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 198e79341
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 11:53:49 2026 +0000
+
+    Add some styling
+
+ web/check_language.php |  4 ++--
+ web/css/mrbs.css.php   | 14 ++++++++++++++
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+commit 7e02933f0
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 13 11:34:07 2026 +0000
+
+    Add table of problems
+
+ web/check_language.php    | 40 +++++++++++++++++++++++++++++++++++++
+ web/lang/lang.en          |  5 +++++
+ web/lib/MRBS/Language.php | 24 +++++++++++++---------
+ 3 files changed, 60 insertions(+), 9 deletions(-)
+
+commit 8b9bcff36
+Merge: 2407ffba8 87380b145
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 12 17:21:05 2026 +0000
+
+    Merge branch 'main' into messageformatter
+
+commit dec471ae4
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 12 17:04:29 2026 +0000
+
+    Skeleton for checking languages
+
+ web/check_language.php | 15 +++++++++++++++
+ web/lang/lang.en       |  1 +
+ 2 files changed, 16 insertions(+)
+
+commit 9532b3193
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 12 16:42:05 2026 +0000
+
+    Validate the user input
+
+ web/check_language.php | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+commit bbc48edd3
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 12 16:34:41 2026 +0000
+
+    Preserve language selections
+
+ web/check_language.php | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+commit b922d0250
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 12 16:13:11 2026 +0000
+
+    Add intro text.
+
+ web/check_language.php | 21 +++++++++++++++++----
+ web/lang/lang.en       |  1 +
+ 2 files changed, 18 insertions(+), 4 deletions(-)
+
+commit 87380b145 (tag: v1.13.3)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sat Dec 12 15:28:13 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.13.3
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ ChangeLog | 360 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ NEWS.md   |  31 +++++
+ 2 files changed, 386 insertions(+), 5 deletions(-)
+
+commit 846fa17b7
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Sat Dec 12 15:23:03 2026 +0000
 
@@ -18,7 +1027,41 @@ Date:   Sat Dec 12 15:21:34 2026 +0000
     
     Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 
-commit 87e8b90a7 (origin/main, origin/HEAD)
+commit 54be29577
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 12 14:28:49 2026 +0000
+
+    Start basic form.
+
+ web/check_language.php (new) | 72 ++++++++++++++++++++++++++++++++++
+ web/lang/lang.en             |  5 +++
+ web/lib/MRBS/Language.php    | 12 ++++++
+ 3 files changed, 89 insertions(+)
+
+commit 2407ffba8 (origin/messageformatter)
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Fri Dec 11 18:21:22 2026 +0000
+
+    Convert 'no_simultaneous_bookings' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca    | 3 ++-
+ web/lang/lang.en    | 3 ++-
+ web/lang/lang.es    | 3 ++-
+ web/lang/lang.gl    | 3 ++-
+ web/lang/lang.nb    | 3 ++-
+ web/lang/lang.pt-br | 3 ++-
+ web/lang/lang.ru    | 3 ++-
+ web/mrbs_sql.inc    | 3 +--
+ 8 files changed, 15 insertions(+), 9 deletions(-)
+
+commit 00f1a0817
+Merge: 6e1bb2675 87e8b90a7
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 9 17:28:39 2026 +0000
+
+    Merge branch 'main' into messageformatter
+
+commit 87e8b90a7
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Wed Dec 9 17:26:31 2026 +0000
 
@@ -26,6 +1069,26 @@ Date:   Wed Dec 9 17:26:31 2026 +0000
 
  web/functions.inc | 8 +++++++-
  1 file changed, 7 insertions(+), 1 deletion(-)
+
+commit 6e1bb2675
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 9 16:53:55 2026 +0000
+
+    Convert 'password_reset_body' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca             | 8 ++++----
+ web/lang/lang.de             | 2 +-
+ web/lang/lang.en             | 8 ++++----
+ web/lang/lang.es             | 8 ++++----
+ web/lang/lang.gl             | 2 +-
+ web/lang/lang.it             | 8 ++++----
+ web/lang/lang.nb             | 8 ++++----
+ web/lang/lang.nl             | 6 +++---
+ web/lang/lang.pt-br          | 8 ++++----
+ web/lang/lang.ru             | 8 ++++----
+ web/lang/lang.zh-hans        | 2 +-
+ web/lib/MRBS/Auth/AuthDb.php | 9 +++++----
+ 12 files changed, 39 insertions(+), 38 deletions(-)
 
 commit 12bd98baf
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
@@ -35,6 +1098,112 @@ Date:   Wed Dec 9 15:09:02 2026 +0000
 
  web/import.php | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 28a1a68e6
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 8 19:04:22 2026 +0000
+
+    Simplify code
+
+ web/mrbs_sql.inc | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+commit 6ae98cef5
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 8 19:02:41 2026 +0000
+
+    Convert 'max_secs_per_*_global' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca      | 10 +++++-----
+ web/lang/lang.de      | 10 +++++-----
+ web/lang/lang.en      | 10 +++++-----
+ web/lang/lang.es      | 10 +++++-----
+ web/lang/lang.fr      | 10 +++++-----
+ web/lang/lang.gl      | 10 +++++-----
+ web/lang/lang.it      | 10 +++++-----
+ web/lang/lang.nb      | 10 +++++-----
+ web/lang/lang.nl      | 10 +++++-----
+ web/lang/lang.pt-br   | 10 +++++-----
+ web/lang/lang.ru      | 10 +++++-----
+ web/lang/lang.zh-hans | 10 +++++-----
+ web/mrbs_sql.inc      | 10 ++++------
+ 13 files changed, 64 insertions(+), 66 deletions(-)
+
+commit 68c2892b1
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 8 18:34:22 2026 +0000
+
+    Convert 'max_secs_per_*_area' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca      | 10 +++++-----
+ web/lang/lang.de      | 10 +++++-----
+ web/lang/lang.en      | 10 +++++-----
+ web/lang/lang.es      | 10 +++++-----
+ web/lang/lang.fr      | 10 +++++-----
+ web/lang/lang.gl      | 10 +++++-----
+ web/lang/lang.it      | 10 +++++-----
+ web/lang/lang.nb      | 10 +++++-----
+ web/lang/lang.nl      | 10 +++++-----
+ web/lang/lang.pt-br   | 10 +++++-----
+ web/lang/lang.ru      | 10 +++++-----
+ web/lang/lang.zh-hans | 10 +++++-----
+ web/mrbs_sql.inc      |  7 ++++---
+ 13 files changed, 64 insertions(+), 63 deletions(-)
+
+commit b64b2361b
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 8 16:52:52 2026 +0000
+
+    Convert 'max_delete_time_before*' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca    | 4 ++--
+ web/lang/lang.de    | 4 ++--
+ web/lang/lang.en    | 4 ++--
+ web/lang/lang.es    | 4 ++--
+ web/lang/lang.fr    | 2 +-
+ web/lang/lang.gl    | 4 ++--
+ web/lang/lang.it    | 2 +-
+ web/lang/lang.ms    | 2 +-
+ web/lang/lang.nb    | 4 ++--
+ web/lang/lang.nl    | 4 ++--
+ web/lang/lang.pl    | 2 +-
+ web/lang/lang.pt-br | 4 ++--
+ web/lang/lang.ro    | 2 +-
+ web/lang/lang.ru    | 4 ++--
+ web/lang/lang.sv    | 2 +-
+ web/mrbs_sql.inc    | 7 ++++---
+ 16 files changed, 28 insertions(+), 27 deletions(-)
+
+commit 33fe07963
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 8 16:31:55 2026 +0000
+
+    Convert 'min_delete_time_before' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca    | 2 +-
+ web/lang/lang.de    | 2 +-
+ web/lang/lang.en    | 2 +-
+ web/lang/lang.es    | 2 +-
+ web/lang/lang.fr    | 2 +-
+ web/lang/lang.gl    | 2 +-
+ web/lang/lang.it    | 2 +-
+ web/lang/lang.ms    | 2 +-
+ web/lang/lang.nb    | 2 +-
+ web/lang/lang.nl    | 2 +-
+ web/lang/lang.pl    | 2 +-
+ web/lang/lang.pt-br | 2 +-
+ web/lang/lang.ro    | 2 +-
+ web/lang/lang.ru    | 2 +-
+ web/lang/lang.sv    | 2 +-
+ web/mrbs_sql.inc    | 6 ++++--
+ 16 files changed, 19 insertions(+), 17 deletions(-)
+
+commit 0d15d6f9f
+Merge: 1bd98835d 77aedcd0d
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Tue Dec 8 12:39:08 2026 +0000
+
+    Merge branch 'main' into messageformatter
 
 commit 77aedcd0d
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
@@ -50,6 +1219,61 @@ Date:   Tue Dec 8 12:36:21 2026 +0000
  .../language/phpmailer.lang-zh_cn.php        |  3 +
  6 files changed, 101 insertions(+), 32 deletions(-)
 
+commit 1bd98835d
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 7 17:55:39 2026 +0000
+
+    Convert 'max_create_time_before*' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca    | 4 ++--
+ web/lang/lang.de    | 8 ++++----
+ web/lang/lang.en    | 8 ++++----
+ web/lang/lang.es    | 8 ++++----
+ web/lang/lang.fr    | 2 +-
+ web/lang/lang.gl    | 8 ++++----
+ web/lang/lang.it    | 2 +-
+ web/lang/lang.ms    | 2 +-
+ web/lang/lang.nb    | 6 +++---
+ web/lang/lang.nl    | 4 ++--
+ web/lang/lang.pl    | 2 +-
+ web/lang/lang.pt-br | 4 ++--
+ web/lang/lang.ro    | 2 +-
+ web/lang/lang.ru    | 8 ++++----
+ web/lang/lang.sv    | 2 +-
+ web/mrbs_sql.inc    | 6 ++++--
+ 16 files changed, 39 insertions(+), 37 deletions(-)
+
+commit d1e9cb967
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 7 17:05:44 2026 +0000
+
+    Convert 'min_create_time_before' strings to use MessageFormatter plural patterns.
+
+ web/lang/lang.ca    | 2 +-
+ web/lang/lang.de    | 2 +-
+ web/lang/lang.en    | 2 +-
+ web/lang/lang.es    | 2 +-
+ web/lang/lang.fr    | 4 ++--
+ web/lang/lang.gl    | 2 +-
+ web/lang/lang.it    | 2 +-
+ web/lang/lang.ms    | 2 +-
+ web/lang/lang.nb    | 2 +-
+ web/lang/lang.nl    | 2 +-
+ web/lang/lang.pl    | 2 +-
+ web/lang/lang.pt-br | 2 +-
+ web/lang/lang.ro    | 2 +-
+ web/lang/lang.ru    | 2 +-
+ web/lang/lang.sv    | 2 +-
+ web/mrbs_sql.inc    | 6 ++++--
+ 16 files changed, 20 insertions(+), 18 deletions(-)
+
+commit 5c5b32a09
+Merge: e7cba080e 212f4209a
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 6 18:35:16 2026 +0000
+
+    Merge branch 'main' into messageformatter
+
 commit 212f4209a
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Sun Dec 6 18:33:36 2026 +0000
@@ -58,6 +1282,84 @@ Date:   Sun Dec 6 18:33:36 2026 +0000
 
  web/mrbs_sql.inc | 30 +++++++++++++++++++++++++-----
  1 file changed, 25 insertions(+), 5 deletions(-)
+
+commit e7cba080e
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 6 17:40:55 2026 +0000
+
+    Add comment
+
+ web/edit_entry_handler.php | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 6d6572528
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 6 17:22:07 2026 +0000
+
+    Move where HTML escaping is done.
+
+ web/edit_entry_handler.php | 2 +-
+ web/mrbs_sql.inc           | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+commit ae1ed3ed2
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 6 17:10:43 2026 +0000
+
+    Convert 'type_not_allowed_day' to named variables.
+
+ web/lang/lang.de | 2 +-
+ web/lang/lang.en | 2 +-
+ web/lang/lang.es | 2 +-
+ web/lang/lang.gl | 2 +-
+ web/lang/lang.nb | 2 +-
+ web/lang/lang.ru | 2 +-
+ web/mrbs_sql.inc | 5 ++++-
+ 7 files changed, 10 insertions(+), 7 deletions(-)
+
+commit 2e8916eaf
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 6 09:25:28 2026 +0000
+
+    Convert 'type_not_allowed' in remaining languages to named variables.
+
+ web/lang/lang.ca    | 2 +-
+ web/lang/lang.es    | 2 +-
+ web/lang/lang.gl    | 2 +-
+ web/lang/lang.nb    | 2 +-
+ web/lang/lang.nl    | 2 +-
+ web/lang/lang.pt-br | 2 +-
+ web/lang/lang.ru    | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+commit a60e7e6e9
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 5 10:08:22 2026 +0000
+
+    Convert German string for 'type_not_allowed' to named variables.
+
+ web/lang/lang.de | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit bb2962ae7
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 5 10:02:53 2026 +0000
+
+    Add a deprecation message if old style sprintf() formats are being used when the code is passing named values.
+
+ web/lib/MRBS/Language.php | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+commit 3c71d05af
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 5 09:48:29 2026 +0000
+
+    Allow an associative array of values to be passed to getVocab(), even when an old-style sprintf() pattern is being used.  This provides backwards compatibility for sites which have $vocab_override settings in their config files.
+
+ web/lang/lang.en          |  2 +-
+ web/lib/MRBS/Language.php | 12 ++++++++++--
+ web/mrbs_sql.inc          |  5 ++++-
+ 3 files changed, 15 insertions(+), 4 deletions(-)
 
 commit 376cffb57
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
@@ -1206,7 +2508,7 @@ Date:   Wed Nov 11 21:34:01 2026 +0000
     
     Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 
-commit c4ec9a884 (ghsa-73cv/security-triage-fixes)
+commit c4ec9a884
 Author: campbell-m <github@campbellmorrison.co.uk>
 Date:   Wed Nov 11 19:54:11 2026 +0000
 
@@ -1242,7 +2544,7 @@ Date:   Wed Nov 11 16:54:57 2026 +0000
  web/systemdefaults.inc.php | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-commit 2aed0b0e6 (ghsa-rgxh/main, ghsa-rgxh/HEAD)
+commit 2aed0b0e6
 Author: campbell-m <github@campbellmorrison.co.uk>
 Date:   Wed Nov 11 16:19:58 2026 +0000
 
@@ -1710,7 +3012,7 @@ Date:   Sun Nov 8 15:04:23 2026 +0000
  web/upgrade/26/post.inc              |   2 +-
  12 files changed, 230 insertions(+), 161 deletions(-)
 
-commit 44256db63 (ghsa-73cv/main, ghsa-73cv/HEAD)
+commit 44256db63
 Author: campbell-m <github@campbellmorrison.co.uk>
 Date:   Sun Nov 8 14:44:52 2026 +0000
 
@@ -1719,7 +3021,7 @@ Date:   Sun Nov 8 14:44:52 2026 +0000
  web/report.php | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-commit 6e38790ee (ghsa-73cv/messageformatter)
+commit 6e38790ee
 Merge: 76dbca317 4f259a727
 Author: campbell-m <github@campbellmorrison.co.uk>
 Date:   Sat Nov 7 18:33:02 2026 +0000
@@ -1862,7 +3164,7 @@ Date:   Tue Nov 3 15:50:34 2026 +0000
  web/mrbs_sql.inc | 2 ++
  1 file changed, 2 insertions(+)
 
-commit 76dbca317 (ghsa-rgxh/messageformatter)
+commit 76dbca317
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Sun Nov 1 18:54:26 2026 +0000
 
@@ -5431,7 +6733,7 @@ Date:   Sat May 9 17:51:58 2026 +0100
  web/kiosk.php            |  2 +-
  3 files changed, 10 insertions(+), 7 deletions(-)
 
-commit 8560437f7 (ghsa-gh77-mpcm-f8r3/main)
+commit 8560437f7
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Sat May 9 17:12:10 2026 +0100
 
@@ -18195,7 +19497,7 @@ Date:   Fri Jan 24 17:54:27 2025 +0000
     
     3805 upgrading doesnt work in multisite mode if the sub sites do not all use the same database
 
-commit 2fa878eeb (ghsa-rgxh/3805-upgrading-doesnt-work-in-multisite-mode-if-the-sub-sites-do-not-all-use-the-same-database, ghsa-73cv/3805-upgrading-doesnt-work-in-multisite-mode-if-the-sub-sites-do-not-all-use-the-same-database)
+commit 2fa878eeb
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Fri Jan 24 17:45:11 2025 +0000
 

@@ -249,6 +249,8 @@ $auth["user"]["username2"] = "password2";
 ```
 etc
 
+No example users are enabled by default.
+
 Note: If the password contains the characters \ or $, then it's necessary to
 prefix them with a \. For example for password pa$$word, use the string =
 "pa\$\$word".
@@ -374,9 +376,14 @@ that hold the access level of the user.
 
 ### POP3 Authentication
 
-MRBS has POP3 Authentication support.  This method will first try to
-authenticate using APOP, and fall back to standard USER/PASS if that
-fails.  This can be used by setting config.inc.php as follows:
+MRBS has POP3 Authentication support.  This method first tries APOP and can
+fall back to standard USER/PASS.  USER/PASS requires an encrypted connection by
+default; configure an SSL/TLS stream wrapper in `$pop3_host`, for example
+`ssl://pop3.example.com` with port `995`.  If a trusted deployment requires
+plaintext USER/PASS, set `$pop3_allow_insecure_auth = true` in `config.inc.php`.
+This exposes passwords to anyone able to observe the connection.
+
+POP3 authentication can be enabled by setting config.inc.php as follows:
 
 ```php
 $auth["type"] = "pop3";
@@ -393,7 +400,8 @@ $pop3_host = "pop3-server-name";
 $pop3_port = "110";
 ```
 
-You will almost certainly not need to change the POP3 port number.
+Use the port required by your server.  Port 110 normally uses an unencrypted
+connection; port 995 normally uses SSL/TLS.
 
 This method supports authentication against multiple servers using
 the syntax below:
@@ -509,10 +517,14 @@ $ldap_user_attrib = "uid";
 ```
 
 You only need to set $ldap_port if your LDAP server uses a non-standard
-port.
+port.  Set `$ldap_v3 = true` to use LDAP v3.
 
-If you want to use LDAP v3, or TLS over LDAP set $ldap_v3 or $ldap_tls
-to true, respectively.
+LDAP password binds require an encrypted connection by default.  Use an
+`ldaps://` host or set `$ldap_tls = true` for StartTLS.  If a trusted
+deployment requires plaintext LDAP password binds, explicitly set
+`$ldap_allow_insecure_auth = true` in `config.inc.php`.  This exposes passwords
+to anyone able to observe the connection.  A failed requested StartTLS
+connection is rejected even when plaintext authentication is allowed.
 
 This method will attempt an authenticated bind to the ldap server using
 the supplied password and a distinguished name, which is formed from the

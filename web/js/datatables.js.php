@@ -297,7 +297,15 @@ function makeDataTable(id, specificOptions, fixedColumnsOptions)
       }),
       $.extend(true, {}, buttonCommon, {
         extend: 'print',
-        text: '<?php echo get_js_vocab('print') ?>'
+        text: '<?php echo get_js_vocab('print') ?>',
+        exportOptions: {
+          format: {
+            body: function (data, row, column, node) {
+              const text = buttonCommon.exportOptions.format.body(data, row, column, node);
+              return $('<div>').text(text).html();
+            }
+          }
+        }
       })
     );
   }

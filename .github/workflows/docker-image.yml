@@ -81,6 +81,7 @@ jobs:
             -e MRBS_DB_USER=mrbs \
             -e MRBS_DB_PASSWORD=mrbs \
             -e MRBS_URL_BASE=http://localhost:8080/ \
+            -e MRBS_CHECK_LANGUAGE_USERS=admin \
             -p 8080:80 \
             --name mrbs-test $IMAGE_NAME
           docker run --rm -d \
@@ -113,6 +114,7 @@ jobs:
 
       - name: Functional tests
         run: |
+          docker exec -i mrbs-test php < test/ci/security-checks.php
           python3 -m pip install -r test/ci/requirements.txt
           MRBS_URL_NOBASE=http://localhost:8081/ python3 -m pytest test/ci -v --junitxml=test-results.xml || (docker logs mrbs-test && docker logs mrbs-test-nobase && exit 1)
 

@@ -5,6 +5,70 @@ Legend:
 - **[*]** Improved/changed feature
 - **[-]** Bug fixed (we hope)
 
+## Version 1.14.0 (Sun 20th December 2026):
+
+- **[-]** Fix cross-site scripting in calendar import progress messages when creating
+  areas and rooms.  Thanks to @hgrgr for reporting the vulnerability.  See GitHub
+  Security Advisory GHSA-3633-4299-j7gp.
+
+- **[-]** Escape booking policy errors and the configured upload-size limit in calendar
+  import output.
+
+- **[-]** Remove the example accounts from the default config authentication user list.
+  Thanks to @glyphanchor for reporting the vulnerability.  See GitHub Security Advisory
+  GHSA-jvcm-rprf-v8w7.
+
+- **[-]** Require an encrypted connection for POP3 USER/PASS authentication by default,
+  preventing fallback to plaintext passwords unless explicitly allowed.  Thanks to
+  @glenaster and @glacieraxiom for reporting the vulnerability.  See GitHub Security
+  Advisories GHSA-956r-34r9-jw6q and GHSA-42hc-9jg8-4w97.
+
+- **[-]** Require an encrypted connection for LDAP password binds by default and fail
+  if requested StartTLS negotiation fails.  Thanks to @swinshu1 and @glenaster for
+  reporting the vulnerability.  See GitHub Security Advisories GHSA-hrcp-5jwx-32hx
+  and GHSA-xggv-4m88-cf5m.
+
+- **[-]** Require TLS by default for authenticated SMTP to prevent credentials being
+  sent without encryption after a STARTTLS downgrade.  Thanks to @rezhv for reporting
+  the vulnerability.  See GitHub Security Advisory GHSA-4f28-36q2-hxv8.
+
+- **[-]** Fix cross-site scripting in DataTables print output when editable fields
+  contain HTML.  Thanks to @garbleartistry for reporting the vulnerability.  See
+  GitHub Security Advisory GHSA-42mr-63hc-3hhv.
+
+- **[-]** Fix path traversal in the optional Language File Checker that could allow
+  unauthenticated users to read files accessible to the web server.  Remove any
+  previously copied `checklang.php` from the web directory when upgrading.  Thanks
+  to @glacieraxiom for reporting the vulnerability.  See GitHub Security Advisory
+  GHSA-rc79-2mv6-326g.
+
+- **[*]** Replace the Language File Checker with `check_language.php`.  Access is
+  restricted to administrators listed in `$auth['check_language_users']`; the
+  checker can report duplicate tokens and update language files with a dry run option.
+
+- **[*]** Allow Docker installations to configure Language File Checker access using
+  the `MRBS_CHECK_LANGUAGE_USERS` environment variable.
+
+- **[*]** Convert booking creation and deletion limits, booking duration limits,
+  simultaneous booking limits and password reset messages to use MessageFormatter
+  patterns for improved plural handling.
+
+- **[*]** Convert registration level messages to use MessageFormatter patterns, and
+  use named variables in booking type restriction messages.
+
+- **[*]** Preserve compatibility with old sprintf()-style `$vocab_override` strings
+  when passing named values, but issue a deprecation warning for these strings.
+
+- **[-]** Fix plural patterns in English and Italian that expected a zero plural form.
+
+- **[*]** Remove obsolete and duplicate language tokens and add a missing token.
+
+- **[*]** Update Guzzle to version 7.19.1, Promises to version 2.6.2 and PSR-7 to
+  version 2.13.8.
+
+- **[*]** Recommend keeping database credentials outside the web root in the
+  installation guide and sample configuration.
+
 ## Version 1.13.3 (Sat 12th December 2026):
 
 - **[-]** Fix cross-site scripting when displaying filenames during calendar imports.

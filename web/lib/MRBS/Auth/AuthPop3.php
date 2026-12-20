@@ -59,6 +59,8 @@ class AuthPop3 extends Auth
     #[\SensitiveParameter]
     ?string $pass)
   {
+    global $pop3_allow_insecure_auth;
+
     // Check if we do not have a username/password
     if (!isset($user) || !isset($pass) || strlen($pass)==0)
     {
@@ -136,6 +138,15 @@ class AuthPop3 extends Auth
       $response = fgets($stream, 1024);
       if ($response !== false && str_starts_with($response, '+OK'))
       {
+        $metadata = stream_get_meta_data($stream);
+        if (empty($metadata['crypto']) && !$pop3_allow_insecure_auth)
+        {
+          trigger_error("POP3 USER/PASS authentication requires an encrypted connection", E_USER_WARNING);
+          fputs($stream, "QUIT\r\n");
+          fclose($stream);
+          continue;
+        }
+
         // Send standard POP3 USER and PASS commands
         fputs($stream, "USER $user\r\n");
         $response = fgets($stream, 1024);
