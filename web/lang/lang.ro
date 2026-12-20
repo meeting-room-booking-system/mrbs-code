@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Mergi La Luna Trecuta";
 $vocab["monthafter"]         = "Mergi La Luna Viitoare";
 $vocab["gotothismonth"]      = "Mergi La Luna Curenta";
 $vocab["no_rooms_for_area"]  = "Nicio sala definita pentru aceasta zona";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Vezi ziua";
@@ -207,10 +208,10 @@ $vocab["new_value"]               = "Noua";
 $vocab["old_value"]               = "Veche";
 $vocab["reason"]                  = "Motiv";
 $vocab["info_requested"]          = "Informatii cerute";
-$vocab["min_create_time_before"]  = 'Nu poti face o rezervare care incepe in mai putin de %1$d %2$s';
-$vocab["max_create_time_before"]  = 'Nu poti face o rezervare care se incheie in mai mult de %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Nu poti modifica sau sterge o rezervare care incepe in mai putin de %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Nu poti modifica sau sterge o rezervare care se incheie in mai mult de %1$d %2$s';
+$vocab["min_create_time_before"]  = "Nu poti face o rezervare care incepe in mai putin de {duration}";
+$vocab["max_create_time_before"]  = "Nu poti face o rezervare care se incheie in mai mult de {duration}";
+$vocab["min_delete_time_before"]  = "Nu poti modifica sau sterge o rezervare care incepe in mai putin de {duration}";
+$vocab["max_delete_time_before"]  = "Nu poti modifica sau sterge o rezervare care se incheie in mai mult de {duration}";
 $vocab["earliest_booking_date"]   = "Cea mai devreme data de rezervare este %s";
 $vocab["latest_booking_date"]     = "Ultima data de rezervare este %s";
 $vocab["max_booking_duration"]    = "Durata maxima a unei rezervari este {duration}";
@@ -280,7 +281,6 @@ $vocab["action"]             = "Actiune";
 $vocab["user"]               = "Utilizator";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Necunoscut";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Click pentru a vedea rezervarile viitoare";
 $vocab["no_users_initial"]   = "Niciun utilizator in baza de date, creare utilizator initial";
 $vocab["no_users_create_first_admin"] = "Creaza un utilizator configurat ca administrator, apoi te poti loga si crea alti utilizatori";
@@ -449,7 +449,7 @@ $vocab["deletefollowing"]    = "Urmatoarele rezervari vor fi sterse";
 $vocab["sure"]               = "Esti sigur?";
 $vocab["YES"]                = "DA";
 $vocab["NO"]                 = "NU";
-$vocab["delarea"]            = "Trebuie sa stergi toate salile din aceasta zona ca sa o poti sterge<p>";
+$vocab["delarea"]            = "Trebuie sa stergi toate salile din aceasta zona ca sa o poti sterge.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Despre MRBS";
@@ -528,6 +528,3 @@ $vocab["fatal_error"]        = "Whoops!  Din nefericire MRBS a intampinat o eroa
 $vocab["fatal_db_error"]     = "Eroare fatala: din nefericire baza de date nu este disponibila momentan.";
 $vocab["fatal_no_tables"]    = "Eroare fatala: tabelele MRBS nu exista sau nu pot fi accesate";
 $vocab["back"]               = "Inapoi";
-
-// Days
-$vocab["Monday"] = "Luni";

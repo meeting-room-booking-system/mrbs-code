@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "ไปยังเดือนก่อนหน
 $vocab["monthafter"]         = "ไปยังเดือนถัดไป";
 $vocab["gotothismonth"]      = "ไปยังเดือนนี้";
 $vocab["no_rooms_for_area"]  = "ไม่มีห้องที่กำหนดให้พื้นที่นี้";
+$vocab["ok"]                 = "ตกลง";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "มุมมองรายวัน";
@@ -189,8 +190,6 @@ $vocab["new_value"]               = "ใหม่";
 $vocab["old_value"]               = "อายุ";
 $vocab["reason"]                  = "เหตุผล";
 $vocab["info_requested"]          = "ร้องขอข้อมูล";
-$vocab["min_time_before"]         = "ช่วงเวลาขั้นต่ำในขณะนี้และระหว่างการเริ่มต้นของการจองเป็น";
-$vocab["max_time_before"]         = "ช่วงเวลาสูงสุดในขณะนี้และระหว่างการเริ่มต้นของการจองเป็น";
 $vocab["max_booking_duration"]    = "ช่วงเวลาสูงสุดของการจองคือ {duration}";
 
 // Used in pending.php
@@ -247,7 +246,6 @@ $vocab["action"]             = "ดำเนินการ";
 $vocab["user"]               = "ผู้ใช้งาน";
 $vocab["administrator"]      = "ผู้ดูแลระบบ";
 $vocab["unknown"]            = "ไม่รู้จัก";
-$vocab["ok"]                 = "ตกลง";
 $vocab["show_my_entries"]    = "คลิกเพื่อแสดงรายการที่จะเกิดขึ้นทั้งหมดของฉัน";
 $vocab["no_users_initial"]   = "ไม่มีผู้ใช้ในระบบฐานข้อมูล, สร้างผู้ใช้เบื้องต้น ";
 $vocab["no_users_create_first_admin"] = "สร้างการกำหนดค่าของผู้ใช้เป็นผู้ดูแลระบบแล้วคุณสามารถล๊อคอินและสร้างผู้ใช้มากขึ้น.";
@@ -384,7 +382,7 @@ $vocab["deletefollowing"]    = "จะลบการจองนี้ดัง
 $vocab["sure"]               = "คุณแน่ใจหรือไม่?";
 $vocab["YES"]                = "ใช่";
 $vocab["NO"]                 = "ไม่";
-$vocab["delarea"]            = "คุณต้องลบห้องทุกห้องในพื้นที่นี้ก่อนที่คุณจะสามารถลบออกได้ <p>";
+$vocab["delarea"]            = "คุณต้องลบห้องทุกห้องในพื้นที่นี้ก่อนที่คุณจะสามารถลบออกได้";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "เกี่ยวกับระบบจองห้อง";

@@ -38,6 +38,7 @@ $vocab["monthbefore"]        = "Μετάβαση στον προηγούμενο
 $vocab["monthafter"]         = "Μετάβαση στον επόμενο μήνα";
 $vocab["gotothismonth"]      = "Μετάβαση στον τρέχοντα μήνα";
 $vocab["no_rooms_for_area"]  = "Δεν έχουν οριστεί αίθουσες για αυτή την περιοχή";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Προβολή ανά ημέρα";
@@ -144,7 +145,6 @@ $vocab["action"]             = "Action";
 $vocab["user"]               = "User";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Unknown";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Click to display all my upcoming entries";
 
 // Used in search.php
@@ -212,7 +212,7 @@ $vocab["deletefollowing"]    = "Η ενέργεια αυτή θα διαγράψ
 $vocab["sure"]               = "Είστε σίγουροι;";
 $vocab["YES"]                = "ΝΑΙ";
 $vocab["NO"]                 = "ΟΧΙ";
-$vocab["delarea"]            = "Πρέπει να διαγράψετε όλες τις αίθουσες σε αυτή τη περιοχή για να μπορέσετε να την διαγράψετε<p>";
+$vocab["delarea"]            = "Πρέπει να διαγράψετε όλες τις αίθουσες σε αυτή τη περιοχή για να μπορέσετε να την διαγράψετε.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "Σχετικά με το MRBS";

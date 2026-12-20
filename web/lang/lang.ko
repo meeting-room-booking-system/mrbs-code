@@ -39,6 +39,7 @@ $vocab["monthbefore"]        = "저번 달로";
 $vocab["monthafter"]         = "다음 달로";
 $vocab["gotothismonth"]      = "이번 달로";
 $vocab["no_rooms_for_area"]  = "등록된 회의실이 없습니다.";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "일 단위";
@@ -143,7 +144,6 @@ $vocab["action"]             = "동작";
 $vocab["user"]               = "사용자";
 $vocab["administrator"]      = "관리자";
 $vocab["unknown"]            = "Unknown";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Click to display all my upcoming entries";
 
 // Used in search.php
@@ -170,7 +170,6 @@ $vocab["match_type"]         = "회의 타입";
 $vocab["ctrl_click_type"]    = "2개 이상을 선택할 경우는 Control-Click을 사용하세요.";
 $vocab["match_entry"]        = "검색할 설명";
 $vocab["match_descr"]        = "검색할 상세 정보";
-$vocab["report_and_summary"] = "보고서 및 요약정보";
 $vocab["summarize_by"]       = "다음에 의해 요약됨";
 $vocab["sum_by_descrip"]     = "간략 설명";
 $vocab["sum_by_creator"]     = "작성자";
@@ -212,7 +211,7 @@ $vocab["deletefollowing"]    = "다음의 예약들이 삭제됩니다.";
 $vocab["sure"]               = "삭제하시겠습니까?";
 $vocab["YES"]                = "예";
 $vocab["NO"]                 = "아니오";
-$vocab["delarea"]            = "지우기 전에 이 지역안에 있는 모든 회의실을 지워야 합니다.<p>";
+$vocab["delarea"]            = "지우기 전에 이 지역안에 있는 모든 회의실을 지워야 합니다.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "About MRBS";

@@ -52,11 +52,12 @@ $vocab["create_new_booking"] = "Maak een nieuwe boeking";
 $vocab["select_area"]        = "Selecteer gebouw";
 $vocab["select_room"]        = "Selecteer ruimte";
 $vocab["all"]                = "<alle ruimtes>";
-$vocab["registration_level_limited"]              = ' [%1$d/%2$d]';
-$vocab["registration_level_limited_with_names"]   = ' [%1$d/%2$d: %3$s]';
-$vocab["registration_level_unlimited"]            = ' [%1$d]';
-$vocab["registration_level_unlimited_with_names"] = ' [%1$d: %2$s]';
+$vocab["registration_level_limited"]              = " [{registered}/{limit}]";
+$vocab["registration_level_limited_with_names"]   = " [{registered}/{limit}: {names}]";
+$vocab["registration_level_unlimited"]            = " [{registered}]";
+$vocab["registration_level_unlimited_with_names"] = " [{registered}: {names}]";
 $vocab["exit_kiosk_mode_confirm"]    = "Kiosk-modus afsluiten?";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Bekijk dag";
@@ -263,13 +264,13 @@ $vocab["cannot_change_approved_bookings"] = "Boekingen die zijn goedgekeurd kunn
 $vocab["no_simultaneous_bookings"]        = "Je kunt geen boekingen doen voor twee verschillende ruimtes op dezelfde tijd";
 $vocab["no_bookings_on_holidays"] = "Je hebt geprobeerd om een boeking te doen in een vakantie (%s)";
 $vocab["no_bookings_on_weekends"] = "Je hebt geprobeerd om een boeking te doen op een weekenddag (%s)";
-$vocab["type_not_allowed"]        = 'Boekingen van soort %1$s zijn niet toegestaan in %2$s';
-$vocab["min_create_time_before"]  = 'Je kunt geen boeking maken die start binnen %1$d %2$s';
-$vocab["max_create_time_before"]  = 'Je kunt geen boeking maken die eindigt later dan %1$d %2$s';
-$vocab["max_create_time_before_start"]  = 'Je kunt geen boeking maken die start later dan %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Je kunt geen boeking bewerken of verwijderen die start binnen  %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Je kunt geen boeking bewerken of verwijderen die eindigt later dan %1$d %2$s';
-$vocab["max_delete_time_before_start"]  = 'Je kunt geen boeking bewerken of verwijderen die start later dan %1$d %2$s';
+$vocab["type_not_allowed"]        = "Boekingen van soort {type} zijn niet toegestaan in {room}";
+$vocab["min_create_time_before"]  = "Je kunt geen boeking maken die start binnen {duration}";
+$vocab["max_create_time_before"]  = "Je kunt geen boeking maken die eindigt later dan {duration}";
+$vocab["max_create_time_before_start"]  = "Je kunt geen boeking maken die start later dan {duration}";
+$vocab["min_delete_time_before"]  = "Je kunt geen boeking bewerken of verwijderen die start binnen {duration}";
+$vocab["max_delete_time_before"]  = "Je kunt geen boeking bewerken of verwijderen die eindigt later dan {duration}";
+$vocab["max_delete_time_before_start"]  = "Je kunt geen boeking bewerken of verwijderen die start later dan {duration}";
 $vocab["earliest_booking_date"]   = "De vroegste boekingdatum is %s";
 $vocab["latest_booking_date"]     = "De laatste boekingsdatum is %s";
 $vocab["max_booking_duration"]    = "De maximale duur van de boeking is {duration}";
@@ -283,16 +284,16 @@ $vocab["max_per_week_area"]       = "Het maximale aantal boekingen per week per 
 $vocab["max_per_month_area"]      = "Het maximale aantal boekingen per maand per gebruiker in dit gebouw is";
 $vocab["max_per_year_area"]       = "Het maximale aantal boekingen per jaar per gebruiker in dit gebouw is";
 $vocab["max_per_future_area"]     = "Het maximale aantal openstaande boekingen per gebruiker in dit gebouw is";
-$vocab["max_secs_per_day_global"]     = 'De maximale totale lengte van boekingen per dag per gebruiker in het hele systeem is %1$s %2$s';  // eg 2 hours
-$vocab["max_secs_per_week_global"]    = 'De maximale totale lengte van boekingen per week per gebruiker in het hele systeem is %1$s %2$s';
-$vocab["max_secs_per_month_global"]   = 'De maximale totale lengte van boekingen per maand per gebruiker in het hele systeem is %1$s %2$s';
-$vocab["max_secs_per_year_global"]    = 'De maximale totale lengte van boekingen per jaar per gebruiker in het hele systeem is %1$s %2$s';
-$vocab["max_secs_per_future_global"]  = 'De maximale totale lengte van openstaande boekingen per gebruiker in het hele systeem is %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'De maximale totale lengte van boekingen per dag per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'De maximale totale lengte van boekingen per week per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'De maximale totale lengte van boekingen per maand per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'De maximale totale lengte van boekingen per jaar per gebruiker in dit gebouw is %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'De maximale totale lengte van openstaande boekingen per gebruiker in dit gebouw is %1$s %2$s';
+$vocab["max_secs_per_day_global"]     = "De maximale totale lengte van boekingen per dag per gebruiker in het hele systeem is {duration}";
+$vocab["max_secs_per_week_global"]    = "De maximale totale lengte van boekingen per week per gebruiker in het hele systeem is {duration}";
+$vocab["max_secs_per_month_global"]   = "De maximale totale lengte van boekingen per maand per gebruiker in het hele systeem is {duration}";
+$vocab["max_secs_per_year_global"]    = "De maximale totale lengte van boekingen per jaar per gebruiker in het hele systeem is {duration}";
+$vocab["max_secs_per_future_global"]  = "De maximale totale lengte van openstaande boekingen per gebruiker in het hele systeem is {duration}";
+$vocab["max_secs_per_day_area"]       = "De maximale totale lengte van boekingen per dag per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_week_area"]      = "De maximale totale lengte van boekingen per week per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_month_area"]     = "De maximale totale lengte van boekingen per maand per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_year_area"]      = "De maximale totale lengte van boekingen per jaar per gebruiker in dit gebouw is {duration}";
+$vocab["max_secs_per_future_area"]    = "De maximale totale lengte van openstaande boekingen per gebruiker in dit gebouw is {duration}";
 $vocab["skip_and_book"]           = "Overslaan en boeken";
 $vocab["skip_and_book_note"]      = "Doorgaan met de boeking en sla de conflicterende boekingen over";
 
@@ -328,9 +329,9 @@ $vocab["lost_password"]             = "Wachtwoord vergeten?";
 $vocab["get_new_password"]          = "Nieuw wachtwoord aanvragen";
 $vocab["password_reset"]            = "Wachtwoordreset";
 $vocab["password_reset_subject"]    = "Wachtwoordreset verzoek";
-$vocab["password_reset_body"]       = 'Iemand heeft een wachtwoordresetverzoek gedaan voor %3$s. ' .
-                            'Als u dit niet was, kunt u deze e-mail negeren. Anders moet u de onderstaande link ' .
-                            'volgen om uw wachtwoord opnieuw in te stellen. De link verloopt over %1$d %2$s.';
+$vocab["password_reset_body"]       = "Iemand heeft een wachtwoordresetverzoek gedaan voor {name}. " .
+                            "Als u dit niet was, kunt u deze e-mail negeren. Anders moet u de onderstaande link " .
+                            "volgen om uw wachtwoord opnieuw in te stellen. De link verloopt over {duration}.";
 $vocab["enter_username"]            = "Voer uw gebruikersnaam hierin.";
 $vocab["enter_username_or_email"]   = "Voer uw gebruikersnaam of e-mailadres hierin.";
 $vocab["will_be_sent_instructions"] = "Er wordt een e-mailbericht gestuurd met instructies hoe je jouw wachtwoord reset. " .
@@ -385,7 +386,6 @@ $vocab["action"]             = "Handelingen";
 $vocab["user"]               = "Gebruiker";
 $vocab["administrator"]      = "Beheerder";
 $vocab["unknown"]            = "Onbekend";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Klikken om al mijn aankomende boekingen te tonen.";
 $vocab["no_users_initial"]   = "Welkom bij het MRBS!";
 $vocab["no_users_create_first_admin"] = "Voordat je iets anders kunt doen is het nodig om een beheerder aan te maken. Vervolgens log je in als die gebruiker en maak je meer gebruikers en defineer je gebouwen en ruimtes.";
@@ -570,7 +570,7 @@ $vocab["and_n_more"]         = "en %s meer";  // %s rather than %d because n is 
 $vocab["sure"]               = "Weet U het zeker?";
 $vocab["YES"]                = "JA";
 $vocab["NO"]                 = "NEE";
-$vocab["delarea"]            = "U moet alle ruimtes in dit gebouw verwijderen voordat U het kunt verwijderen<p>";
+$vocab["delarea"]            = "U moet alle ruimtes in dit gebouw verwijderen voordat U het kunt verwijderen.";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Over MRBS";

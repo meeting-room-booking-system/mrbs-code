@@ -103,6 +103,9 @@ $zoneinfo_expiry = 60*60*24*7;    // 7 days
 /*******************
  * Database settings
  ******************/
+// SECURITY NOTE: as an added precaution it is recommended to keep the database
+// details in a separate file outside the web root and then include it in this file.
+
 // Which database system: "pgsql"=PostgreSQL, "mysql"=MySQL
 // ("mysqli" is also supported for historical reasons and is mapped to "mysql")
 $dbsys = "mysql";

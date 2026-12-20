@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Měsíc dozadu";
 $vocab["monthafter"]         = "Měsic dopředu";
 $vocab["gotothismonth"]      = "Tento měsíc";
 $vocab["no_rooms_for_area"]  = "Pro tuto místnost/zdroj není definována žádná oblast!";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Dny";
@@ -204,8 +205,6 @@ $vocab["new_value"]           = "Nový";
 $vocab["old_value"]           = "Starý";
 $vocab["reason"]              = "Důvod";
 $vocab["info_requested"]      = "Požadavek na uvedení více informací";
-$vocab["min_time_before"]     = "Nejmenší interval mezi aktuálním časem a začátkem rezervace je";
-$vocab["max_time_before"]     = "Největší interval mezi aktuálním časem a začátkem rezervace je";
 $vocab["latest_booking_date"]     = "Poslední datum rezervace je %s";
 $vocab["max_booking_duration"]    = "Maximální doba trvání rezervace je {duration}";
 $vocab["max_per_day_global"]      = "Maximální počet rezervací na den na jednoho uživatele v celém systému je";
@@ -273,7 +272,6 @@ $vocab["action"]             = "Akce";
 $vocab["user"]               = "Uživatel";
 $vocab["administrator"]      = "Administrátor";
 $vocab["unknown"]            = "Neznámý";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Klikněte zde pro zobrazení všech nadcházejících záznamů";
 $vocab["no_users_initial"]   = "V databázi nejsou žádní uživatelé, povolte vytvoření prvního uživatele";
 $vocab["no_users_create_first_admin"] = "Vytvořte uživatele pro administrátora, pak se můžete přihlásit a vytvářet nové uživatele.";
@@ -433,7 +431,7 @@ $vocab["deletefollowing"]    = "Budou smazány následující rezervace";
 $vocab["sure"]               = "Jste si jistí?";
 $vocab["YES"]                = "ANO";
 $vocab["NO"]                 = "NE";
-$vocab["delarea"]            = "Musíte smazat všechny místnosti v této oblasti před smazáním<p>";
+$vocab["delarea"]            = "Musíte smazat všechny místnosti v této oblasti před smazáním.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "O rezervačním systému";

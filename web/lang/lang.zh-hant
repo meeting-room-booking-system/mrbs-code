@@ -38,6 +38,7 @@ $vocab["monthbefore"]        = "上一月";
 $vocab["monthafter"]         = "下一月";
 $vocab["gotothismonth"]      = "這個月";
 $vocab["no_rooms_for_area"]  = "這個種類沒有定義會議室/設備";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "查看日期 ";
@@ -142,7 +143,6 @@ $vocab["action"]             = "動作";
 $vocab["user"]               = "使用者";
 $vocab["administrator"]      = "管理者";
 $vocab["unknown"]            = "未知的";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "顯示全部我的預約";
 
 // Used in search.php
@@ -210,7 +210,7 @@ $vocab["deletefollowing"]    = "這個動作會刪除相關的預約紀錄";
 $vocab["sure"]               = "確定嗎?";
 $vocab["YES"]                = "YES";
 $vocab["NO"]                 = "NO";
-$vocab["delarea"]            = "你必須先刪除所屬的會議室<p>";
+$vocab["delarea"]            = "你必須先刪除所屬的會議室";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "關於MRBS";

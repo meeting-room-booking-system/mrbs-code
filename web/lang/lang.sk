@@ -41,6 +41,7 @@ $vocab["monthbefore"]        = "Mesiac dozadu";
 $vocab["monthafter"]         = "Mesiac dopredu";
 $vocab["gotothismonth"]      = "Tento mesiac";
 $vocab["no_rooms_for_area"]  = "Pre tento zdroj nie je definovaná žiadna oblasť!";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Dni";
@@ -205,8 +206,6 @@ $vocab["new_value"]           = "Nový";
 $vocab["old_value"]           = "Starý";
 $vocab["reason"]              = "Dôvod";
 $vocab["info_requested"]      = "Požiadavka na uvedenie viac informácií";
-$vocab["min_time_before"]     = "Najmenší interval medzi aktuálnym časom a začiatkom rezervácie je";
-$vocab["max_time_before"]     = "Najväčší interval medzi aktuálnym časom a začiatkom rezervácie je";
 $vocab["latest_booking_date"]     = "Posledný dátum rezervácie je %s";
 $vocab["max_booking_duration"]    = "Maximálna doba trvania rezervácie je {duration}";
 $vocab["max_per_day_global"]      = "Maximálny počet rezervácií na deň na jedného uživateľa v celom systéme je";
@@ -274,7 +273,6 @@ $vocab["action"]             = "Akcia";
 $vocab["user"]               = "Užívateľ";
 $vocab["administrator"]      = "Administrátor";
 $vocab["unknown"]            = "Neznámy";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Kliknite sem pre zobrazenie všetkých ďalších záznamov";
 $vocab["no_users_initial"]   = "V databáze nie sú žiadni užívatelia, povoľte vytvorenie prvného užívateľa";
 $vocab["no_users_create_first_admin"] = "Vytvorte užívateľa pre administrátora, potom sa môžete prihlásiť a vytvárať nových užívateľov.";
@@ -434,7 +432,7 @@ $vocab["deletefollowing"]    = "Budú zmazané nasledujúce rezervácie";
 $vocab["sure"]               = "Ste si istí?";
 $vocab["YES"]                = "ÁNO";
 $vocab["NO"]                 = "NIE";
-$vocab["delarea"]            = "Musíte zmazať všetky zdroje v tejto oblasti pred zmazaním<p>";
+$vocab["delarea"]            = "Musíte zmazať všetky zdroje v tejto oblasti pred zmazaním.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "O rezervačnom systéme";

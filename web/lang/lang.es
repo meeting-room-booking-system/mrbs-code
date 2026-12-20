@@ -55,10 +55,10 @@ $vocab["create_new_booking"] = "Crear nueva reserva";
 $vocab["select_area"]        = "Elegir área";
 $vocab["select_room"]        = "Elegir sala";
 $vocab["all"]                = "<Todas>";
-$vocab["registration_level_limited"]              = ' [%1$d/%2$d]';
-$vocab["registration_level_limited_with_names"]   = ' [%1$d/%2$d: %3$s]';
-$vocab["registration_level_unlimited"]            = ' [%1$d]';
-$vocab["registration_level_unlimited_with_names"] = ' [%1$d: %2$s]';
+$vocab["registration_level_limited"]              = " [{registered}/{limit}]";
+$vocab["registration_level_limited_with_names"]   = " [{registered}/{limit}: {names}]";
+$vocab["registration_level_unlimited"]            = " [{registered}]";
+$vocab["registration_level_unlimited_with_names"] = " [{registered}: {names}]";
 $vocab["exit_kiosk_mode_confirm"] = "¿Salir del modo quiosco?";
 $vocab["close"]              = "Cerrar";
 $vocab["ok"]                 = "Aceptar";
@@ -271,15 +271,18 @@ $vocab["old_value"]                  = "Antiguo";
 $vocab["reason"]                     = "Motivo";
 $vocab["info_requested"]             = "Información requerida";
 $vocab["cannot_change_approved_bookings"] = "Las reservas aprobadas no pueden ser cambiadas ni eliminadas";
-$vocab["no_simultaneous_bookings"]        = "No puede tener reservas para más de %s sala(s) al mismo tiempo";
-$vocab["type_not_allowed"]        = 'Las reservas de tipo %1$s no se permiten en %2$s';
-$vocab["type_not_allowed_day"]    = 'Las reservas de tipo %1$s no están permitidas los %2$s';
-$vocab["min_create_time_before"]     = 'El intervalo mínimo desde ahora hasta el comienzo de la reserva es de %1$d %2$s';
-$vocab["max_create_time_before"]     = 'El intervalo máximo desde ahora hasta el comienzo de la reserva es de %1$d %2$s';
-$vocab["max_create_time_before_start"]  = 'No puede crear una reserva que comience dentro de más de %1$d %2$s';
-$vocab["min_delete_time_before"]     = 'No se puede modificar o eliminar una reserva que comienza en menos de %1$d %2$s';
-$vocab["max_delete_time_before"]     = 'No se puede modificar o eliminar una reserva que termina en menos de %1$d %2$s';
-$vocab["max_delete_time_before_start"] = 'No se puede modificar o eliminar una reserva que comienza en más de %1$d %2$s';
+$vocab["no_simultaneous_bookings"]        = "No puede tener reservas para más de " .
+  "{max, plural, =1 {una sala} =2 {dos salas} other {# salas}} al mismo tiempo";
+$vocab["type_not_allowed"]        = "Las reservas de tipo {type} no se permiten en {room}";
+$vocab["type_not_allowed_day"]    = "Las reservas de tipo {type} no están permitidas los {day}";
+$vocab["min_create_time_before"]  = "El intervalo mínimo desde ahora hasta el comienzo de la reserva es de {duration}";
+$vocab["max_create_time_before"]     = "El intervalo máximo desde ahora hasta el comienzo de la reserva es de {duration}";
+$vocab["max_create_time_before_type"] = "No puedes crear una reserva de tipo {type} que termine dentro de más de {duration}";
+$vocab["max_create_time_before_start"]  = "No puede crear una reserva que comience dentro de más de {duration}";
+$vocab["max_create_time_before_start_type"] = "No puedes crear una reserva de tipo {type} que comience dentro de más de {duration}";
+$vocab["min_delete_time_before"]     = "No se puede modificar o eliminar una reserva que comienza en menos de {duration}";
+$vocab["max_delete_time_before"]     = "No se puede modificar o eliminar una reserva que termina en menos de {duration}";
+$vocab["max_delete_time_before_start"] = "No se puede modificar o eliminar una reserva que comienza en más de {duration}";
 $vocab["earliest_booking_date"]      = "La fecha más cercana para reservar es %s";
 $vocab["latest_booking_date"]        = "La fecha más tardía para reservar es %s";
 $vocab["max_booking_duration"]       = "La duración máxima de una reserva es {duration}";
@@ -294,16 +297,16 @@ $vocab["max_per_week_area"]          = "El número máximo de reservas por seman
 $vocab["max_per_month_area"]         = "El número máximo de reservas por mes y por usuario en esta área es";
 $vocab["max_per_year_area"]          = "El número máximo de reservas por año y por usuario en esta área es";
 $vocab["max_per_future_area"]     	 = "El número máximo de reservas pendientes por usuario en esta área es";
-$vocab["max_secs_per_day_global"]     = 'La máxima duración de las reservas por día y usuario en el sistema de reservas es %1$s %2$s';  // eg 2 hours
-$vocab["max_secs_per_week_global"]    = 'La máxima duración de las reservas por semana y usuario en el sistema de reservas es %1$s %2$s';
-$vocab["max_secs_per_month_global"]   = 'La máxima duración de las reservas por mes y usuario en el sistema de reservas es %1$s %2$s';
-$vocab["max_secs_per_year_global"]    = 'La máxima duración de las reservas por año y usuario en el sistema de reservas es %1$s %2$s';
-$vocab["max_secs_per_future_global"]  = 'La máxima duración de reservas pendientes por usuario en el sistema de reservas es %1$s %2$s';
-$vocab["max_secs_per_day_area"]       = 'La máxima duración de las reservas por día y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_week_area"]      = 'La máxima duración de las reservas por semana y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_month_area"]     = 'La máxima duración de las reservas por mes y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_year_area"]      = 'La máxima duración de las reservas por año y usuario en esta área es %1$s %2$s';
-$vocab["max_secs_per_future_area"]    = 'La máxima duración de reservas pendientes por usuario en esta área es %1$s %2$s';
+$vocab["max_secs_per_day_global"]     = "La máxima duración de las reservas por día y usuario en el sistema de reservas es {duration}";
+$vocab["max_secs_per_week_global"]    = "La máxima duración de las reservas por semana y usuario en el sistema de reservas es {duration}";
+$vocab["max_secs_per_month_global"]   = "La máxima duración de las reservas por mes y usuario en el sistema de reservas es {duration}";
+$vocab["max_secs_per_year_global"]    = "La máxima duración de las reservas por año y usuario en el sistema de reservas es {duration}";
+$vocab["max_secs_per_future_global"]  = "La máxima duración de reservas pendientes por usuario en el sistema de reservas es {duration}";
+$vocab["max_secs_per_day_area"]       = "La máxima duración de las reservas por día y usuario en esta área es {duration}";
+$vocab["max_secs_per_week_area"]      = "La máxima duración de las reservas por semana y usuario en esta área es {duration}";
+$vocab["max_secs_per_month_area"]     = "La máxima duración de las reservas por mes y usuario en esta área es {duration}";
+$vocab["max_secs_per_year_area"]      = "La máxima duración de las reservas por año y usuario en esta área es {duration}";
+$vocab["max_secs_per_future_area"]    = "La máxima duración de reservas pendientes por usuario en esta área es {duration}";
 $vocab["skip_and_book"]              = "Ignorar y reservar";
 $vocab["skip_and_book_note"]         = "Adelante con la reserva, ignorando las entradas en conflicto";
 // Used in pending.php
@@ -328,10 +331,10 @@ $vocab["lost_password"]             = "¿Has olvidado la contraseña?";
 $vocab["get_new_password"]          = "Obtener nueva contraseña";
 $vocab["password_reset"]            = "Resetear contraseña";
 $vocab["password_reset_subject"]    = "Solicitud de restablecimiento de contraseña";
-$vocab["password_reset_body"]       = 'Alguien ha generado una solicitud de restablecimiento de contraseña para %3$s. ' .
-                                      'Si no has sido tú, puedes ignorar este correo electrónico. Si has sido tú, ' .
-                                      'haz clic en el enlace de abajo para restablecer tu contraseña. ' .
-                                      'El enlace caducará en %1$d %2$s.';
+$vocab["password_reset_body"]       = "Alguien ha generado una solicitud de restablecimiento de contraseña para {name}. " .
+                                      "Si no has sido tú, puedes ignorar este correo electrónico. Si has sido tú, " .
+                                      "haz clic en el enlace de abajo para restablecer tu contraseña. " .
+                                      "El enlace caducará en {duration}.";
 $vocab["enter_username"]            = "Por favor escribe tu nombre de usuario.";
 $vocab["enter_username_or_email"]   = "Por favor escribe tu nombre de usuario o correo electrónico.";
 $vocab["will_be_sent_instructions"] = "Te enviaremos un correo con instrucciones sobre cómo cambiar tu contraseña.";
@@ -601,7 +604,7 @@ $vocab["and_n_more"]              = "y %s más";  // %s rather than %d because n
 $vocab["sure"]                    = "¿Está seguro?";
 $vocab["YES"]                     = "SÍ";
 $vocab["NO"]                      = "NO";
-$vocab["delarea"]                 = "Debe eliminar todas las salas antes de eliminar esta área<p>";
+$vocab["delarea"]                 = "Debe eliminar todas las salas antes de eliminar esta área.";
 
 // Used in help.php
 $vocab["about_mrbs"]              = "Acerca de MRBS";
@@ -707,8 +710,6 @@ $vocab["back"]               = "Atrás";
 // Added to keep the Spanish translation in sync with lang.en
 $vocab["multiroom_not_allowed"]    = "No tienes permiso para realizar una reserva para varias salas.";
 $vocab["confirmdel_series"]        = "¿Seguro que quieres eliminar esta serie?";
-$vocab["max_create_time_before_type"] = 'No puedes crear una reserva de tipo %3$s que termine dentro de más de %1$d %2$s';
-$vocab["max_create_time_before_start_type"] = 'No puedes crear una reserva de tipo %3$s que comience dentro de más de %1$d %2$s';
 $vocab["booking_opens_at"]         = "Las reservas se abren a las %s cada día";
 $vocab["enter"]                    = "Entrar";
 $vocab["exit"]                     = "Salir";

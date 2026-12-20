@@ -44,6 +44,7 @@ $vocab["monthbefore"]        = "Przejdź do Poprzedniego Miesiąca";
 $vocab["monthafter"]         = "Przejdż do Następnego Miesiąca";
 $vocab["gotothismonth"]      = "Przejdź do Bieżącegoo Miesiąca";
 $vocab["no_rooms_for_area"]  = "Brak zdefiniowanych pokoi dla tej strefy";
+$vocab["ok"]                 = "OK";
 
 // Uzyte w trailer.inc
 $vocab["viewday"]            = "Zobacz Dzień";
@@ -189,10 +190,10 @@ $vocab["new_value"]               = "Nowy";
 $vocab["old_value"]               = "Stary";
 $vocab["reason"]                  = "Powód";
 $vocab["info_requested"]          = "Informacje o";
-$vocab["min_create_time_before"]  = 'Nie można utworzyć rezerwacji, która rozpoczyna się w czasie krótszym niż %1$d %2$s';
-$vocab["max_create_time_before"]  = 'Nie można utworzyć rezerwacji, która kończy się w czasie krótszym niż %1$d %2$s';
-$vocab["min_delete_time_before"]  = 'Nie można edytować lub usunąć rezerwacji, która rozpoczyna się w czasie krótszym niż %1$d %2$s';
-$vocab["max_delete_time_before"]  = 'Nie można edytować lub usunąć rezerwacji, która kończy się w czasie krótszym niż %1$d %2$s';
+$vocab["min_create_time_before"]  = "Nie można utworzyć rezerwacji, która rozpoczyna się w czasie krótszym niż {duration}";
+$vocab["max_create_time_before"]  = "Nie można utworzyć rezerwacji, która kończy się w czasie krótszym niż {duration}";
+$vocab["min_delete_time_before"]  = "Nie można edytować lub usunąć rezerwacji, która rozpoczyna się w czasie krótszym niż {duration}";
+$vocab["max_delete_time_before"]  = "Nie można edytować lub usunąć rezerwacji, która kończy się w czasie krótszym niż {duration}";
 $vocab["earliest_booking_date"]   = "Najwcześniejszy termin rezerwacji to %s";
 $vocab["latest_booking_date"]     = "Najpóźniejszy termin rezerwacji to %s";
 $vocab["max_booking_duration"]    = "Maksymalny czas trwania pobytu to {duration}";
@@ -261,7 +262,6 @@ $vocab["action"]             = "Akcja";
 $vocab["user"]               = "Użytkownik";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Nieznany";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Wyświetl moje wszystkie nadchodzące wpisy";
 $vocab["no_users_initial"]   = "Brak użytkownika w bazie, możliwe utworzenie początkowego użytkownika";
 $vocab["no_users_create_first_admin"] = "Utwórz użytkownika z uprawnieniami administratora. Potem logując się na niego, utworzysz pozostałych użytkowników.";
@@ -424,7 +424,7 @@ $vocab["deletefollowing"]    = "To skasuje aktualne rezerwacje";
 $vocab["sure"]               = "Czy aby na pewno?";
 $vocab["YES"]                = "TAK";
 $vocab["NO"]                 = "NIE";
-$vocab["delarea"]            = "Musisz usunąc wszystkie pokoje w tej strefie przed usunięciem jej<p>";
+$vocab["delarea"]            = "Musisz usunąc wszystkie pokoje w tej strefie przed usunięciem jej.";
 
 // Uzyte w help.php
 $vocab["about_mrbs"]         = "Informacje o MRBS";

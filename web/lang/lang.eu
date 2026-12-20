@@ -38,6 +38,7 @@ $vocab["monthbefore"]        = "Aurreko hilabetera joan";
 $vocab["monthafter"]         = "Hurrengo hilabetera joan";
 $vocab["gotothismonth"]      = "Hilabete honetara joan";
 $vocab["no_rooms_for_area"]  = "Baliabide honetarako elementurik ez da zehaztu";
+$vocab["ok"]                 = "Ongi";
 
 // Used in trailer.php
 $vocab["viewday"]            = "Eguna ikusi";
@@ -142,7 +143,6 @@ $vocab["action"]             = "Ekintza";
 $vocab["user"]               = "Erabiltzailea";
 $vocab["administrator"]      = "Kudeatzailea";
 $vocab["unknown"]            = "Ezezaguna";
-$vocab["ok"]                 = "Ongi";
 $vocab["show_my_entries"]    = "Nire sarrerak erakusteko klik egin";
 
 // Used in search.php
@@ -210,7 +210,7 @@ $vocab["deletefollowing"]    = "Ekintza honek hurrengo agenda(k) ezabatuko d(it)
 $vocab["sure"]               = "Ziur al zaude?";
 $vocab["YES"]                = "BAI";
 $vocab["NO"]                 = "EZ";
-$vocab["delarea"]            = "Hau ezabatu aurretik baliabide honetako gela guztiak ezabatu behar dituzu<p>";
+$vocab["delarea"]            = "Hau ezabatu aurretik baliabide honetako gela guztiak ezabatu behar dituzu.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "MRBSri buruz";

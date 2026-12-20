@@ -40,6 +40,7 @@ $vocab["monthbefore"]        = "Idi na mesec pre";
 $vocab["monthafter"]         = "Idi na mesec posle";
 $vocab["gotothismonth"]      = "Idi na ovaj mesec";
 $vocab["no_rooms_for_area"]  = "Nema definisanih prostorija za ovu oblast";
+$vocab["ok"]                 = "OK";
 
 // Used in trailer.inc
 $vocab["viewday"]            = "Prikaži dan";
@@ -103,12 +104,8 @@ $vocab["rep_type_1"]         = "Dnevno";
 $vocab["rep_type_2"]         = "Nedeljno";
 $vocab["rep_type_3"]         = "Mesečno";
 $vocab["rep_type_4"]         = "Godišnje";
-$vocab["rep_type_5"]         = "Mesečno, odgovarajući dan";
-$vocab["rep_type_6"]         = "n-Nedeljno";
 $vocab["rep_end_date"]       = "Datum prestanka ponavljanja";
 $vocab["rep_rep_day"]        = "Dani ponavljanja";
-$vocab["rep_for_weekly"]     = "(za nedeljno ili n-nedeljno)";
-$vocab["rep_for_nweekly"]    = "(za n-nedeljno)";
 $vocab["skip_conflicts"]     = "Preskoči konflikte koji su prošli";
 $vocab["ctrl_click"]         = "Pritisnite Ctrl da biste označili više prostorija";
 $vocab["entryid"]            = "ID Unosa";
@@ -193,8 +190,6 @@ $vocab["new_value"]               = "Novo";
 $vocab["old_value"]               = "Staro";
 $vocab["reason"]                  = "azlog";
 $vocab["info_requested"]          = "Information requested";
-$vocab["min_time_before"]         = "The minimum interval between now and the start of a booking is";
-$vocab["max_time_before"]         = "The maximum interval between now and the end of a booking is";
 $vocab["latest_booking_date"]     = "The latest booking date is %s";
 $vocab["max_booking_duration"]    = "The maximum duration of a booking is {duration}";
 $vocab["max_per_day_global"]      = "The maximum number of bookings per day per user across the whole system is";
@@ -261,7 +256,6 @@ $vocab["action"]             = "Akcija";
 $vocab["user"]               = "Korisnik";
 $vocab["administrator"]      = "Administrator";
 $vocab["unknown"]            = "Nepoznato";
-$vocab["ok"]                 = "OK";
 $vocab["show_my_entries"]    = "Click to display all my upcoming entries";
 $vocab["no_users_initial"]   = "No users in database, allowing initial user creation";
 $vocab["no_users_create_first_admin"] = "Create a user configured as an administrator and then you can log in and create more users.";
@@ -420,7 +414,7 @@ $vocab["deletefollowing"]    = "This will delete the following bookings";
 $vocab["sure"]               = "Are you sure?";
 $vocab["YES"]                = "YES";
 $vocab["NO"]                 = "NO";
-$vocab["delarea"]            = "You must delete all rooms in this area before you can delete it<p>";
+$vocab["delarea"]            = "You must delete all rooms in this area before you can delete it.";
 
 // Used in help.php
 $vocab["about_mrbs"]         = "About MRBS";
@@ -466,7 +460,6 @@ $vocab["could_not_import"]            = "Could not import";
 $vocab["no_LOCATION"]                 = "The VEVENT did not include a LOCATION property";
 $vocab["invalid_RRULE"]               = "Invalid RRULE: missing FREQ part";
 $vocab["more_than_one_BYDAY"]         = "MRBS does not support more than one BYDAY value when FREQ=";
-$vocab["negative_BYDAY"]              = "MRBS does not support negative BYDAY values";
 $vocab["BYDAY_equals_5"]              = "MRBS does not support a BYDAY value of 5";
 $vocab["unsupported_FREQ"]            = "MRBS does not support FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT not yet supported by MRBS";
@@ -479,23 +472,8 @@ $vocab["show_hide_columns"]  = "Show / hide columns";
 $vocab["restore_original"]   = "Restore original";
 
 // Entry types
-$vocab["type.P"]            = "Predavanje";
-$vocab["type.V"]            = "Vežbe";
-$vocab["type.D"]            = "Događaj";
 $vocab["type.I"]            = "Ispitni rok";
-$vocab["type.N"]            = "Neradni dani";
-$vocab["type.IV"]			= "Izborno veće";
-$vocab["type.NNV"]			= "NN veće";
-$vocab["type.SN"]			= "Studijska nedelja";
 
 // General
 $vocab["fatal_db_error"]     = "Fatal error: unfortunately the database is not available at the moment.";
 $vocab["back"]               = "Back";
-
-// Korišćeno u Custom Fields
-$vocab["entry.nastavnik"]	 = "Nastavnik";
-$vocab["entry.odsek"]	  	 = "Odsek";
-$vocab["entry.st_grupa"]	 = "Studijska grupa";
-$vocab["entry.godina"]		 = "Godina studija";
-$vocab["entry.grupa"]  		 = "Grupa";
-
