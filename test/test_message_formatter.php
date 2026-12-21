@@ -92,6 +92,8 @@ function test_format()
   do_format('en', "{0, select, yes {'{name}' and {1}} other {don''t}}", ['yes', 'Alice']);
   do_format('en', "{0, selectordinal, one {'#' #st} other {'#' #th}}", [2]);
   do_format('en', "{0, plural, other {{1, select, yes {'#' {2}} other {no}} #}}", [2, 'yes', 'value']);
+  do_format('en', "'#会议室预约系统' {0}", ['value']);
+  do_format('zh-Hans', "'#会议室预约系统' {0}", ['value']);
 
   echo "</tbody>\n";
   echo "</table>\n";
