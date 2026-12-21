@@ -742,8 +742,8 @@ $vocab["room_does_not_exist_no_area"] = "room does not exist and cannot be added
 $vocab["room_not_unique_no_area"]     = "room name is not unique.  Cannot choose which one without an area.";
 $vocab["area_does_not_exist"]         = "Non-existent area:";
 $vocab["room_does_not_exist"]         = "Non-existent room:";
-$vocab["creating_new_area"]           = "Creating new area:";
-$vocab["creating_new_room"]           = "Creating new room:";
+$vocab["creating_new_area"]           = "Creating new area ''{area}''";
+$vocab["creating_new_room"]           = "Creating new room ''{room}''";
 $vocab["could_not_create_area"]       = "Could not create area";
 $vocab["could_not_create_room"]       = "Could not create room";
 $vocab["could_not_find_room"]         = "Could not find room";
@@ -759,8 +759,8 @@ $vocab["unsupported_COUNT"]           = "COUNT not yet supported by MRBS";
 $vocab["no_indefinite_repeats"]       = "Indefinite repeats not yet supported by MRBS";
 $vocab["bad_timezone"]                = "Unknown or bad timezone '%s'";
 $vocab["event_created_from_periods"]  = "The event was exported from an area that uses periods.";
-$vocab["events_imported"]             = "events imported";
-$vocab["events_not_imported"]         = "events not imported";
+$vocab["events_imported"]             = "{n, plural, one {# event} other {# events}} imported";
+$vocab["events_not_imported"]         = "{n, plural, one {# event} other {# events}} not imported";
 
 // Used in EntryInterval.php
 $vocab["range_separator"]       = " - ";  // For separating two dates/times in a range

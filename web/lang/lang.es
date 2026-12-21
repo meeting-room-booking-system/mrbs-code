@@ -673,8 +673,8 @@ $vocab["room_does_not_exist_no_area"] = "La sala no existe y no puede agregarse 
 $vocab["room_not_unique_no_area"]     = "El nombre de la sala no es único. No se puede elegir una sala sin indicar el área.";
 $vocab["area_does_not_exist"]         = "El área no existe:";
 $vocab["room_does_not_exist"]         = "La sala no existe:";
-$vocab["creating_new_area"]           = "Creando nueva área:";
-$vocab["creating_new_room"]           = "Creando nueva sala:";
+$vocab["creating_new_area"]           = "Creando nueva área ''{area}''";
+$vocab["creating_new_room"]           = "Creando nueva sala ''{room}''";
 $vocab["could_not_create_area"]       = "No se pudo crear el área";
 $vocab["could_not_create_room"]       = "No se pudo crear la sala";
 $vocab["could_not_find_room"]         = "No se pudo encontrar la sala";
@@ -686,8 +686,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS no admite un valor BYDAY de 5";
 $vocab["unsupported_FREQ"]            = "MRBS no admite FREQ=";
 $vocab["unsupported_COUNT"]           = "MRBS todavía no admite COUNT";
 $vocab["no_indefinite_repeats"]       = "MRBS todavía no admite repeticiones indefinidas";
-$vocab["events_imported"]             = "Eventos importados";
-$vocab["events_not_imported"]         = "Eventos no importados";
+$vocab["events_imported"]             = "{n, plural, one {# evento importado} other {# eventos importados}}";
+$vocab["events_not_imported"]         = "{n, plural, one {# evento no importado} other {# eventos no importados}}";
 
 // Used in DataTables
 $vocab["dt_all"]             = "Todo";

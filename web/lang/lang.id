@@ -468,8 +468,8 @@ $vocab["room_does_not_exist_no_area"] = "tidak ada ruangan dan tidak dapat ditam
 $vocab["room_not_unique_no_area"]     = "nama ruangan tidak unik.  belum ada area";
 $vocab["area_does_not_exist"]         = "Area tidak tersedia:";
 $vocab["room_does_not_exist"]         = "Ruangan tidak tersedia:";
-$vocab["creating_new_area"]           = "Membuat area baru:";
-$vocab["creating_new_room"]           = "Membuat ruangan baru:";
+$vocab["creating_new_area"]           = "Membuat area baru ''{area}''";
+$vocab["creating_new_room"]           = "Membuat ruangan baru ''{room}''";
 $vocab["could_not_create_area"]       = "Tidak dapat membuat area";
 $vocab["could_not_create_room"]       = "Tidak dapat membuat ruangan";
 $vocab["could_not_find_room"]         = "Tidak ada ruangan";
@@ -481,8 +481,8 @@ $vocab["BYDAY_equals_5"]              = "Sistem tidak mendukung nilai BYDAY dari
 $vocab["unsupported_FREQ"]            = "Sistem tidak mendukung FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT belum didukung oleh Sistem";
 $vocab["no_indefinite_repeats"]       = "Sistem belum mendukung pengulangan yg tidak terdefinisi";
-$vocab["events_imported"]             = "Event telah diimpor";
-$vocab["events_not_imported"]         = "Event tidak diimpor";
+$vocab["events_imported"]             = "{n, plural, other {# event telah diimpor}}";
+$vocab["events_not_imported"]         = "{n, plural, other {# event tidak diimpor}}";
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Tampilkan / sembunyikan kolom";

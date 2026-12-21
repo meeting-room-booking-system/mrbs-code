@@ -669,8 +669,8 @@ $vocab["room_does_not_exist_no_area"] = "L'aula no existeix i no es pot afegir -
 $vocab["room_not_unique_no_area"] = "El nom de l'aula no és únic. No es pot triar quina sense àrea.";
 $vocab["area_does_not_exist"] = "Àrea inexistent:";
 $vocab["room_does_not_exist"] = "Aula inexistent:";
-$vocab["creating_new_area"] = "S'està creant una àrea nova:";
-$vocab["creating_new_room"] = "S'està creant una aula nova:";
+$vocab["creating_new_area"] = "S'està creant una àrea nova ''{area}''";
+$vocab["creating_new_room"] = "S'està creant una aula nova ''{room}''";
 $vocab["could_not_create_area"] = "No s'ha pogut crear l'àrea";
 $vocab["could_not_create_room"] = "No s'ha pogut crear l'aula";
 $vocab["could_not_find_room"] = "No s'ha pogut trobar espai";
@@ -685,8 +685,8 @@ $vocab["unsupported_FREQ"] = "MRBS no admet FREQ=";
 $vocab["unsupported_COUNT"] = "COUNT encara no suportat per MRBS";
 $vocab["no_indefinite_repeats"] = "Repeticions indefinides encara no suportades per MRBS";
 $vocab["bad_timezone"] = "Fus horària '%s' desconegut o incorrecte";
-$vocab["events_imported"] = "esdeveniments importats";
-$vocab["events_not_imported"] = "esdeveniments no importats";
+$vocab["events_imported"] = "{n, plural, one {# esdeveniment importat} other {# esdeveniments importats}}";
+$vocab["events_not_imported"] = "{n, plural, one {# esdeveniment no importat} other {# esdeveniments no importats}}";
 
 // S'utilitza a EntryInterval.php
 $vocab["range_separator"] = " - "; // Per separar dues dates/hores en un interval

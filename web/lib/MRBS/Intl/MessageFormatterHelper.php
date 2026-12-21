@@ -141,43 +141,48 @@ class MessageFormatterHelper
   }
 
 
-  public static function tokenizePattern($pattern)
+  public static function tokenizePattern($pattern, bool $inPlural = false)
   {
-    if (false === $start = $pos = strpos($pattern, '{')) {
-      return [$pattern];
-    }
-
-    $depth = 1;
-    $tokens = [substr($pattern, 0, $pos)];
-
-    while (true) {
-      $open = strpos($pattern, '{', 1 + $pos);
-      $close = strpos($pattern, '}', 1 + $pos);
-
-      if (false === $open) {
-        if (false === $close) {
-          break;
+    $tokens = [];
+    $start = 0;
+    $depth = 0;
+    $quoted = false;
+    $pluralStack = [$inPlural];
+    $length = \strlen($pattern);
+    for ($pos = 0; $pos < $length; ++$pos) {
+      $char = $pattern[$pos];
+      if ("'" === $char) {
+        $next = $pattern[$pos + 1] ?? '';
+        if ("'" === $next) {
+          ++$pos;
+        } elseif ($quoted) {
+          $quoted = false;
+        } elseif ('{' === $next || '}' === $next || ('#' === $next && end($pluralStack))) {
+          $quoted = true;
         }
-        $open = \strlen($pattern);
+        continue;
       }
-
-      if ($close > $open) {
+      if ($quoted) {
+        continue;
+      }
+      if ('{' === $char) {
+        if (0 === $depth) {
+          $tokens[] = substr($pattern, $start, $pos - $start);
+          $start = $pos;
+        }
         ++$depth;
-        $pos = $open;
-      } else {
+        $plural = end($pluralStack);
+        if (preg_match('/^\{\s*[^,{}]+,\s*(plural|selectordinal|select)\s*,/', substr($pattern, $pos), $matches)) {
+          $plural = 'select' !== $matches[1];
+        }
+        $pluralStack[] = $plural;
+      } elseif ('}' === $char && $depth > 0) {
         --$depth;
-        $pos = $close;
-      }
-
-      if (0 === $depth) {
-        $tokens[] = explode(',', substr($pattern, 1 + $start, $pos - $start - 1), 3);
-        $start = 1 + $pos;
-        $tokens[] = substr($pattern, $start, $open - $start);
-        $start = $open;
-      }
-
-      if (0 !== $depth && (false === $open || false === $close)) {
-        break;
+        array_pop($pluralStack);
+        if (0 === $depth) {
+          $tokens[] = explode(',', substr($pattern, $start + 1, $pos - $start - 1), 3);
+          $start = $pos + 1;
+        }
       }
     }
 
@@ -185,6 +190,7 @@ class MessageFormatterHelper
       throw new \DomainException('Message pattern is invalid.');
     }
 
+    $tokens[] = substr($pattern, $start);
     return $tokens;
   }
 
@@ -212,7 +218,7 @@ class MessageFormatterHelper
           if (!isset($token[2])) {
             throw new \DomainException('Message pattern is invalid.');
           }
-          $sub = MessageFormatterHelper::tokenizePattern($token[2]);
+          $sub = MessageFormatterHelper::tokenizePattern($token[2], 'select' !== $type);
           $c = \count($sub);
           if ($c < 2) {
             throw new \DomainException('Message pattern is invalid.');
@@ -230,7 +236,7 @@ class MessageFormatterHelper
             if ('other' === $selector) {
               $hasOther = true;
             }
-            self::validateTokens(MessageFormatterHelper::tokenizePattern(implode(',', $sub[1 + $i])));
+            self::validateTokens(MessageFormatterHelper::tokenizePattern(implode(',', $sub[1 + $i]), 'select' !== $type));
           }
           if (!$hasOther) {
             throw new \DomainException('Message pattern is invalid.');

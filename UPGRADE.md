@@ -8,7 +8,8 @@ It is a sensible precaution to take a backup of your database before the upgrade
 
 1. Take a backup of your database, just in case.
 2. Take a backup copy of your existing mrbs directory on your web server.
-3. Upload all the files and directories, except the config file, in the web directory of the release to a new directory on your server. Copy your `config.inc.php` file from your old directory to the new one. If you are upgrading from MRBS 1.4.7 or earlier, the structure of the config file has changed and you should create a new config file based on `config.inc.php-sample`.
+3. Upload all the files and directories, except the config file, in the web directory of the release to a new directory on your server. (Do not overwrite
+the old directory as some upgrades require the removal of existing files and sub-directories.) Copy your `config.inc.php` file from your old directory to the new one. If you are upgrading from MRBS 1.4.7 or earlier, the structure of the config file has changed and you should create a new config file based on `config.inc.php-sample`.
 4. Go to MRBS in your browser. If a database upgrade is required, you will be prompted for a database (note database, not MRBS) username and password.
 5. Rename your directories so that the new one becomes the working one.
 

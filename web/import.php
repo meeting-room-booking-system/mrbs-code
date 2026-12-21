@@ -339,7 +339,7 @@ function get_room_id($location, &$error)
     }
     else
     {
-      echo get_vocab("creating_new_room") . " '" . escape_html($location_room) . "'<br>\n";
+      echo get_vocab('creating_new_room', ['room' => escape_html($location_room)]) . "<br>\n";
       $error_add_room = '';
       $room_id = mrbsAddRoom($location_room, $area_id, $error_add_room);
       if ($room_id === false)
@@ -1263,10 +1263,10 @@ if (!empty($import))
           fclose($handle);
 
           echo "<p>\n";
-          echo "$n_success " . get_vocab("events_imported");
+          echo get_vocab('events_imported', ['n' => $n_success]);
           if ($n_failure > 0)
           {
-            echo "<br>\n$n_failure " . get_vocab("events_not_imported");
+            echo "<br>\n" . get_vocab('events_not_imported', ['n' => $n_failure]);
           }
           echo "</p>\n";
         }

@@ -498,8 +498,8 @@ $vocab["room_does_not_exist_no_area"] = "sala nu exista si nu poate fi adaugata 
 $vocab["room_not_unique_no_area"]     = "numele salii nu este unic.  Nu se poate alege una din ele fara o zona";
 $vocab["area_does_not_exist"]         = "Zona inexistenta:";
 $vocab["room_does_not_exist"]         = "Sala inexistenta:";
-$vocab["creating_new_area"]           = "Creare zona noua:";
-$vocab["creating_new_room"]           = "Creare sala noua:";
+$vocab["creating_new_area"]           = "Creare zona noua ''{area}''";
+$vocab["creating_new_room"]           = "Creare sala noua ''{room}''";
 $vocab["could_not_create_area"]       = "Nu s-a putut crea zona";
 $vocab["could_not_create_room"]       = "Nu s-a putut crea sala";
 $vocab["could_not_find_room"]         = "Nu s-a putut gasi sala";
@@ -511,8 +511,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS nu suporta o valoare DUPA ZI de 5"
 $vocab["unsupported_FREQ"]            = "MRBS nu suporta FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT nu este suportat inca de MRBS";
 $vocab["no_indefinite_repeats"]       = "Repetari nedefinite nesuportate inca de MRBS";
-$vocab["events_imported"]             = "evenimente importate";
-$vocab["events_not_imported"]         = "evenimente neimportate";
+$vocab["events_imported"]             = "{n, plural, one {# eveniment importat} few {# evenimente importate} other {# evenimente importate}}";
+$vocab["events_not_imported"]         = "{n, plural, one {# eveniment neimportat} few {# evenimente neimportate} other {# evenimente neimportate}}";
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Arata / ascunde coloane";
