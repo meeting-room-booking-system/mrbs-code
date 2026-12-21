@@ -469,8 +469,8 @@ $vocab["room_does_not_exist_no_area"] = "zdroj neexistuje a nemôže byť pridan
 $vocab["room_not_unique_no_area"]     = "meno zdroja v rámci oblasti nie je unikátne.";
 $vocab["area_does_not_exist"]         = "Neexistujúca oblasť:";
 $vocab["room_does_not_exist"]         = "Neexistujúci zdroj:";
-$vocab["creating_new_area"]           = "Vytvorenie novej oblasti:";
-$vocab["creating_new_room"]           = "Vytvorenie nového zdroja:";
+$vocab["creating_new_area"]           = "Vytvorenie novej oblasti ''{area}''";
+$vocab["creating_new_room"]           = "Vytvorenie nového zdroja ''{room}''";
 $vocab["could_not_create_area"]       = "Nemožno vytvoriť oblasť";
 $vocab["could_not_create_room"]       = "Nemožno vytvoriť zdroj";
 $vocab["could_not_find_room"]         = "Nemožno nájsť zdroj";
@@ -482,8 +482,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS nepodporuje BYDAY hodnotu 5";
 $vocab["unsupported_FREQ"]            = "MRBS nepodporuje FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT nie je podporovaný v MRBS";
 $vocab["no_indefinite_repeats"]       = "Neobmedzené opakovanie nie je podporované v MRBS";
-$vocab["events_imported"]             = "udalosti naimportované";
-$vocab["events_not_imported"]         = "udalosti nenaimportované";
+$vocab["events_imported"]             = "{n, plural, one {# udalosť importovaná} few {# udalosti naimportované} other {# udalostí importovaných}}";
+$vocab["events_not_imported"]         = "{n, plural, one {# udalosti nenaimportované} few {# udalosti nenaimportované} other {# udalosti nenaimportované}}";
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Zobraziť / skryť stĺpce";

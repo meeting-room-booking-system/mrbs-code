@@ -629,8 +629,8 @@ $vocab["room_does_not_exist_no_area"] = "ruimte bestaat niet en kan niet worden 
 $vocab["room_not_unique_no_area"]     = "ruimtenaam is niet uniek. Kan niet kiezen welke zonder een gebouw.";
 $vocab["area_does_not_exist"]         = "Niet-bestaand gebouw:";
 $vocab["room_does_not_exist"]         = "Niet-bestaand ruimte:";
-$vocab["creating_new_area"]           = "Nieuw gebouw gemaakt:";
-$vocab["creating_new_room"]           = "Nieuwe ruimte gemaakt:";
+$vocab["creating_new_area"]           = "Nieuw gebouw gemaakt ''{area}''";
+$vocab["creating_new_room"]           = "Nieuwe ruimte gemaakt ''{room}''";
 $vocab["could_not_create_area"]       = "Kon geen nieuw gebouw maken";
 $vocab["could_not_create_room"]       = "Kon geen nieuwe ruimte maken";
 $vocab["could_not_find_room"]         = "Kon geen ruimte vinden";
@@ -643,8 +643,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS ondersteunt geen BYDAY-waarde van 
 $vocab["unsupported_FREQ"]            = "MRBS ondersteunt niet FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT wordt nog niet ondersteunt door MRBS";
 $vocab["no_indefinite_repeats"]       = "Herhalingen voor onbepaalde tijd worden nog niet ondersteunt door MRBS";
-$vocab["events_imported"]             = "activiteiten geïmporteerd";
-$vocab["events_not_imported"]         = "activiteiten niet geïmporteerd";
+$vocab["events_imported"]             = "{n, plural, one {# activiteit} other {# activiteiten}} geïmporteerd";
+$vocab["events_not_imported"]         = "{n, plural, one {# activiteit} other {# activiteiten}} niet geïmporteerd";
 
 // Used in DataTables
 $vocab["dt_all"]             = "Alle";

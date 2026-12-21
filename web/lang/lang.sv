@@ -579,8 +579,8 @@ $vocab["room_does_not_exist_no_area"] = "rum existerar inte och kan inte läggas
 $vocab["room_not_unique_no_area"]     = "rumsnamnet är inte unikt.  Kan inte välja utan områdeshänvisning.";
 $vocab["area_does_not_exist"]         = "Området finns inte:";
 $vocab["room_does_not_exist"]         = "Rummet finns inte:";
-$vocab["creating_new_area"]           = "Skapar nytt område:";
-$vocab["creating_new_room"]           = "Skapar nytt rum:";
+$vocab["creating_new_area"]           = "Skapar nytt område ''{area}''";
+$vocab["creating_new_room"]           = "Skapar nytt rum ''{room}''";
 $vocab["could_not_create_area"]       = "Området kunde inte skapas";
 $vocab["could_not_create_room"]       = "Rummet kunde inte skapas";
 $vocab["could_not_find_room"]         = "Rummet hittades inte";
@@ -592,8 +592,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS stöder inte BYDAY värden på 5";
 $vocab["unsupported_FREQ"]            = "MRBS stöder inte FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT stöds ännu inte av MRBS";
 $vocab["no_indefinite_repeats"]       = "Obestämda upprepningar stöds ännu inte av MRBS";
-$vocab["events_imported"]             = "importerade händelser";
-$vocab["events_not_imported"]         = "ej importerade händelser";
+$vocab["events_imported"]             = "{n, plural, one {# händelse} other {# händelser}} importerades";
+$vocab["events_not_imported"]         = "{n, plural, one {# händelse} other {# händelser}} importerades inte";
 
 // Used in DataTables
 $vocab["dt_all"]             = "Alla";

@@ -451,8 +451,8 @@ $vocab["room_does_not_exist_no_area"] = "huonetta ei ole olemassa eikä sitä vo
 $vocab["room_not_unique_no_area"]     = "huoneen nimi ei ole yksilöllinen. Usealla alueella samannimisiä huoneita.";
 $vocab["area_does_not_exist"]         = "Puuttuva alue:";
 $vocab["room_does_not_exist"]         = "Puuttuva huone:";
-$vocab["creating_new_area"]           = "Luodaan uusi alue:";
-$vocab["creating_new_room"]           = "Luodaan uusi huone:";
+$vocab["creating_new_area"]           = "Luodaan uusi alue ''{area}''";
+$vocab["creating_new_room"]           = "Luodaan uusi huone ''{room}''";
 $vocab["could_not_create_area"]       = "Aluetta ei voitu luoda";
 $vocab["could_not_create_room"]       = "Huonetta ei voitu luoda";
 $vocab["could_not_find_room"]         = "Huonetta ei löytynyt";
@@ -464,8 +464,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS ei tue BYDAY arvoa 5";
 $vocab["unsupported_FREQ"]            = "MRBS ei tue arvoa FREQ=";
 $vocab["unsupported_COUNT"]           = "MRBS ei tue arvoa COUNT";
 $vocab["no_indefinite_repeats"]       = "MRBS ei tue rajoittamattomia toistoja";
-$vocab["events_imported"]             = "varaukset tuotu"; //NOTE onko oikea
-$vocab["events_not_imported"]         = "tuomatta jääneet varaukset"; //NOTE onko oikea
+$vocab["events_imported"]             = "{n, plural, one {# varaus} other {# varausta}} tuotu"; //NOTE onko oikea
+$vocab["events_not_imported"]         = "{n, plural, one {# varausta} other {# varausta}} ei tuotu"; //NOTE onko oikea
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Näytä / piilota sarakkeet";

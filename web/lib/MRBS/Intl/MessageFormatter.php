@@ -49,8 +49,7 @@ namespace MRBS\Intl;
  *  * simple parameters
  *  * integer number parameters
  *
- * It does NOT support the ['apostrophe-friendly' syntax](https://php.net/MessageFormatter.formatMessage).
- * Also messages that are working with the fallback implementation are not necessarily compatible with the
+ * Messages that are working with the fallback implementation are not necessarily compatible with the
  * PHP intl MessageFormatter so do not rely on the fallback if you are able to install intl extension somehow.
  *
  * @author Alexander Makarov <sam@rmcreative.ru>
@@ -131,10 +130,6 @@ class MessageFormatter
         $this->errorCode = 0;
         $this->errorMessage = '';
 
-        if (!$values) {
-            return $this->pattern;
-        }
-
         try {
             return self::parseTokens($this->tokens, $values, $this->locale);
         } catch (\DomainException $e) {
@@ -158,15 +153,46 @@ class MessageFormatter
         return false;
     }
 
-    private static function parseTokens(array $tokens, array $values, $locale)
+    private static function parseTokens(array $tokens, array $values, $locale, ?string $number = null)
     {
         foreach ($tokens as $i => $token) {
             if (\is_array($token)) {
                 $tokens[$i] = self::parseToken($token, $values, $locale);
+            } else {
+                $tokens[$i] = self::formatText($token, $number);
             }
         }
 
         return implode('', $tokens);
+    }
+
+    private static function formatText(string $text, ?string $number): string
+    {
+        $result = '';
+        $quoted = false;
+        $length = \strlen($text);
+        for ($i = 0; $i < $length; ++$i) {
+            $char = $text[$i];
+            if ("'" === $char) {
+                $next = $text[$i + 1] ?? '';
+                if ("'" === $next) {
+                    $result .= "'";
+                    ++$i;
+                } elseif ($quoted) {
+                    $quoted = false;
+                } elseif ('{' === $next || '}' === $next || (null !== $number && '#' === $next)) {
+                    $quoted = true;
+                } else {
+                    $result .= $char;
+                }
+            } elseif ('#' === $char && !$quoted && null !== $number) {
+                $result .= $number;
+            } else {
+                $result .= $char;
+            }
+        }
+
+        return $result;
     }
 
 
@@ -248,7 +274,7 @@ class MessageFormatter
                 if (!isset($token[2])) {
                     throw new \DomainException('Message pattern is invalid.');
                 }
-                $plural = MessageFormatterHelper::tokenizePattern($token[2]);
+                $plural = MessageFormatterHelper::tokenizePattern($token[2], true);
                 $c = \count($plural);
                 $message = false;
                 $offset = 0;
@@ -280,15 +306,8 @@ class MessageFormatter
                     }
                 }
                 if (false !== $message) {
-                    $message = MessageFormatterHelper::tokenizePattern(implode(',', $message));
-                    // Replace # outside of nested arguments only
-                    foreach ($message as $j => $part) {
-                        if (\is_string($part)) {
-                            $message[$j] = str_replace('#', $number, $part);
-                        }
-                    }
-
-                    return self::parseTokens($message, $values, $locale);
+                    $message = MessageFormatterHelper::tokenizePattern(implode(',', $message), true);
+                    return self::parseTokens($message, $values, $locale, $number);
                 }
                 break;
         }

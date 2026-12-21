@@ -699,8 +699,8 @@ $vocab["room_does_not_exist_no_area"] = "помещение не существ�
 $vocab["room_not_unique_no_area"]     = "название помещения не уникально. Невозможно выбрать помещение без указания корпуса.";
 $vocab["area_does_not_exist"]         = "Несуществующий корпус:";
 $vocab["room_does_not_exist"]         = "Несуществующее помещение:";
-$vocab["creating_new_area"]           = "Создание нового корпуса:";
-$vocab["creating_new_room"]           = "Создание нового помещения:";
+$vocab["creating_new_area"]           = "Создание нового корпуса ''{area}''";
+$vocab["creating_new_room"]           = "Создание нового помещения ''{room}''";
 $vocab["could_not_create_area"]       = "Не удалось создать корпус";
 $vocab["could_not_create_room"]       = "Не удалось создать помещение";
 $vocab["could_not_find_room"]         = "Не удалось найти помещение";
@@ -716,8 +716,8 @@ $vocab["unsupported_COUNT"]           = "MRBS пока не поддержива
 $vocab["no_indefinite_repeats"]       = "MRBS пока не поддерживает бесконечные повторения";
 $vocab["bad_timezone"]                = "Неизвестный или недействительный часовой пояс «%s»";
 $vocab["event_created_from_periods"]  = "Событие экспортировано из корпуса, в котором используются периоды.";
-$vocab["events_imported"]             = "событий импортировано";
-$vocab["events_not_imported"]         = "событий не импортировано";
+$vocab["events_imported"]             = "{n, plural, one {# событие} few {# события} many {# событий} other {# событий}} импортировано";
+$vocab["events_not_imported"]         = "{n, plural, one {# событие} few {# события} many {# событий} other {# событий}} не импортировано";
 
 // Used in EntryInterval.php
 $vocab["range_separator"]             = " — ";  // Для разделения двух дат/времени в диапазоне
