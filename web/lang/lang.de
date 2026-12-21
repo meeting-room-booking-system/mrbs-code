@@ -675,8 +675,8 @@ $vocab["unsupported_COUNT"]         = "COUNT wird nicht durch unterstützt";
 $vocab["no_indefinite_repeats"]     = "Wiederholungen ohne Begrenzungen werden nicht unterstützt";
 $vocab["bad_timezone"]                = "Unbekannte oder defekte Zeitzone '%s'";
 $vocab["event_created_from_periods"]  = "Das Ereignis wurde aus einem Bereich exportiert, welcher Zeitblöcke verwendet.";
-$vocab["events_imported"]           = "Veranstaltungen importiert";
-$vocab["events_not_imported"]       = "Veranstaltungen nicht importiert";
+$vocab["events_imported"]           = "{n, plural, one {# Veranstaltung} other {# Veranstaltungen}} importiert";
+$vocab["events_not_imported"]       = "{n, plural, one {# Veranstaltung} other {# Veranstaltungen}} nicht importiert";
 
 // Used in DataTables
 $vocab["dt_all"]             = "Alle";

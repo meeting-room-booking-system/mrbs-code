@@ -467,8 +467,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS値が5のBYDAYをサポートし�
 $vocab["unsupported_FREQ"]            = "MRBS does not support FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNTは、MRBSではまだサポートされていません";
 $vocab["no_indefinite_repeats"]       = "期間が限定されていない繰り返しは、MRBSではまだサポートされていません";
-$vocab["events_imported"]             = "イベントをインポートしました";
-$vocab["events_not_imported"]         = "イベントをインポートできませんました";
+$vocab["events_imported"]             = "{n, plural, other {# イベントをインポートしました}}";
+$vocab["events_not_imported"]         = "{n, plural, other {# イベントをインポートできませんました}}";
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "カラムを表示する/隠す";

@@ -520,8 +520,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS does not support a BYDAY value of 
 $vocab["unsupported_FREQ"]            = "MRBS does not support FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT not yet supported by MRBS";
 $vocab["no_indefinite_repeats"]       = "Indefinite repeats not yet supported by MRBS";
-$vocab["events_imported"]             = "events imported";
-$vocab["events_not_imported"]         = "events not imported";
+$vocab["events_imported"]             = "{n, plural, other {# acara diimport}}";
+$vocab["events_not_imported"]         = "{n, plural, other {# acara tidak diimport}}";
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Tunjuk / sorok ruangan";

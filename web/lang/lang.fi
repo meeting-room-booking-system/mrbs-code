@@ -464,8 +464,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS ei tue BYDAY arvoa 5";
 $vocab["unsupported_FREQ"]            = "MRBS ei tue arvoa FREQ=";
 $vocab["unsupported_COUNT"]           = "MRBS ei tue arvoa COUNT";
 $vocab["no_indefinite_repeats"]       = "MRBS ei tue rajoittamattomia toistoja";
-$vocab["events_imported"]             = "varaukset tuotu"; //NOTE onko oikea
-$vocab["events_not_imported"]         = "tuomatta jääneet varaukset"; //NOTE onko oikea
+$vocab["events_imported"]             = "{n, plural, one {# varaus} other {# varausta}} tuotu"; //NOTE onko oikea
+$vocab["events_not_imported"]         = "{n, plural, one {# varausta} other {# varausta}} ei tuotu"; //NOTE onko oikea
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Näytä / piilota sarakkeet";

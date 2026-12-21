@@ -608,8 +608,9 @@ $vocab["BYDAY_equals_5"]              = "MRBS non supporta un valore BYDAY di 5"
 $vocab["unsupported_FREQ"]            = "MRBS non supporta FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT non ancora supportato da MRBS";
 $vocab["no_indefinite_repeats"]       = "Ripetizioni indefinite non ancora supportate da MRBS";
-$vocab["events_imported"]             = "eventi importati";
-$vocab["events_not_imported"]         = "eventi non importati";
+$vocab["events_imported"]             = "{n, plural, one {# evento importato} other {# eventi importati}}";
+$vocab["events_not_imported"]         = "{n, plural, one {# evento non importato} other {# eventi non importati}}";
+
 // Used in EntryInterval.php
 $vocab["range_separator"]       = " - ";  // For separating two dates/times in a range
 $vocab["year_range_separator"]  = "/";    // For separating two years in a range, eg 2025/26

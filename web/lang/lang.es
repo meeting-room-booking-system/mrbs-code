@@ -680,8 +680,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS no admite un valor BYDAY de 5";
 $vocab["unsupported_FREQ"]            = "MRBS no admite FREQ=";
 $vocab["unsupported_COUNT"]           = "MRBS todavía no admite COUNT";
 $vocab["no_indefinite_repeats"]       = "MRBS todavía no admite repeticiones indefinidas";
-$vocab["events_imported"]             = "Eventos importados";
-$vocab["events_not_imported"]         = "Eventos no importados";
+$vocab["events_imported"]             = "{n, plural, one {# evento importado} other {# eventos importados}}";
+$vocab["events_not_imported"]         = "{n, plural, one {# evento no importado} other {# eventos no importados}}";
 
 // Used in DataTables
 $vocab["dt_all"]             = "Todo";

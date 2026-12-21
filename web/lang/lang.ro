@@ -511,8 +511,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS nu suporta o valoare DUPA ZI de 5"
 $vocab["unsupported_FREQ"]            = "MRBS nu suporta FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT nu este suportat inca de MRBS";
 $vocab["no_indefinite_repeats"]       = "Repetari nedefinite nesuportate inca de MRBS";
-$vocab["events_imported"]             = "evenimente importate";
-$vocab["events_not_imported"]         = "evenimente neimportate";
+$vocab["events_imported"]             = "{n, plural, one {# eveniment importat} few {# evenimente importate} other {# evenimente importate}}";
+$vocab["events_not_imported"]         = "{n, plural, one {# eveniment neimportat} few {# evenimente neimportate} other {# evenimente neimportate}}";
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Arata / ascunde coloane";

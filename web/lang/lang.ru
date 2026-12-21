@@ -716,8 +716,8 @@ $vocab["unsupported_COUNT"]           = "MRBS пока не поддержива
 $vocab["no_indefinite_repeats"]       = "MRBS пока не поддерживает бесконечные повторения";
 $vocab["bad_timezone"]                = "Неизвестный или недействительный часовой пояс «%s»";
 $vocab["event_created_from_periods"]  = "Событие экспортировано из корпуса, в котором используются периоды.";
-$vocab["events_imported"]             = "событий импортировано";
-$vocab["events_not_imported"]         = "событий не импортировано";
+$vocab["events_imported"]             = "{n, plural, one {# событие} few {# события} many {# событий} other {# событий}} импортировано";
+$vocab["events_not_imported"]         = "{n, plural, one {# событие} few {# события} many {# событий} other {# событий}} не импортировано";
 
 // Used in EntryInterval.php
 $vocab["range_separator"]             = " — ";  // Для разделения двух дат/времени в диапазоне

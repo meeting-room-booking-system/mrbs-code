@@ -685,8 +685,8 @@ $vocab["unsupported_FREQ"] = "MRBS no admet FREQ=";
 $vocab["unsupported_COUNT"] = "COUNT encara no suportat per MRBS";
 $vocab["no_indefinite_repeats"] = "Repeticions indefinides encara no suportades per MRBS";
 $vocab["bad_timezone"] = "Fus horària '%s' desconegut o incorrecte";
-$vocab["events_imported"] = "esdeveniments importats";
-$vocab["events_not_imported"] = "esdeveniments no importats";
+$vocab["events_imported"] = "{n, plural, one {# esdeveniment importat} other {# esdeveniments importats}}";
+$vocab["events_not_imported"] = "{n, plural, one {# esdeveniment no importat} other {# esdeveniments no importats}}";
 
 // S'utilitza a EntryInterval.php
 $vocab["range_separator"] = " - "; // Per separar dues dates/hores en un interval

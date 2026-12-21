@@ -680,8 +680,8 @@ $vocab["unsupported_FREQ"]            = "MRBS støtter ikke FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT støttes foreløpig ikke av MRBS";
 $vocab["no_indefinite_repeats"]       = "Uendelige repetisjoner støttes ikke av MRBS";
 $vocab["bad_timezone"]                = "Ugyldig eller feil tidssone '%s'";
-$vocab["events_imported"]             = "reservasjoner importert";
-$vocab["events_not_imported"]         = "reservasjoner ikke importert";
+$vocab["events_imported"]             = "{n, plural, one {# reservasjon} other {# reservasjoner}} importert";
+$vocab["events_not_imported"]         = "{n, plural, one {# reservasjon} other {# reservasjoner}} ikke importert";
 $vocab["range_separator"]     = " - ";  // For separating two dates/times in a range
 $vocab["date_time_separator"] = ", ";   // For separating a date from a time
 $vocab["dt_all"]             = "Alle";

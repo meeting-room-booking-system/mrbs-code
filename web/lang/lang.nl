@@ -643,8 +643,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS ondersteunt geen BYDAY-waarde van 
 $vocab["unsupported_FREQ"]            = "MRBS ondersteunt niet FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT wordt nog niet ondersteunt door MRBS";
 $vocab["no_indefinite_repeats"]       = "Herhalingen voor onbepaalde tijd worden nog niet ondersteunt door MRBS";
-$vocab["events_imported"]             = "activiteiten geïmporteerd";
-$vocab["events_not_imported"]         = "activiteiten niet geïmporteerd";
+$vocab["events_imported"]             = "{n, plural, one {# activiteit} other {# activiteiten}} geïmporteerd";
+$vocab["events_not_imported"]         = "{n, plural, one {# activiteit} other {# activiteiten}} niet geïmporteerd";
 
 // Used in DataTables
 $vocab["dt_all"]             = "Alle";

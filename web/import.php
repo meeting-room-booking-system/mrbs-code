@@ -1283,10 +1283,10 @@ if (!empty($import))
           fclose($handle);
 
           echo "<p>\n";
-          echo "$n_success " . get_vocab("events_imported");
+          echo get_vocab('events_imported', ['n' => $n_success]);
           if ($n_failure > 0)
           {
-            echo "<br>\n$n_failure " . get_vocab("events_not_imported");
+            echo "<br>\n" . get_vocab('events_not_imported', ['n' => $n_failure]);
           }
           echo "</p>\n";
         }

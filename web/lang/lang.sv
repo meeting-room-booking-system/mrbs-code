@@ -592,8 +592,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS stöder inte BYDAY värden på 5";
 $vocab["unsupported_FREQ"]            = "MRBS stöder inte FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT stöds ännu inte av MRBS";
 $vocab["no_indefinite_repeats"]       = "Obestämda upprepningar stöds ännu inte av MRBS";
-$vocab["events_imported"]             = "importerade händelser";
-$vocab["events_not_imported"]         = "ej importerade händelser";
+$vocab["events_imported"]             = "{n, plural, one {# händelse} other {# händelser}} importerades";
+$vocab["events_not_imported"]         = "{n, plural, one {# händelse} other {# händelser}} importerades inte";
 
 // Used in DataTables
 $vocab["dt_all"]             = "Alla";

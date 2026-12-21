@@ -482,8 +482,8 @@ $vocab["BYDAY_equals_5"]              = "MRBS nepodporuje BYDAY hodnotu 5";
 $vocab["unsupported_FREQ"]            = "MRBS nepodporuje FREQ=";
 $vocab["unsupported_COUNT"]           = "COUNT nie je podporovaný v MRBS";
 $vocab["no_indefinite_repeats"]       = "Neobmedzené opakovanie nie je podporované v MRBS";
-$vocab["events_imported"]             = "udalosti naimportované";
-$vocab["events_not_imported"]         = "udalosti nenaimportované";
+$vocab["events_imported"]             = "{n, plural, one {# udalosť importovaná} few {# udalosti naimportované} other {# udalostí importovaných}}";
+$vocab["events_not_imported"]         = "{n, plural, one {# udalosti nenaimportované} few {# udalosti nenaimportované} other {# udalosti nenaimportované}}";
 
 // Used in DataTables
 $vocab["show_hide_columns"]  = "Zobraziť / skryť stĺpce";
