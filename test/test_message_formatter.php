@@ -82,6 +82,17 @@ function test_format()
   do_format('de', $pattern, [0]);
   do_format('de', $pattern, [1000]);
 
+  // ICU apostrophe-friendly quoting
+  do_format('en', "I don't know {0}", ['Alice']);
+  do_format('en', "''{0}'' and '{name}'", ['Alice']);
+  do_format('en', "'{literal}' and ''", []);
+  do_format('en', "'{unfinished", []);
+  do_format('en', "'#' {0}", ['value']);
+  do_format('en', "{0, plural, one {'#' item} other {'#' items, # total and '{name}'}}", [2]);
+  do_format('en', "{0, select, yes {'{name}' and {1}} other {don''t}}", ['yes', 'Alice']);
+  do_format('en', "{0, selectordinal, one {'#' #st} other {'#' #th}}", [2]);
+  do_format('en', "{0, plural, other {{1, select, yes {'#' {2}} other {no}} #}}", [2, 'yes', 'value']);
+
   echo "</tbody>\n";
   echo "</table>\n";
 }
