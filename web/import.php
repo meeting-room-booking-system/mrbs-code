@@ -307,7 +307,7 @@ function get_room_id($location, &$error)
         $error = get_vocab('area_does_not_exist') . " '$location_area'";
         return false;
       }
-      echo get_vocab('creating_new_area') . " '" . escape_html($location_area) . "'<br>\n";
+      echo get_vocab('creating_new_area', ['area' => escape_html($location_area)]) . "<br>\n";
       $area_object = new Area($location_area);
       try
       {
