@@ -79,3 +79,25 @@ class TestUsers:
   def test_users_page_denied_to_non_admin(self, alice):
     html = alice.get("edit_users.php")
     assert "add_new_user" not in html
+
+  def test_cannot_edit_higher_level_user(self, admin):
+    # superadmin (id 5) has a higher level than admin, so there is no link to edit them
+    html = admin.get("edit_users.php")
+    assert "Super Admin" in html
+    assert not re.search(r'name="id" value="5"', html)
+
+    # Nor can the form be requested
+    first = find_form(html, lambda a: "edit_users" in (a.get("action") or ""), {"id": "4"})
+    html = admin.submit(first, {"id": "5", "edit_button": "Edit"})
+    assert "form_edit_users" not in html
+    assert "superadmin@example.com" not in html.split("<table")[0]
+
+    # Nor can an update be forged, by changing the id in another user's form
+    _, form = user_form(admin, 4)
+    admin.submit(form, {
+      "id": "5", "f_name": "superadmin", "f_display_name": "Taken Over", "f_email": "attacker@example.com",
+      "f_level": "1", "password0": "attacker-secret", "password1": "attacker-secret",
+      "update_button": "Save",
+    })
+    assert not self.listed(admin, "Taken Over")
+    Client().login("superadmin")

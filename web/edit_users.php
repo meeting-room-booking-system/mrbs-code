@@ -121,7 +121,7 @@ function can_edit_user($target)
 
 function output_row($row)
 {
-  global $is_ajax, $json_data;
+  global $is_ajax, $json_data, $level;
   global $fields, $ignore_columns, $select_options;
 
   $values = array();
@@ -132,8 +132,9 @@ function output_row($row)
   {
     $row['display_name'] = $row['name'];
   }
-  // You can only edit a user if you have sufficient admin rights, or else if that user is yourself
-  if (can_edit_user($row['name']))
+  // You can only edit a user if you have sufficient admin rights, or else if that user is yourself,
+  // and you can never edit a user with a higher level than your own
+  if (can_edit_user($row['name']) && ($row['level'] <= $level))
   {
     $form = new Form(Form::METHOD_POST);
     $form->setAttributes(array('action' => multisite(this_page())));
@@ -683,6 +684,12 @@ if (isset($action) && ( ($action == "edit") or ($action == "add") ))
       trigger_error("Invalid user id $id", E_USER_NOTICE);
       location_header(this_page());
     }
+    // You can't edit someone with a higher level than your own
+    if ($data['level'] > $level)
+    {
+      showAccessDenied();
+      exit();
+    }
   }
   if (!isset($id) || (!$data))
   {
@@ -929,6 +936,21 @@ if (isset($action) && ($action == "update"))
     // It shouldn't normally be possible to get here.
     trigger_error("Attempt made to update a user without sufficient rights.", E_USER_NOTICE);
     location_header('edit_users.php');
+  }
+
+  // Nor can you update someone with a higher level than your own.  This has to be checked
+  // against the level in the database, not anything submitted with the form.
+  if (isset($id))
+  {
+    $sql = "SELECT level
+              FROM " . _tbl('users') . "
+             WHERE id=?
+             LIMIT 1";
+    if (db()->query1($sql, array($id)) > $level)
+    {
+      showAccessDenied();
+      exit();
+    }
   }
 
   // otherwise go ahead and update the database
