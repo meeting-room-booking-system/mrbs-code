@@ -85,6 +85,16 @@ function ldap_get_entries($ldap, $result)
 }
 }
 
+namespace MRBS {
+// url_base() normally lives in init.inc, which performs runtime side effects (sessions, database
+// access) that we do not want in this harness.  Provide a fixed base so that url_validate_local()
+// can be exercised in isolation.
+function url_base() : string
+{
+  return 'http://localhost/';
+}
+}
+
 namespace {
 
 use MRBS\Auth\AuthConfig;
@@ -104,6 +114,7 @@ if (!defined('LDAP_ESCAPE_FILTER'))
 require MRBS_ROOT . '/lib/autoload.inc';
 require MRBS_ROOT . '/functions_global.inc';
 require MRBS_ROOT . '/systemdefaults.inc.php';
+require MRBS_ROOT . '/functions.inc';
 
 function check($condition, $message)
 {
@@ -111,6 +122,18 @@ function check($condition, $message)
   {
     throw new \RuntimeException($message);
   }
+}
+
+// url_validate_local() must reject open-redirect payloads that browsers resolve to an external
+// host even though parse_url() reports them as a mere path (open redirect via target_url/returl).
+foreach (['/\evil.com', '\\\\evil.com', '/\/evil.com', '//evil.com', 'https:/evil.com', 'http:/\evil.com'] as $url)
+{
+  check(\MRBS\url_validate_local($url) === null, "url_validate_local() must reject '$url'");
+}
+// ...but genuinely local URLs must still be accepted.
+foreach (['index.php', 'index.php?view=day&area=2', 'http://localhost/index.php', '/edit_entry.php?id=3'] as $url)
+{
+  check(\MRBS\url_validate_local($url) === $url, "url_validate_local() must accept '$url'");
 }
 
 class SmtpWithoutTls extends SMTP

@@ -574,10 +574,26 @@ function url_path() : string
  */
 function url_validate_local(string $url) : ?string
 {
+  // Browsers normalise backslashes to forward slashes and treat a leading "//" as the start
+  // of a host, so values such as "/\evil.com", "\\evil.com" and "//evil.com" are sent off-site.
+  // parse_url() does not do this: it reports them as a path with no host, so they would slip
+  // past the component check below and allow an open redirect.  Reject them up front.
+  if ((strpos($url, '\\') !== false) || (strncmp($url, '//', 2) === 0))
+  {
+    return null;
+  }
+
   // Check that it's a well-formed URL
   if (false === ($parsed_url = parse_url($url)))
   {
     trigger_error('Cannot parse URL "' . $url . '"', E_USER_WARNING);
+    return null;
+  }
+
+  // A URL with a scheme but no host (eg "https:/evil.com", where the host has ended up in the
+  // path) can be resolved to an external host by some browsers, so treat it as non-local.
+  if (isset($parsed_url['scheme']) && !isset($parsed_url['host']))
+  {
     return null;
   }
 
