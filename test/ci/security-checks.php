@@ -152,6 +152,10 @@ foreach ([
   'http://[::1]/x',
   'http://10.0.0.1/x',
   'http://169.254.169.254/latest/meta-data/',
+  'http://100.64.0.1/x',
+  'http://[::ffff:127.0.0.1]/x',
+  'http://[64:ff9b::7f00:1]/x',
+  'http://[2002:7f00:1::]/x',
   'http://localhost/x',
 ] as $url)
 {
@@ -161,6 +165,41 @@ foreach ([
 foreach (['http://93.184.216.34/x', 'https://93.184.216.34/calendar.ics'] as $url)
 {
   check(\MRBS\url_validate_remote($url) === $url, "url_validate_remote() must accept '$url'");
+}
+check(\MRBS\ip_is_public('2606:4700:4700::1111'), 'A public IPv6 address must be accepted');
+
+// The fetch must connect to the address that was checked, not look the host up again (DNS
+// rebinding), and must not follow redirects.  Test this against a throwaway local server.
+$router = tempnam(sys_get_temp_dir(), 'router');
+file_put_contents($router, '<?php
+if ($_SERVER["REQUEST_URI"] === "/redirect") { header("Location: /ok"); exit; }
+echo $_SERVER["HTTP_HOST"];
+');
+$socket = stream_socket_server('tcp://127.0.0.1:0');
+$address = stream_socket_get_name($socket, false);
+$port = substr(strrchr($address, ':'), 1);
+fclose($socket);
+$server_process = proc_open('exec ' . escapeshellarg(PHP_BINARY) . " -S $address " . escapeshellarg($router),
+                            [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
+for ($i = 0; ($i < 100) && !($connection = @stream_socket_client("tcp://$address")); $i++)
+{
+  usleep(50000);
+}
+try
+{
+  // '.invalid' never resolves, so this only works if the given address is used
+  $handle = \MRBS\open_url_at_ip("http://pinned.invalid:$port/ok", '127.0.0.1');
+  check($handle !== false, 'The fetch must connect to the given address');
+  check(stream_get_contents($handle) === "pinned.invalid:$port", 'The fetch must send the original host');
+  check(\MRBS\open_url_at_ip("http://pinned.invalid:$port/redirect", '127.0.0.1') === false,
+        'Redirects must not be followed');
+  check(\MRBS\open_remote_url("http://127.0.0.1:$port/ok") === false,
+        'open_remote_url() must not fetch from a non-public address');
+}
+finally
+{
+  proc_terminate($server_process);
+  unlink($router);
 }
 
 class SmtpWithoutTls extends SMTP

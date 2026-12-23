@@ -621,6 +621,9 @@ function url_validate_local(string $url) : ?string
 /**
  * Validate that a given URL is *not* a local URL.  Useful for preventing Server Side Request Forgery attacks.
  *
+ * Note that this only checks the URL.  Use open_remote_url() to fetch it, because a host name can
+ * resolve to a different address by the time that it is fetched (DNS rebinding).
+ *
  * @return string|null The URL if it is a remote URL, otherwise null.
  */
 function url_validate_remote(string $url) : ?string
@@ -631,10 +634,21 @@ function url_validate_remote(string $url) : ?string
     return null;
   }
 
+  return (empty(url_resolve_public($url))) ? null : $url;
+}
+
+
+/**
+ * Get the IP addresses of the host in an http(s) URL, provided that they are all public ones.
+ *
+ * @return string[] The IP addresses, or an empty array if the URL must not be fetched.
+ */
+function url_resolve_public(string $url) : array
+{
   // Check that we can parse the URL
   if (false === ($url_components = parse_url($url)))
   {
-    return null;
+    return array();
   }
 
   // Only allow http(s).  An allow list (rather than a deny list) keeps out SSRF and local-file
@@ -642,38 +656,131 @@ function url_validate_remote(string $url) : ?string
   // of which would otherwise let an attacker wrap and fetch an arbitrary host).
   if (!isset($url_components['scheme']) || !in_arrayi($url_components['scheme'], array('http', 'https')))
   {
-    return null;
+    return array();
   }
 
   // There must be a host, and it must be well-formed.  Strip the brackets from an IPv6 literal.
   if (!isset($url_components['host']) || ($url_components['host'] === ''))
   {
-    return null;
+    return array();
   }
   $host = trim($url_components['host'], '[]');
   if ((false === filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) &&
       (false === filter_var($host, FILTER_VALIDATE_IP)))
   {
-    return null;
+    return array();
   }
 
   // Resolve the host and reject it if any address it points to is not a public one.  This blocks
   // 'localhost', loopback, private, link-local and reserved addresses given directly (eg 127.1,
   // 2130706433, [::1]) or via a hostname that resolves to them, for both IPv4 and IPv6.
   $ips = host_resolve_ips($host);
-  if (empty($ips))
-  {
-    return null;
-  }
   foreach ($ips as $ip)
   {
-    if (false === filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE))
+    if (!ip_is_public($ip))
     {
-      return null;
+      return array();
     }
   }
 
-  return $url;
+  return $ips;
+}
+
+
+/**
+ * Determine whether an IP address is a public one.
+ */
+function ip_is_public(string $ip) : bool
+{
+  if (false === filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE))
+  {
+    return false;
+  }
+
+  // The filter flags do not cover every range that is not public, and what they do cover
+  // depends on the PHP version.
+  if (false !== filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4))
+  {
+    // Shared (carrier-grade NAT), protocol assignment, benchmarking and multicast ranges
+    foreach (array('100.64.0.0/10', '192.0.0.0/24', '198.18.0.0/15', '224.0.0.0/4') as $cidr)
+    {
+      if (ip_cidr_check($ip, $cidr))
+      {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // For IPv6 only allow global unicast addresses (2000::/3), which excludes IPv4-mapped and
+  // NAT64 addresses, and exclude Teredo (2001::/32) and 6to4 (2002::/16), which embed an
+  // IPv4 address.
+  $packed = inet_pton($ip);
+  return ((ord($packed[0]) & 0xe0) === 0x20) &&
+         (substr($packed, 0, 4) !== "\x20\x01\x00\x00") &&
+         (substr($packed, 0, 2) !== "\x20\x02");
+}
+
+
+/**
+ * Open a remote http(s) URL for reading.  The host is resolved once, its addresses are checked
+ * and the connection is made to one of those addresses, so that a second DNS lookup cannot send
+ * the request somewhere else (DNS rebinding).  Redirects are not followed.
+ *
+ * @return resource|false The stream, or false if the URL must not be or could not be fetched.
+ */
+function open_remote_url(string $url)
+{
+  foreach (url_resolve_public($url) as $ip)
+  {
+    if (false !== ($handle = open_url_at_ip($url, $ip)))
+    {
+      return $handle;
+    }
+  }
+
+  return false;
+}
+
+
+/**
+ * Open an http(s) URL for reading, connecting to the given IP address rather than looking up the
+ * host.  The host in the URL is still used for the Host header and for TLS (SNI and certificate
+ * verification).  Performs no checks on the address: use open_remote_url().
+ *
+ * @return resource|false The stream, or false if there was no successful (2xx) response.
+ */
+function open_url_at_ip(string $url, string $ip)
+{
+  $parts = parse_url($url);
+  $host = $parts['host'];
+  $host_header = $host . ((isset($parts['port'])) ? ':' . $parts['port'] : '');
+  $parts['host'] = (false === strpos($ip, ':')) ? $ip : "[$ip]";
+  unset($parts['fragment']);
+
+  $context = stream_context_create(array(
+      'http' => array(
+          'header'          => "Host: $host_header\r\n",
+          'follow_location' => 0,
+          'timeout'         => 30
+        ),
+      'ssl' => array('peer_name' => trim($host, '[]'))
+    ));
+
+  if (false === ($handle = fopen(build_url($parts), 'rb', false, $context)))
+  {
+    return false;
+  }
+
+  // An unfollowed redirect counts as a successful open, so check the status
+  $meta_data = stream_get_meta_data($handle);
+  if (!preg_match('/^HTTP\/\S+\s+2\d\d/', $meta_data['wrapper_data'][0] ?? ''))
+  {
+    fclose($handle);
+    return false;
+  }
+
+  return $handle;
 }
 
 

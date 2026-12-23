@@ -1270,11 +1270,15 @@ if (!empty($import))
         $n_success = 0;
         $n_failure = 0;
 
-        // Disable redirect-following for remote fetches: the destination was validated by
-        // url_validate_remote(), but a malicious server could otherwise redirect the fetch to an
-        // internal address after the check.  (The option is ignored by non-HTTP wrappers.)
-        $context = stream_context_create(array('http' => array('follow_location' => 0, 'timeout' => 30)));
-        $handle = fopen($details['wrapper'] . '://' . $file['tmp_name'], 'rb', false, $context);
+        // Remote files must be opened with open_remote_url(), which guards against SSRF
+        if (in_array($details['wrapper'], array('http', 'https')))
+        {
+          $handle = open_remote_url($file['name']);
+        }
+        else
+        {
+          $handle = fopen($details['wrapper'] . '://' . $file['tmp_name'], 'rb');
+        }
 
         if ($handle === false)
         {
