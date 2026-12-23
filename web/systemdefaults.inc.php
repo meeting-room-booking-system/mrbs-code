@@ -1107,9 +1107,10 @@ $auth["session"] = "php"; // How to get and keep the user ID. One of
 
 // Configuration parameters for 'cookie' session scheme
 
-// The encryption secret key for the session tokens. You are strongly
-// advised to change this if you use this session scheme
-$auth["session_cookie"]["secret"] = "This isn't a very good secret!";
+// The secret key used to sign the session cookies.  Leave it empty to have MRBS
+// generate a random one and keep it in the database, or set your own long random
+// string.  Anyone who knows it can log in as any user.
+$auth["session_cookie"]["secret"] = '';
 // The expiry time of a session, in seconds. Set to 0 to use session cookies
 $auth["session_cookie"]["session_expire_time"] = (60*60*24*30); // 30 days
 // Whether to include the user's IP address in their session cookie.
@@ -1696,9 +1697,9 @@ $auth['allow_custom_html'] = false;
 // full admin access).
 $allow_cli = false;
 
-// Set to true if you want usernames and passwords submitted in the login form to be
-// recorded in the error log as part of the $_POST variable.  Otherwise they are
-// replaced by '****', unless they are the empty string ''.
+// Set to true if you want usernames, passwords and keys submitted to MRBS to be
+// recorded in the error log as part of the $_GET and $_POST variables.  Otherwise
+// they are replaced by '****', unless they are the empty string ''.
 $auth['log_credentials'] = false;
 
 // A list of usernames allowed to use check_lanuage.php. Note, they also have to be admins.

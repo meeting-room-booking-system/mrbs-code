@@ -85,6 +85,15 @@ function ldap_get_entries($ldap, $result)
 }
 }
 
+namespace MRBS\SessionHandler {
+// Record the cookies that are set.  PHP 7.3 and later pass an array of options.
+function setcookie($name, $value = '', $options = 0)
+{
+  $GLOBALS['test_cookies'][$name] = ['value' => $value, 'expires' => is_array($options) ? $options['expires'] : $options];
+  return true;
+}
+}
+
 namespace MRBS {
 // url_base() normally lives in init.inc, which performs runtime side effects (sessions, database
 // access) that we do not want in this harness.  Provide a fixed base so that url_validate_local()
@@ -201,6 +210,53 @@ finally
   proc_terminate($server_process);
   unlink($router);
 }
+
+// The multisite site name is used in a file path, so must be a single directory name
+foreach (['..', '.', '', '../x', 'a/b', '..\\x', "a\0b", ['a']] as $site)
+{
+  check(!is_valid_site_name($site), 'Unsafe site name must be rejected: ' . var_export($site, true));
+}
+foreach (['a', 'site-1', 'example.com', 'Room Bookings'] as $site)
+{
+  check(is_valid_site_name($site), "Site name '$site' must be accepted");
+}
+
+// Passwords and keys must not be written to the error log
+$redact = new \ReflectionMethod(\MRBS\Errors\Errors::class, 'redactCredentials');
+$redact->setAccessible(true);
+$secrets = ['username' => 'u', 'password' => 'p', 'password0' => 'p0', 'password1' => 'p1', 'kiosk_password' => 'k', 'key' => 'r'];
+$redacted = $redact->invoke(null, $secrets + ['id' => '1']);
+foreach (array_keys($secrets) as $name)
+{
+  check($redacted[$name] === '****', "'$name' must be redacted from logs");
+}
+check($redacted['id'] === '1', 'Other variables must still be logged');
+
+// Each cookie session must keep its own expiry time, whatever other sessions are doing
+function write_cookie_session(\MRBS\SessionHandler\SessionHandlerCookie $handler, string $id, int $lifetime, bool $read) : int
+{
+  session_set_cookie_params($lifetime);
+  session_start();
+  $_SESSION = [];
+  if ($read)
+  {
+    $_COOKIE[$id] = $GLOBALS['test_cookies'][$id]['value'];
+    check($handler->read($id) !== '', 'The session cookie must be readable');
+    $_SESSION = [];
+  }
+  $handler->write($id, 'test|i:1;');
+  session_abort();
+  return $GLOBALS['test_cookies'][$id]['expires'];
+}
+$handler = new \MRBS\SessionHandler\SessionHandlerCookie('test secret');
+$now = time();
+$first = write_cookie_session($handler, 'first', 100, false);
+$second = write_cookie_session($handler, 'second', 1000, false);
+check(($first >= $now + 100) && ($first <= time() + 100), 'A new session must expire after its lifetime');
+check(($second >= $now + 1000) && ($second <= time() + 1000), 'Each new session must have its own expiry time');
+$handler = new \MRBS\SessionHandler\SessionHandlerCookie('test secret');
+check(write_cookie_session($handler, 'first', 1000, true) === $first, 'An existing session must keep its expiry time');
+check(write_cookie_session($handler, 'browser', 0, false) === 0, 'A lifetime of 0 must last until the browser closes');
 
 class SmtpWithoutTls extends SMTP
 {

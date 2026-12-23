@@ -340,3 +340,17 @@ if (!function_exists('str_ends_with'))  // Introduced in PHP 8.0
     }
   }
 }
+
+
+/**
+ * Check that a multisite site name is the name of a single directory, so that it can't be used to
+ * reach files outside the sites directory.
+ *
+ * @param mixed $site
+ */
+function is_valid_site_name($site) : bool
+{
+  return is_string($site) &&
+         !in_array($site, array('', '.', '..'), true) &&
+         (strpbrk($site, "/\\\0") === false);
+}
