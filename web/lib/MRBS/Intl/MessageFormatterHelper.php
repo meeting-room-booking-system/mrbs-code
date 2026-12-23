@@ -141,18 +141,23 @@ class MessageFormatterHelper
   }
 
 
+  // Split the pattern into literal text and top-level argument arrays.  Nested
+  // braces are preserved within their enclosing argument for subsequent parsing.
   public static function tokenizePattern($pattern, bool $inPlural = false)
   {
     $tokens = [];
     $start = 0;
     $depth = 0;
     $quoted = false;
+    // Track whether # is special at each brace depth, including nested selects.
     $pluralStack = [$inPlural];
     $length = \strlen($pattern);
     for ($pos = 0; $pos < $length; ++$pos) {
       $char = $pattern[$pos];
       if ("'" === $char) {
         $next = $pattern[$pos + 1] ?? '';
+        // A doubled apostrophe is literal.  Otherwise quoting starts only
+        // before syntax characters and ends at the next single apostrophe.
         if ("'" === $next) {
           ++$pos;
         } elseif ($quoted) {
@@ -172,6 +177,8 @@ class MessageFormatterHelper
         }
         ++$depth;
         $plural = end($pluralStack);
+        // Plural and ordinal arguments enable #; select disables it.  Other
+        // braces inherit their enclosing context, such as a plural branch.
         if (preg_match('/^\{\s*[^,{}]+,\s*(plural|selectordinal|select)\s*,/', substr($pattern, $pos), $matches)) {
           $plural = 'select' !== $matches[1];
         }
