@@ -166,6 +166,11 @@ class MessageFormatter
         return implode('', $tokens);
     }
 
+
+  /**
+   * Unescape ICU apostrophe quoting in literal text and, in a plural branch,
+   * replace unquoted # with the formatted plural number.
+   */
     private static function formatText(string $text, ?string $number): string
     {
         $result = '';
@@ -175,6 +180,8 @@ class MessageFormatter
             $char = $text[$i];
             if ("'" === $char) {
                 $next = $text[$i + 1] ?? '';
+                // Two apostrophes produce one literal apostrophe; a single one
+                // quotes syntax only when followed by a special character.
                 if ("'" === $next) {
                     $result .= "'";
                     ++$i;
