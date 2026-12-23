@@ -1,4 +1,137 @@
-commit 40564dcc4 (HEAD -> main)
+commit 6cfccd5e8 (HEAD -> main)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:29:24 2026 +0000
+
+    Update version number for release of 1.14.2
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ web/version_num.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1778150fa
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:25:23 2026 +0000
+
+    Give each cookie session its own expiry time
+    
+    The cookie session scheme kept one session_id and session_expiry pair in
+    the variables table for the whole site.  Each user's requests overwrote
+    it, so a session could be given another session's expiry time.  On
+    databases without the unique key on variable_name a row was added for
+    every save, and the oldest was read back.
+    
+    The expiry time is already stored in the session cookie, so keep it from
+    there.  A new session is given the same lifetime as the session cookie.
+    The two variables are no longer used.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ test/ci/security-checks.php                  | 35 +++++++
+ web/lib/MRBS/Session/SessionCookie.php       |  1 -
+ .../SessionHandler/SessionHandlerCookie.php  | 90 +++---------------
+ 3 files changed, 48 insertions(+), 78 deletions(-)
+
+commit 231d1c2a0
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:06:38 2026 +0000
+
+    Pin third party GitHub Actions to commit SHAs
+    
+    A tag can be moved to different code, and these actions run in workflows
+    with permission to write and delete packages.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ .github/workflows/cleanup-images.yml | 2 +-
+ .github/workflows/docker-image.yml   | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+commit f22fa20b3
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:06:37 2026 +0000
+
+    Fix cookie sessions not being tied to the user's IP address
+    
+    write() did not declare $server as global, so the address stored in the
+    cookie was always null and $auth['session_cookie']['include_ip'] had no
+    effect.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ UPGRADE.md                                           | 3 +++
+ web/lib/MRBS/SessionHandler/SessionHandlerCookie.php | 2 ++
+ 2 files changed, 5 insertions(+)
+
+commit 73235a8e6
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:06:36 2026 +0000
+
+    Remove the default secret for cookie sessions
+    
+    The cookie session scheme signed cookies with a secret that is public, so
+    on sites which had not changed it anyone could forge a cookie for any
+    user, and the forged data is unserialized.
+    
+    If no secret is configured, or it is the old default, generate a random
+    one and keep it in the variables table.  A configured secret is still
+    used.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ UPGRADE.md                             |  8 +++
+ web/lib/MRBS/Session/SessionCookie.php | 65 +++++++++++++++++++++++-
+ web/systemdefaults.inc.php             |  7 +--
+ 3 files changed, 76 insertions(+), 4 deletions(-)
+
+commit 6f4f725a0
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:06:18 2026 +0000
+
+    Stop passwords and keys being written to the error log
+    
+    Only the username and password were redacted from the logged form data.
+    Also redact new and kiosk passwords and password reset and report keys,
+    and redact the query string as well as POST data, unless
+    $auth['log_credentials'] is set.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ test/ci/security-checks.php    | 11 ++++++++++
+ web/lib/MRBS/Errors/Errors.php | 37 ++++++++++++++++++--------------
+ web/systemdefaults.inc.php     |  6 +++---
+ 3 files changed, 35 insertions(+), 19 deletions(-)
+
+commit 192eb357c
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:06:17 2026 +0000
+
+    Fix path traversal in the multisite site parameter
+    
+    The site parameter was used unchecked in the path of the site's config
+    file, so it could be used to include a config.inc.php file from outside
+    the sites directory.  Only accept the name of a single directory.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ test/ci/security-checks.php | 10 ++++++++++
+ web/functions_global.inc    | 14 ++++++++++++++
+ web/site_config.inc         |  7 +++++++
+ 3 files changed, 31 insertions(+)
+
+commit db122bbee (tag: v1.14.1, origin/main, origin/HEAD)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:49:34 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.14.1
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ ChangeLog | 358 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ NEWS.md   |  22 ++++
+ 2 files changed, 377 insertions(+), 3 deletions(-)
+
+commit 40564dcc4
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Wed Dec 23 14:47:33 2026 +0000
 
@@ -74,7 +207,7 @@ Date:   Wed Dec 23 14:34:54 2026 +0000
     
     Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
 
-commit da1a42d07 (origin/main, origin/HEAD)
+commit da1a42d07
 Merge: 89069e799 4f2ac4b32
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Wed Dec 23 14:32:20 2026 +0000
@@ -102,7 +235,7 @@ Date:   Wed Dec 23 14:28:20 2026 +0000
  AGENTS.md | 1 +
  1 file changed, 1 insertion(+)
 
-commit 9cf263f74 (harden-url-validation)
+commit 9cf263f74
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Wed Dec 23 14:28:16 2026 +0000
 

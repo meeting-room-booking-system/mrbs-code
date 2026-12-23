@@ -5,6 +5,24 @@ Legend:
 - **[*]** Improved/changed feature
 - **[-]** Bug fixed (we hope)
 
+## Version 1.14.2 (Wed 23rd December 2026):
+
+- **[-]** Fix path traversal in the multisite site parameter, which could be used to
+  include a config file from outside the sites directory.
+
+- **[-]** Remove the default secret for cookie sessions, which allowed session
+  cookies to be forged.  A random secret is now generated if none is configured.
+  See UPGRADE.md.
+
+- **[-]** Fix cookie sessions not being tied to the user's IP address, so that
+  $auth['session_cookie']['include_ip'] now works.  See UPGRADE.md.
+
+- **[-]** Stop passwords and keys being written to the error log.
+
+- **[-]** Fix bug where a cookie session could be given another session's expiry
+  time, and a row could be added to the variables table every time a session was
+  saved.
+
 ## Version 1.14.1 (Wed 23rd December 2026):
 
 - **[-]** Fix open redirect which allowed a crafted link to send users to another
