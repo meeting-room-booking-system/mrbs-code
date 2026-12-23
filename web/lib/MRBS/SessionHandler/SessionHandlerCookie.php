@@ -3,8 +3,6 @@ declare(strict_types=1);
 namespace MRBS\SessionHandler;
 
 use MRBS\Errors\Errors;
-use function MRBS\_tbl;
-use function MRBS\db;
 
 // Suppress deprecation notices until we get to requiring at least PHP 8
 // because union types, needed for the return types of read() and gc(), are
@@ -37,6 +35,8 @@ class SessionHandlerCookie extends SessionHandlerAbstract
   private $algo;
   private $include_ip;
   private $secret;
+  // The expiry times of the sessions that have been read, indexed by session id
+  private $expiries = array();
 
 
   public function __construct(
@@ -118,6 +118,8 @@ class SessionHandlerCookie extends SessionHandlerAbstract
       // Decode the data so that we can check the expiry time and IP address
       session_decode($data);
       $this->validateSession();
+      // Remember when this session expires, so that write() can keep the same time
+      $this->expiries[$id] = $_SESSION['_expiry'];
       // Everything looks OK.  Clear the internal data keys and return the data.
       unset($_SESSION['_ip']);
       unset($_SESSION['_expiry']);
@@ -146,11 +148,16 @@ class SessionHandlerCookie extends SessionHandlerAbstract
     session_decode($data);
     assert(!isset($_SESSION['_expiry']), "'_expiry' is a reserved data key");
     assert(!isset($_SESSION['_ip']), "'_ip' is a reserved data key");
-    // Set the expiry to be the same as the session cookie expiry, or else 0 for browser close
-    $expiry = self::getExpiry();
-    if ($expiry === false)
+    // An existing session keeps its expiry time.  A new one is given the same lifetime as the
+    // session cookie, where 0 means until the browser is closed.
+    if (isset($this->expiries[$id]))
     {
-      throw new \Exception('Session expiry time not set');
+      $expiry = $this->expiries[$id];
+    }
+    else
+    {
+      $lifetime = session_get_cookie_params()['lifetime'];
+      $expiry = ($lifetime === 0) ? 0 : time() + $lifetime;
     }
     $_SESSION['_expiry'] = $expiry;
     if ($this->include_ip)
@@ -194,77 +201,6 @@ class SessionHandlerCookie extends SessionHandlerAbstract
     }
 
     return hash_hmac($algo, $data, $key);
-  }
-
-
-  public static function updateExpiry(string $id, int $expiry) : void
-  {
-    $old_id = self::getId();
-    if (($old_id === false) || ($old_id !== $id))
-    {
-      self::setId($id);
-      self::setExpiry($expiry);
-    }
-  }
-
-
-  /**
-   * Get the session expiry time from the database.
-   *
-   * @return false|int Returns the session expiry time in seconds, or FALSE if the session expiry time is not set.
-   */
-  private static function getExpiry()
-  {
-    $result = self::getVariable('session_expiry');
-    return ($result === false) ? false : intval($result);
-  }
-
-
-  /**
-   *  Get the session ID from the database.
-   *
-   * @return false|string Returns the session ID, or FALSE if the session ID is not set.
-   */
-  private static function getId()
-  {
-    return self::getVariable('session_id');
-  }
-
-
-  /**
-   * Get a variable from the variables table.
-   *
-   * @return false|string Returns the variable value, or FALSE if the variable is not set.
-   */
-  private static function getVariable(string $name)
-  {
-    $sql_params = [':variable_name' => $name];
-    $sql = "SELECT variable_content
-              FROM " . _tbl('variables') . "
-             WHERE variable_name=:variable_name
-             LIMIT 1";
-    return db()->query_scalar_non_bool($sql, $sql_params);
-  }
-
-
-  private static function setExpiry(int $expiry) : void
-  {
-    self::setVariable('session_expiry', (string)$expiry);
-  }
-
-
-  private static function setId(string $id) : void
-  {
-    self::setVariable('session_id', $id);
-  }
-
-
-  private static function setVariable(string $name, string $value) : void
-  {
-    $sql_params = [];
-    $data = ['variable_name' => $name, 'variable_content' => $value];
-    $sql = db()->syntax_upsert($data, _tbl('variables'), $sql_params, 'variable_name', ['id'], true);
-    db()->command($sql, $sql_params);
   }
 
 
