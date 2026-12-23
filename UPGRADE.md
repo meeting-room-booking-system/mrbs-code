@@ -18,6 +18,19 @@ MRBS database upgrades are in general not backwards compatible, ie you won't be 
 See [INSTALL.md](INSTALL.md) for advice about creating a fresh `config.inc.php`
 when upgrading MRBS, especially for a major version change.
 
+## Upgrading to MRBS 1.14.1
+
+Importing a calendar from a URL is now restricted, to stop it being used to reach
+files or services that should not be accessible:
+
+- Only `http` and `https` URLs are accepted.
+- The host must have a public address. Calendars on `localhost` or on a private or
+  intranet address can no longer be imported by URL.
+- Redirects are not followed, so use the final URL of the calendar.
+- The web server must be able to connect directly to the calendar's host.
+
+If a calendar can no longer be imported by URL, download it and import it as a file.
+
 ## Upgrading to MRBS 1.14.0
 
 - Config authentication no longer provides example accounts by default. Configure

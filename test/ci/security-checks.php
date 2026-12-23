@@ -85,6 +85,16 @@ function ldap_get_entries($ldap, $result)
 }
 }
 
+namespace MRBS {
+// url_base() normally lives in init.inc, which performs runtime side effects (sessions, database
+// access) that we do not want in this harness.  Provide a fixed base so that url_validate_local()
+// can be exercised in isolation.
+function url_base() : string
+{
+  return 'http://localhost/';
+}
+}
+
 namespace {
 
 use MRBS\Auth\AuthConfig;
@@ -104,6 +114,7 @@ if (!defined('LDAP_ESCAPE_FILTER'))
 require MRBS_ROOT . '/lib/autoload.inc';
 require MRBS_ROOT . '/functions_global.inc';
 require MRBS_ROOT . '/systemdefaults.inc.php';
+require MRBS_ROOT . '/functions.inc';
 
 function check($condition, $message)
 {
@@ -111,6 +122,84 @@ function check($condition, $message)
   {
     throw new \RuntimeException($message);
   }
+}
+
+// url_validate_local() must reject open-redirect payloads that browsers resolve to an external
+// host even though parse_url() reports them as a mere path (open redirect via target_url/returl).
+foreach (['/\evil.com', '\\\\evil.com', '/\/evil.com', '//evil.com', 'https:/evil.com', 'http:/\evil.com'] as $url)
+{
+  check(\MRBS\url_validate_local($url) === null, "url_validate_local() must reject '$url'");
+}
+// ...but genuinely local URLs must still be accepted.
+foreach (['index.php', 'index.php?view=day&area=2', 'http://localhost/index.php', '/edit_entry.php?id=3'] as $url)
+{
+  check(\MRBS\url_validate_local($url) === $url, "url_validate_local() must accept '$url'");
+}
+
+// url_validate_remote() must reject SSRF/local-file vectors in the iCalendar import-by-URL feature:
+// non-http(s) schemes and stream wrappers, and hosts that resolve to a non-public address (given
+// directly or via a name such as 'localhost').
+foreach ([
+  'file:///etc/passwd',
+  'php://filter/convert.base64-encode/resource=/etc/passwd',
+  'compress.zlib://http://example.com/x',
+  'ftp://example.com/x',
+  'data://text/plain;base64,QQ==',
+  'phar://x/y',
+  'http://127.0.0.1/x',
+  'http://127.1/x',
+  'http://2130706433/x',
+  'http://[::1]/x',
+  'http://10.0.0.1/x',
+  'http://169.254.169.254/latest/meta-data/',
+  'http://100.64.0.1/x',
+  'http://[::ffff:127.0.0.1]/x',
+  'http://[64:ff9b::7f00:1]/x',
+  'http://[2002:7f00:1::]/x',
+  'http://localhost/x',
+] as $url)
+{
+  check(\MRBS\url_validate_remote($url) === null, "url_validate_remote() must reject '$url'");
+}
+// ...but a public http(s) URL must still be accepted.
+foreach (['http://93.184.216.34/x', 'https://93.184.216.34/calendar.ics'] as $url)
+{
+  check(\MRBS\url_validate_remote($url) === $url, "url_validate_remote() must accept '$url'");
+}
+check(\MRBS\ip_is_public('2606:4700:4700::1111'), 'A public IPv6 address must be accepted');
+
+// The fetch must connect to the address that was checked, not look the host up again (DNS
+// rebinding), and must not follow redirects.  Test this against a throwaway local server.
+$router = tempnam(sys_get_temp_dir(), 'router');
+file_put_contents($router, '<?php
+if ($_SERVER["REQUEST_URI"] === "/redirect") { header("Location: /ok"); exit; }
+echo $_SERVER["HTTP_HOST"];
+');
+$socket = stream_socket_server('tcp://127.0.0.1:0');
+$address = stream_socket_get_name($socket, false);
+$port = substr(strrchr($address, ':'), 1);
+fclose($socket);
+$server_process = proc_open('exec ' . escapeshellarg(PHP_BINARY) . " -S $address " . escapeshellarg($router),
+                            [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
+for ($i = 0; ($i < 100) && !($connection = @stream_socket_client("tcp://$address")); $i++)
+{
+  usleep(50000);
+}
+try
+{
+  // '.invalid' never resolves, so this only works if the given address is used
+  $handle = \MRBS\open_url_at_ip("http://pinned.invalid:$port/ok", '127.0.0.1');
+  check($handle !== false, 'The fetch must connect to the given address');
+  check(stream_get_contents($handle) === "pinned.invalid:$port", 'The fetch must send the original host');
+  check(\MRBS\open_url_at_ip("http://pinned.invalid:$port/redirect", '127.0.0.1') === false,
+        'Redirects must not be followed');
+  check(\MRBS\open_remote_url("http://127.0.0.1:$port/ok") === false,
+        'open_remote_url() must not fetch from a non-public address');
+}
+finally
+{
+  proc_terminate($server_process);
+  unlink($router);
 }
 
 class SmtpWithoutTls extends SMTP

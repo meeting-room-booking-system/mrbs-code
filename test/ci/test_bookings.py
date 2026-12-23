@@ -32,6 +32,14 @@ class TestBookingLifecycle:
     html = alice.get("index.php?view=day&year=2030&month=2&day=4&area=1")
     assert self.NAME not in html
 
+  def test_cannot_edit_another_users_booking(self, alice):
+    # Change the id in alice's own form to that of bob's Board Meeting (id 2)
+    form = edit_form(alice, "id=1")
+    html = alice.submit(form, {"id": "2", "name": "CI Hijacked Booking", **room_ids(ROOM_A)})
+    assert "Access Denied" in html
+    assert alice.booking_ids("CI Hijacked Booking") == []
+    assert "Board Meeting" in alice.get("view_entry.php?id=2")
+
   def test_conflicting_booking_rejected(self, alice):
     # Team Standup (Room A, Mon 2030-01-14 09:00-10:00) already exists
     form = edit_form(alice, f"year=2030&month=1&day=14&hour=9&minute=0&area=1&room={ROOM_A}")

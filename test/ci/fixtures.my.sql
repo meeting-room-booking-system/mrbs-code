@@ -8,7 +8,9 @@ INSERT INTO mrbs_users (id, level, name, display_name, password_hash, email) VAL
   (1, 2, 'admin', 'Admin User', '$2y$12$C4It44IjJ.jNA9lJ3RKaBOpr//xkSq9eYDQN3Cv/C.Yu1RZAdnDAe', 'admin@example.com'),
   (2, 1, 'alice', 'Alice Example', '$2y$12$C4It44IjJ.jNA9lJ3RKaBOpr//xkSq9eYDQN3Cv/C.Yu1RZAdnDAe', 'alice@example.com'),
   (3, 1, 'bob', 'Bob Example', '$2y$12$C4It44IjJ.jNA9lJ3RKaBOpr//xkSq9eYDQN3Cv/C.Yu1RZAdnDAe', 'bob@example.com'),
-  (4, 2, 'otheradmin', 'Other Admin', '$2y$12$C4It44IjJ.jNA9lJ3RKaBOpr//xkSq9eYDQN3Cv/C.Yu1RZAdnDAe', 'otheradmin@example.com');
+  (4, 2, 'otheradmin', 'Other Admin', '$2y$12$C4It44IjJ.jNA9lJ3RKaBOpr//xkSq9eYDQN3Cv/C.Yu1RZAdnDAe', 'otheradmin@example.com'),
+  -- A level above the other admins ("user admin"), who must not be able to edit this user
+  (5, 3, 'superadmin', 'Super Admin', '$2y$12$C4It44IjJ.jNA9lJ3RKaBOpr//xkSq9eYDQN3Cv/C.Yu1RZAdnDAe', 'superadmin@example.com');
 
 INSERT INTO mrbs_area
   (id, area_name, sort_key, timezone, resolution, default_duration,

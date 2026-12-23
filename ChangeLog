@@ -1,4 +1,356 @@
-commit df8e47a76 (HEAD -> main)
+commit 40564dcc4 (HEAD -> main)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:47:33 2026 +0000
+
+    Update version number for release of 1.14.1
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ web/version_num.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit dba930877
+Merge: 0b7ad1aa0 da1a42d07
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:44:26 2026 +0000
+
+    Merge remote-tracking branch 'origin/main'
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+commit 0b7ad1aa0
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:43:12 2026 +0000
+
+    Fix disclosure of other users' bookings by editing by id
+    
+    A user could submit the booking form with the id of somebody else's
+    booking.  Only the user the booking would belong to afterwards was
+    checked, so the edit went ahead until the old booking could not be
+    deleted, and was then rolled back.  Any change notification had already
+    been queued and was still sent, so sites which email the booker on changes
+    disclosed the other booking's details.
+    
+    - Require write access to the existing booking before editing it.
+    - Discard queued emails when an edit is rolled back.
+    - Add a functional test for editing another user's booking.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ test/ci/test_bookings.py   |  8 ++++++++
+ web/edit_entry_handler.php | 19 ++++++++++++++++---
+ web/lib/MRBS/MailQueue.php | 10 ++++++++++
+ 3 files changed, 34 insertions(+), 3 deletions(-)
+
+commit c58f69dfd
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:37:16 2026 +0000
+
+    Fix privilege escalation when editing users
+    
+    A user admin could edit a user with a higher level than their own, and so
+    reset their password or lower their level.  This only affects sites with
+    more than one level of administrator able to edit users.  The level was
+    only checked when deleting a user, and to stop a level being raised above
+    the editor's own.
+    
+    Refuse both to show the edit form for, and to update, a user with a higher
+    level, and no longer link to the form from the user list.  Add a functional
+    test, with a level 3 user in the fixtures.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ test/ci/fixtures.my.sql |  4 +++-
+ test/ci/test_users.py   | 22 ++++++++++++++++++++++
+ web/edit_users.php      | 28 +++++++++++++++++++++++++---
+ 3 files changed, 50 insertions(+), 4 deletions(-)
+
+commit 8663e8ac1
+Merge: 646defebd 9cf263f74
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:34:54 2026 +0000
+
+    Merge branch 'harden-url-validation'
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+commit da1a42d07 (origin/main, origin/HEAD)
+Merge: 89069e799 4f2ac4b32
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 23 14:32:20 2026 +0000
+
+    Merge remote-tracking branch 'origin/main'
+
+commit 89069e799 (origin/messageformatter)
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 23 14:30:29 2026 +0000
+
+    Add comments.
+
+ web/lib/MRBS/Intl/MessageFormatter.php       | 7 +++++++
+ web/lib/MRBS/Intl/MessageFormatterHelper.php | 7 +++++++
+ 2 files changed, 14 insertions(+)
+
+commit 646defebd
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:28:20 2026 +0000
+
+    Add the Discussions announcement to the release process in AGENTS.md
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ AGENTS.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 9cf263f74 (harden-url-validation)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:28:16 2026 +0000
+
+    Protect iCalendar import by URL against DNS rebinding
+    
+    The host was checked by url_validate_remote() and then looked up again by
+    fopen(), so a DNS server that changed its answer could send the request to
+    an internal address.
+    
+    - Resolve the host once, check the addresses and connect to one of them,
+      keeping the original host name for the Host header and TLS verification.
+    - Treat shared, benchmarking and multicast IPv4 ranges, and IPv6 addresses
+      outside global unicast or embedding an IPv4 address, as not public.
+    - Report a redirect as a failure to process the file rather than reading
+      its body.
+    - Add an upgrade note about the restrictions on import by URL.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ UPGRADE.md                  |  13 ++++
+ test/ci/security-checks.php |  39 +++++++++++
+ web/functions.inc           | 127 +++++++++++++++++++++++++++++++---
+ web/import.php              |  14 ++--
+ 4 files changed, 178 insertions(+), 15 deletions(-)
+
+commit 4f2ac4b32
+Merge: 27cabe0af 0668f4f59
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:21:20 2026 +0000
+
+    Merge branch 'main' of github.com:meeting-room-booking-system/mrbs-code
+
+commit 27cabe0af
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:19:42 2026 +0000
+
+    Document the web/ PHP coding style in AGENTS.md
+    
+    .editorconfig already covers whitespace; record the conventions it cannot
+    express (Allman braces, long array() syntax, space before the return-type
+    colon, Yoda comparisons) so they are followed consistently.
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+ AGENTS.md | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+commit d6abeecef
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:16:46 2026 +0000
+
+    Fix SSRF and arbitrary stream wrappers in iCalendar import by URL
+    
+    url_validate_remote() used a deny list that blocked only the 'file'
+    scheme and dotted-quad private IPs (with inverted logic), so an admin
+    importing from a URL could reach internal services or read local files.
+    It accepted non-http(s) schemes and stream wrappers (php://, phar://,
+    data://, and compress.zlib://http://..., which wraps and fetches an
+    arbitrary host), hosts given in decimal/short/IPv6 forms (127.1,
+    2130706433, [::1]), and names that resolve to internal addresses.
+    
+    - Allow only the http and https schemes (allow list rather than deny
+      list), which also rules out the stream-wrapper vectors above.
+    - Require a well-formed host, resolve it (IPv4 and IPv6) and reject any
+      address that is not public (loopback, private, link-local, reserved),
+      using FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE.
+    - import.php: derive the fopen() stream wrapper from the validated scheme
+      rather than the raw URL string, and disable redirect-following so a
+      server cannot redirect the fetch to an internal host after the check.
+    - Add regression tests to the CI security checks.
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+ test/ci/security-checks.php | 27 +++++++++++
+ web/functions.inc           | 89 ++++++++++++++++++++++++++++-------
+ web/import.php              | 11 ++++-
+ 3 files changed, 109 insertions(+), 18 deletions(-)
+
+commit 0668f4f59
+Merge: 5a599c3ac d27c1e690
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 23 14:11:56 2026 +0000
+
+    Merge remote-tracking branch 'origin/main'
+
+commit 5a599c3ac
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Wed Dec 23 14:11:33 2026 +0000
+
+    Separate out the user refresh procedure into a public method to make it possible to use it elsewhere.
+
+ web/lib/MRBS/Session/SessionPhp.php | 51 ++++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 20 deletions(-)
+
+commit 04f2622cb
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 14:01:19 2026 +0000
+
+    Fix open redirect in url_validate_local()
+    
+    parse_url() reports values such as '/\evil.com', '\evil.com' and
+    '//evil.com' as a path with no host, so they passed the local-URL check
+    and location_header() emitted them unchanged.  Browsers normalise
+    backslashes to forward slashes and treat a leading '//' as a host, so
+    these redirected users off-site (eg admin.php?target_url=%2F%5Cevil.com
+    followed by login).
+    
+    Reject any URL containing a backslash or beginning with '//', and any
+    URL that has a scheme but no host (eg 'https:/evil.com').  Add regression
+    tests to the CI security checks covering the exploit payloads and
+    confirming that genuine local URLs are still accepted.
+    
+    Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+ test/ci/security-checks.php | 23 +++++++++++++++++++++++
+ web/functions.inc           | 16 ++++++++++++++++
+ 2 files changed, 39 insertions(+)
+
+commit d27c1e690
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Mon Dec 21 21:41:16 2026 +0000
+
+    Fix import progress message test
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ test/ci/test_import.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit bc1302893
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Mon Dec 21 21:33:51 2026 +0000
+
+    Add sponsorship information
+
+ .github/FUNDING.yml (new) | 1 +
+ README.md                 | 5 +++++
+ 2 files changed, 6 insertions(+)
+
+commit 6d6d90257
+Merge: d6c380188 c297402c5
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 21 18:15:04 2026 +0000
+
+    Merge branch 'messageformatter'
+
+commit c297402c5
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 21 18:14:01 2026 +0000
+
+    Convert 'events_imported' and 'events_not_imported' tags to MessageFormatter plural patterns.
+
+ web/import.php           | 4 ++--
+ web/lang/lang.ca         | 4 ++--
+ web/lang/lang.cs         | 4 ++--
+ web/lang/lang.de         | 4 ++--
+ web/lang/lang.en         | 4 ++--
+ web/lang/lang.es         | 4 ++--
+ web/lang/lang.fi         | 4 ++--
+ web/lang/lang.fr         | 4 ++--
+ web/lang/lang.gl         | 4 ++--
+ web/lang/lang.id         | 4 ++--
+ web/lang/lang.it         | 5 +++--
+ web/lang/lang.ja         | 4 ++--
+ web/lang/lang.ms         | 4 ++--
+ web/lang/lang.nb         | 4 ++--
+ web/lang/lang.nl         | 4 ++--
+ web/lang/lang.pt-br      | 4 ++--
+ web/lang/lang.ro         | 4 ++--
+ web/lang/lang.ru         | 4 ++--
+ web/lang/lang.sk         | 4 ++--
+ web/lang/lang.sr-latn-rs | 4 ++--
+ web/lang/lang.sv         | 4 ++--
+ web/lang/lang.zh-hans    | 4 ++--
+ 22 files changed, 45 insertions(+), 44 deletions(-)
+
+commit 285c2f85b
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 21 14:17:32 2026 +0000
+
+    Convert 'creating_new_area' and 'creating_new_room' tags to MessageFormatter patterns.
+
+ web/import.php           | 4 ++--
+ web/lang/lang.ca         | 4 ++--
+ web/lang/lang.cs         | 4 ++--
+ web/lang/lang.de         | 4 ++--
+ web/lang/lang.en         | 4 ++--
+ web/lang/lang.es         | 4 ++--
+ web/lang/lang.fi         | 4 ++--
+ web/lang/lang.fr         | 4 ++--
+ web/lang/lang.gl         | 4 ++--
+ web/lang/lang.id         | 4 ++--
+ web/lang/lang.it         | 4 ++--
+ web/lang/lang.ja         | 4 ++--
+ web/lang/lang.ms         | 4 ++--
+ web/lang/lang.nb         | 4 ++--
+ web/lang/lang.nl         | 4 ++--
+ web/lang/lang.pt-br      | 4 ++--
+ web/lang/lang.ro         | 4 ++--
+ web/lang/lang.ru         | 4 ++--
+ web/lang/lang.sk         | 4 ++--
+ web/lang/lang.sr-latn-rs | 4 ++--
+ web/lang/lang.sv         | 4 ++--
+ web/lang/lang.zh-hans    | 4 ++--
+ 22 files changed, 44 insertions(+), 44 deletions(-)
+
+commit c1edc2f7b
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 21 13:24:52 2026 +0000
+
+    Add more tests.
+
+ test/test_message_formatter.php | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit cd901978b
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Mon Dec 21 13:18:38 2026 +0000
+
+    Add support for ICU Message Formatter apostrophe-friendly syntax.
+
+ test/test_message_formatter.php              | 11 +++
+ web/lib/MRBS/Intl/MessageFormatter.php       | 53 +++++++++----
+ web/lib/MRBS/Intl/MessageFormatterHelper.php | 74 ++++++++++--------
+ 3 files changed, 87 insertions(+), 51 deletions(-)
+
+commit d6c380188
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 20 15:51:47 2026 +0000
+
+    Add note to make it clear that the existing web directory should not be overwritten when upgrading.
+
+ UPGRADE.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit 56b698b14 (tag: v1.14.0)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 20 13:58:17 2026 +0000
+
+    Update release notes for additional import fixes
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+ ChangeLog | 25 ++++++++++++++++++++++++-
+ NEWS.md   |  3 +++
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+
+commit df8e47a76
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Sun Dec 20 11:53:03 2026 +0000
 
@@ -124,7 +476,7 @@ Date:   Sun Dec 20 12:40:09 2026 +0000
     
     Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 
-commit f03fe418f (origin/main, origin/HEAD)
+commit f03fe418f
 Merge: 05d97e3bc fa1e6f127
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Sat Dec 19 18:01:36 2026 +0000
@@ -1038,7 +1390,7 @@ Date:   Sat Dec 12 14:28:49 2026 +0000
  web/lib/MRBS/Language.php    | 12 ++++++
  3 files changed, 89 insertions(+)
 
-commit 2407ffba8 (origin/messageformatter)
+commit 2407ffba8
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Fri Dec 11 18:21:22 2026 +0000
 
