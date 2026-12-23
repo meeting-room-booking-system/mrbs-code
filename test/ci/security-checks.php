@@ -136,6 +136,33 @@ foreach (['index.php', 'index.php?view=day&area=2', 'http://localhost/index.php'
   check(\MRBS\url_validate_local($url) === $url, "url_validate_local() must accept '$url'");
 }
 
+// url_validate_remote() must reject SSRF/local-file vectors in the iCalendar import-by-URL feature:
+// non-http(s) schemes and stream wrappers, and hosts that resolve to a non-public address (given
+// directly or via a name such as 'localhost').
+foreach ([
+  'file:///etc/passwd',
+  'php://filter/convert.base64-encode/resource=/etc/passwd',
+  'compress.zlib://http://example.com/x',
+  'ftp://example.com/x',
+  'data://text/plain;base64,QQ==',
+  'phar://x/y',
+  'http://127.0.0.1/x',
+  'http://127.1/x',
+  'http://2130706433/x',
+  'http://[::1]/x',
+  'http://10.0.0.1/x',
+  'http://169.254.169.254/latest/meta-data/',
+  'http://localhost/x',
+] as $url)
+{
+  check(\MRBS\url_validate_remote($url) === null, "url_validate_remote() must reject '$url'");
+}
+// ...but a public http(s) URL must still be accepted.
+foreach (['http://93.184.216.34/x', 'https://93.184.216.34/calendar.ics'] as $url)
+{
+  check(\MRBS\url_validate_remote($url) === $url, "url_validate_remote() must accept '$url'");
+}
+
 class SmtpWithoutTls extends SMTP
 {
   public $authenticated = false;

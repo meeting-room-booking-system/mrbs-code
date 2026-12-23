@@ -623,39 +623,96 @@ function url_validate_local(string $url) : ?string
  *
  * @return string|null The URL if it is a remote URL, otherwise null.
  */
-function url_validate_remote(string $url): ?string
+function url_validate_remote(string $url) : ?string
 {
   // Check the URL is valid
-  if (false === ($url = filter_var($url, FILTER_VALIDATE_URL))) {
+  if (false === ($url = filter_var($url, FILTER_VALIDATE_URL)))
+  {
     return null;
   }
+
   // Check that we can parse the URL
-  if (false === ($url_components = parse_url($url))) {
+  if (false === ($url_components = parse_url($url)))
+  {
     return null;
   }
-  // Disallow some schemes for security reasons (possible SSRF attack)
-  if (isset($url_components['scheme']) && in_arrayi($url_components['scheme'], ['file'])) {
+
+  // Only allow http(s).  An allow list (rather than a deny list) keeps out SSRF and local-file
+  // vectors such as file://, php://, phar://, data:// and compress.zlib://http://... (the last
+  // of which would otherwise let an attacker wrap and fetch an arbitrary host).
+  if (!isset($url_components['scheme']) || !in_arrayi($url_components['scheme'], array('http', 'https')))
+  {
     return null;
   }
-  // Check the hostname is well-formed
-  if (false === ($hostname = filter_var($url_components['host'], FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME))) {
+
+  // There must be a host, and it must be well-formed.  Strip the brackets from an IPv6 literal.
+  if (!isset($url_components['host']) || ($url_components['host'] === ''))
+  {
     return null;
   }
-  // Check the hostname is not 'localhost' (possible SSRF attack)
-  if (mb_strtolower($hostname) == 'localhost') {
+  $host = trim($url_components['host'], '[]');
+  if ((false === filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) &&
+      (false === filter_var($host, FILTER_VALIDATE_IP)))
+  {
     return null;
   }
-  // If the hostname is an IP address, check that it is not a local one (possible SSRF attack)
-  if (ip2long($hostname) !== false) {
-    foreach (['127.0.0.0/8', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '169.254.0.0/16'] as $cidr) {
-      // This won't work with IPv6 addresses, but IPv6 addresses will have been disallowed by the filter_var() call above
-      if (!ip_cidr_check($hostname, $cidr)) {
-        return null;
-      }
+
+  // Resolve the host and reject it if any address it points to is not a public one.  This blocks
+  // 'localhost', loopback, private, link-local and reserved addresses given directly (eg 127.1,
+  // 2130706433, [::1]) or via a hostname that resolves to them, for both IPv4 and IPv6.
+  $ips = host_resolve_ips($host);
+  if (empty($ips))
+  {
+    return null;
+  }
+  foreach ($ips as $ip)
+  {
+    if (false === filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE))
+    {
+      return null;
     }
   }
 
   return $url;
+}
+
+
+/**
+ * Resolve a host to the list of IP addresses (IPv4 and IPv6) it points to.  If the host is already
+ * an IP address literal it is returned as-is.  Returns an empty array if it cannot be resolved.
+ *
+ * @return string[]
+ */
+function host_resolve_ips(string $host) : array
+{
+  // An IP address literal resolves to itself.
+  if (false !== filter_var($host, FILTER_VALIDATE_IP))
+  {
+    return array($host);
+  }
+
+  $ips = array();
+
+  // IPv4 addresses
+  if (false !== ($ipv4 = gethostbynamel($host)))
+  {
+    $ips = array_merge($ips, $ipv4);
+  }
+
+  // IPv6 addresses
+  $records = @dns_get_record($host, DNS_AAAA);
+  if (is_array($records))
+  {
+    foreach ($records as $record)
+    {
+      if (isset($record['ipv6']))
+      {
+        $ips[] = $record['ipv6'];
+      }
+    }
+  }
+
+  return array_values(array_unique($ips));
 }
 
 
