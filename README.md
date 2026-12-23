@@ -52,3 +52,8 @@ See [AUTHENTICATION.md](AUTHENTICATION.md) for information about user authentica
 
 If you are considering porting MRBS to another database, see
 [README.sqlapi.md](README.sqlapi.md).
+
+## Sponsorship
+
+If you feel able/willing to sponsor the project, the team would be very grateful. Sponsorship helps cover MRBS running
+costs, such as developer tools and AI subscriptions. The maintainers decide together how it’s spent.

@@ -59,31 +59,42 @@ class SessionPhp extends SessionWithLogin
     if (isset($_SESSION['user']))
     {
       $user = $_SESSION['user'];
-      $old_level = $user->level;
       if (isset($user->username) && !empty($auth['session_php']['user_refresh_interval']) &&
           (!isset($_SESSION['user_refreshed']) ||
            ((time() - $_SESSION['user_refreshed']) > $auth['session_php']['user_refresh_interval'])))
       {
-        if (null === ($user = auth()->getUserFresh($user->username)))
-        {
-          unset($_SESSION['user_refreshed']);
-        }
-        else
-        {
-          // Make sure we've got a sensible display name
-          if (!isset($user->display_name) || ($user->display_name === ''))
-          {
-            $user->display_name = $user->username;
-          }
-          $_SESSION['user_refreshed'] = time();
-        }
-        $_SESSION['user'] = $user;
-        // Regenerate the session id if the user's level has changed.
-        if (!isset($user) || ($user->level !== $old_level))
-        {
-          $this->regenerate();
-        }
+        $this->refreshUser($user);
       }
+    }
+  }
+
+
+  /**
+   * Refresh a user's data in the session variable by getting the latest data from the auth scheme.  At the same
+   * time update the 'user_refreshed' time.  Useful in cases where the data may have been changed since the user
+   * last logged in.
+   */
+  public function refreshUser(User $user) : void
+  {
+    $old_level = $user->level;
+    if (null === ($user = auth()->getUserFresh($user->username)))
+    {
+      unset($_SESSION['user_refreshed']);
+    }
+    else
+    {
+      // Make sure we've got a sensible display name
+      if (!isset($user->display_name) || ($user->display_name === ''))
+      {
+        $user->display_name = $user->username;
+      }
+      $_SESSION['user_refreshed'] = time();
+    }
+    $_SESSION['user'] = $user;
+    // Regenerate the session id if the user's level has changed.
+    if (!isset($user) || ($user->level !== $old_level))
+    {
+      $this->regenerate();
     }
   }
 
