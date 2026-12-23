@@ -42,8 +42,8 @@ def test_import_escapes_created_area_and_room(admin):
       files={"upload_file": ("location.ics", calendar, "text/calendar")},
     )
     assert response.status_code == 200
-    assert f"Creating new area: '{escape(area)}'" in response.text
-    assert f"Creating new room: '{escape(room)}'" in response.text
+    assert f"Creating new area '{escape(area)}'" in response.text
+    assert f"Creating new room '{escape(room)}'" in response.text
     assert area not in response.text
     assert room not in response.text
     new_area = area_id(admin, escape(area))
