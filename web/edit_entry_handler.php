@@ -521,12 +521,12 @@ if (isset($id))
 {
   // Editing an existing booking: get the room_id from the database (you can't
   // get it from $rooms because they are the new rooms)
-  $sql = "SELECT room_id
+  $sql = "SELECT room_id, create_by
             FROM " . _tbl('entry') . "
            WHERE id=?
            LIMIT 1";
-  $existing_room = db()->query1($sql, array($id));
-  if ($existing_room < 0)
+  $res = db()->query($sql, array($id));
+  if (false === ($existing_entry = $res->next_row_keyed()))
   {
     // Ideally we should give more feedback to the user when this happens, or
     // even lock the entry once a user starts to edit it.
@@ -535,6 +535,16 @@ if (isset($id))
     trigger_error($message, E_USER_NOTICE);
     location_header($returl);
   }
+  $existing_room = (int) $existing_entry['room_id'];
+
+  // Must also be allowed to change the existing booking.  The check below on $create_by is
+  // not enough, because $create_by is who the booking will belong to after the edit.
+  if (!getWritable($existing_entry['create_by'], $existing_room))
+  {
+    showAccessDenied($view, $view_all, $year, $month, $day, $area, $room ?? null);
+    exit;
+  }
+
   $target_rooms[] = $existing_room;
   $target_rooms = array_unique($target_rooms);
 }
@@ -846,6 +856,8 @@ try
   else
   {
     db()->rollback();
+    // Don't send notifications about changes that haven't been made
+    MailQueue::clear();
     trigger_error('Edit failed.', E_USER_WARNING);
   }
 
@@ -869,6 +881,7 @@ catch (\Throwable $e)
   {
     db()->rollback();
   }
+  MailQueue::clear();
   if ($is_ajax)
   {
     trigger_error('Caught exception: ' . $e->getMessage(), E_USER_WARNING);

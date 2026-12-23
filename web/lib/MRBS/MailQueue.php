@@ -72,6 +72,16 @@ class MailQueue
   }
 
 
+  /**
+   * Discard the queued emails without sending them, for example because the changes that they
+   * describe have been rolled back.
+   */
+  public static function clear() : void
+  {
+    self::$mails = array();
+  }
+
+
   public static function flush() : void
   {
     foreach (self::$mails as $mail)
