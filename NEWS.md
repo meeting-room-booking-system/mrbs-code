@@ -5,6 +5,28 @@ Legend:
 - **[*]** Improved/changed feature
 - **[-]** Bug fixed (we hope)
 
+## Version 1.14.1 (Wed 23rd December 2026):
+
+- **[-]** Fix open redirect which allowed a crafted link to send users to another
+  site after logging in.
+
+- **[-]** Fix server side request forgery and local file access in calendar import by
+  URL.  Only http and https URLs for hosts with public addresses are now accepted,
+  and redirects are not followed.  See UPGRADE.md.
+
+- **[-]** Fix privilege escalation which allowed a user administrator to edit users
+  with a higher level than their own.
+
+- **[-]** Fix disclosure of other users' booking details in email notifications when
+  editing a booking by id, and don't send notifications for edits that are rolled
+  back.
+
+- **[*]** Convert the calendar import messages for new areas and rooms, and for the
+  numbers of events imported, to use MessageFormatter patterns.
+
+- **[*]** Support the ICU apostrophe-friendly syntax for messages when the PHP intl
+  extension is not available.
+
 ## Version 1.14.0 (Sun 20th December 2026):
 
 - **[-]** Fix cross-site scripting in calendar import progress messages when creating
