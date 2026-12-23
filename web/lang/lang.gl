@@ -665,3 +665,24 @@ $vocab["fatal_no_tables"] = "Erro fatal: as táboas de MRBS non existen ou non s
 $vocab["session_expired"] = "A sesión caducou.";
 $vocab["browser_not_supported"] = "%s non admite o seu navegador. Deberá actualizalo a unha versión máis recente ou usar outro navegador.";
 $vocab["back"] = "Volver";
+
+$vocab["days_and_subunits"] = '%1$s, %2$s';
+
+// Used in check_language.php
+$vocab["language_file_checker"] = "Comprobador de idiomas";
+$vocab["lang_checker_intro"] = "Este comprobador amosa os textos que faltan ou están sen traducir nos ficheiros de idioma. O idioma de referencia é {lang}. Para actualizar os ficheiros, o usuario do servidor web precisa permiso de escritura nos ficheiros e no directorio.";
+$vocab["select_languages"] = "Selecciona un ou varios idiomas";
+$vocab["update_files"] = "Actualizar os ficheiros";
+$vocab["dry_run"] = "Simular os cambios";
+$vocab["go"] = "Executar";
+$vocab["checking_lang"] = "Idioma: {lang}";
+$vocab["problem"] = "Problema";
+$vocab["key"] = "Clave";
+$vocab["value"] = "Valor";
+$vocab["missing"] = "Falta";
+$vocab["not_translated"] = "Sen traducir?";
+$vocab["translated"] = "Traducido";
+$vocab["added_summary"] = "{n, plural, =0 {Non se engadiu ningunha clave.} one {Engadiuse # clave.} other {Engadíronse # claves.}}";
+$vocab["duplicates_summary"] = "{n, plural, =0 {Non hai claves duplicadas.} one {Hai # clave duplicada.} other {Hai # claves duplicadas.}}";
+$vocab["removed_summary"] = "{n, plural, =0 {Non hai claves obsoletas.} one {Eliminouse # clave obsoleta:} other {Elimináronse # claves obsoletas:}}";
+$vocab["ref_duplicate_tokens"] = "Aviso: o idioma de referencia ({lang}) contén {n, plural, one {# clave duplicada} other {# claves duplicadas}}:";
