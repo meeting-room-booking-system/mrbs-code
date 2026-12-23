@@ -25,6 +25,9 @@ when upgrading MRBS, especially for a major version change.
 - MRBS no longer has a default session secret. If you haven't set
   `$auth['session_cookie']['secret']`, or have set it to the old default, a random
   secret is generated and stored in the database. Users will need to log in again.
+- `$auth['session_cookie']['include_ip']`, which is `true` by default, now works.
+  A user whose IP address changes, for example on a mobile network, has to log in
+  again. Set it to `false` if that is a problem.
 
 ## Upgrading to MRBS 1.14.1
 

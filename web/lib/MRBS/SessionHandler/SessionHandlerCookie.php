@@ -140,6 +140,8 @@ class SessionHandlerCookie extends SessionHandlerAbstract
 
   public function write($id, $data): bool
   {
+    global $server;
+
     // Decode the data so that we can set the expiry time and IP address and then encode it again.
     session_decode($data);
     assert(!isset($_SESSION['_expiry']), "'_expiry' is a reserved data key");
