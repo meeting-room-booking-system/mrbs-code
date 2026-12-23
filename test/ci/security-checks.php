@@ -212,6 +212,17 @@ foreach (['a', 'site-1', 'example.com', 'Room Bookings'] as $site)
   check(is_valid_site_name($site), "Site name '$site' must be accepted");
 }
 
+// Passwords and keys must not be written to the error log
+$redact = new \ReflectionMethod(\MRBS\Errors\Errors::class, 'redactCredentials');
+$redact->setAccessible(true);
+$secrets = ['username' => 'u', 'password' => 'p', 'password0' => 'p0', 'password1' => 'p1', 'kiosk_password' => 'k', 'key' => 'r'];
+$redacted = $redact->invoke(null, $secrets + ['id' => '1']);
+foreach (array_keys($secrets) as $name)
+{
+  check($redacted[$name] === '****', "'$name' must be redacted from logs");
+}
+check($redacted['id'] === '1', 'Other variables must still be logged');
+
 class SmtpWithoutTls extends SMTP
 {
   public $authenticated = false;

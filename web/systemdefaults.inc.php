@@ -1706,9 +1706,9 @@ $auth['allow_custom_html'] = false;
 // full admin access).
 $allow_cli = false;
 
-// Set to true if you want usernames and passwords submitted in the login form to be
-// recorded in the error log as part of the $_POST variable.  Otherwise they are
-// replaced by '****', unless they are the empty string ''.
+// Set to true if you want usernames, passwords and keys submitted to MRBS to be
+// recorded in the error log as part of the $_GET and $_POST variables.  Otherwise
+// they are replaced by '****', unless they are the empty string ''.
 $auth['log_credentials'] = false;
 
 // A list of usernames allowed to use check_lanuage.php. Note, they also have to be admins.

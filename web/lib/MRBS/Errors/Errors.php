@@ -362,24 +362,11 @@ class Errors // (Don't call the class Error, to avoid confusion with the PHP cla
 
     if (in_array($level, self::MAJOR_LEVELS))
     {
-      if (isset($get))
+      foreach (array('get' => $get, 'post' => $post) as $source => $vars)
       {
-        $context['get'] = $get;
-      }
-      if (isset($post))
-      {
-        $context['post'] = $post;
-        if (!$auth['log_credentials'])
+        if (isset($vars))
         {
-          // Overwrite the username and password to stop them appearing
-          // in error logs.
-          foreach (array('username', 'password') as $var)
-          {
-            if (isset($context['post'][$var]) && ($context['post'][$var] !== ''))
-            {
-              $context['post'][$var] = '****';
-            }
-          }
+          $context[$source] = ($auth['log_credentials']) ? $vars : self::redactCredentials($vars);
         }
       }
     }
@@ -392,6 +379,24 @@ class Errors // (Don't call the class Error, to avoid confusion with the PHP cla
 
     $context['details'] = $details;
     Registry::MRBS()->log($level, $message, $context);
+  }
+
+
+  /**
+   * Overwrite usernames, passwords and keys to stop them appearing in error logs.
+   */
+  private static function redactCredentials(array $vars) : array
+  {
+    // 'key' is used for both password reset keys and report keys
+    foreach (array('username', 'password', 'password0', 'password1', 'kiosk_password', 'key') as $name)
+    {
+      if (isset($vars[$name]) && ($vars[$name] !== ''))
+      {
+        $vars[$name] = '****';
+      }
+    }
+
+    return $vars;
   }
 
 
