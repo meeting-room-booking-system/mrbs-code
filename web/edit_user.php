@@ -106,7 +106,7 @@ function can_edit_user(string $target) : bool
 function output_row(User $user) : void
 {
   global $auth;
-  global $is_ajax, $json_data;
+  global $is_ajax, $json_data, $level;
   global $fields, $ignore_columns, $select_options;
 
   $values = array();
@@ -120,8 +120,9 @@ function output_row(User $user) : void
 
   $form_value = $user->display_name;
 
-  // You can only edit a user if you have sufficient admin rights, or else if that user is yourself
-  if (can_edit_user($user->name))
+  // You can only edit a user if you have sufficient admin rights, or else if that user is yourself,
+  // and you can never edit a user with a higher level than your own
+  if (can_edit_user($user->name) && ($user->level <= $level))
   {
     $form = new Form(Form::METHOD_POST);
     $form->setAttributes(array('action' => multisite(this_page())));
@@ -692,6 +693,12 @@ if (isset($action) && ( ($action == 'edit') or ($action == 'add') ))
     {
       trigger_error("Invalid user id $id", E_USER_NOTICE);
       location_header(this_page());
+    }
+    // You can't edit someone with a higher level than your own
+    if ($user->level > $level)
+    {
+      showAccessDenied();
+      exit();
     }
   }
 

@@ -142,6 +142,22 @@ function validate_form_data(User &$user) : array
       throw new \Exception("Attempt to edit a user by an un-logged in user");
     }
 
+    // You cannot update someone with a higher level than your own.  This has to be checked
+    // against the level in the database, not anything submitted with the form.
+    if (isset($user->id))
+    {
+      $target_user = User::getById($user->id);
+      if (!isset($target_user))
+      {
+        throw new \Exception("Attempt to edit a user that does not exist");
+      }
+      if ($target_user->level > $mrbs_user->level)
+      {
+        $message = "Attempt to edit or create a user with a higher level than the current user's.";
+        throw new \Exception($message);
+      }
+    }
+
     // Check that we are not trying to upgrade our level.    This shouldn't be
     // possible but someone might have spoofed the input in the edit form
     if ($user->level > $mrbs_user->level)
