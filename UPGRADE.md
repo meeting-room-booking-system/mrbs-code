@@ -18,6 +18,14 @@ MRBS database upgrades are in general not backwards compatible, ie you won't be 
 See [INSTALL.md](INSTALL.md) for advice about creating a fresh `config.inc.php`
 when upgrading MRBS, especially for a major version change.
 
+## Upgrading to MRBS 1.14.2
+
+### Cookie session scheme (`$auth['session'] = 'cookie'`)
+
+- MRBS no longer has a default session secret. If you haven't set
+  `$auth['session_cookie']['secret']`, or have set it to the old default, a random
+  secret is generated and stored in the database. Users will need to log in again.
+
 ## Upgrading to MRBS 1.14.1
 
 Importing a calendar from a URL is now restricted, to stop it being used to reach
