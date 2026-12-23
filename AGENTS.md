@@ -55,6 +55,17 @@ Commit messages may follow the GitHub convention: the first line is a title, and
 - Keep any reporter credit and advisory or issue IDs given in the commit message, as they are part of the NEWS entry.
 - Write each NEWS.md list item as a complete, readable sentence fragment that a site administrator can understand without seeing the commit. Do not paste raw commit text, such as stray line breaks, bullet markers or internal file names, into NEWS.md.
 
+## Coding style
+
+Whitespace (2-space indentation, LF line endings, UTF-8, trailing-whitespace and final-newline handling) is defined by `.editorconfig`; use an editor that honours it. In addition, follow these conventions, which are used throughout the `web/` PHP code but which `.editorconfig` cannot express:
+
+- Opening braces go on their own line (Allman style), both for functions and for control structures, including the `else`, `elseif`, `catch` and `finally` keywords.
+- Prefer the long `array(...)` syntax over the short `[...]` form in the `web/` code. (Some newer files under `test/` use the short form; match the file you are editing.)
+- Put a space before the return-type colon in a function signature, e.g. `function foo() : string`.
+- Write a comparison against a literal in Yoda style, e.g. `if (false === $result)`.
+
+Where a particular file or area already differs, match the surrounding code rather than this list.
+
 ## Release process
 
 Releases are made from `main`, using the release tools in the `mrbs-tools` repository that sits alongside this one.
