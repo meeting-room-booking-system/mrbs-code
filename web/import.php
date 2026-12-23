@@ -853,7 +853,10 @@ function get_details($file)
 
   if (is_string($file))
   {
-    list($result['wrapper']) = explode('://', $file, 2);
+    // The URL has already been validated as http(s) by url_validate_remote().  Derive the stream
+    // wrapper from the parsed scheme rather than from the raw string, so that the scheme the user
+    // typed can never be used to inject a different wrapper (eg php://, compress.zlib://).
+    $result['wrapper'] = mb_strtolower(parse_url($file, PHP_URL_SCHEME) ?? '');
     $result['files'] = get_file_details_url($file);
   }
   else
@@ -1267,7 +1270,15 @@ if (!empty($import))
         $n_success = 0;
         $n_failure = 0;
 
-        $handle = fopen($details['wrapper'] . '://' . $file['tmp_name'], 'rb');
+        // Remote files must be opened with open_remote_url(), which guards against SSRF
+        if (in_array($details['wrapper'], array('http', 'https')))
+        {
+          $handle = open_remote_url($file['name']);
+        }
+        else
+        {
+          $handle = fopen($details['wrapper'] . '://' . $file['tmp_name'], 'rb');
+        }
 
         if ($handle === false)
         {
