@@ -78,5 +78,6 @@ Releases are made from `main`, using the release tools in the `mrbs-tools` repos
 6. Tag with `tagrelease.pl X.Y.Z` from `mrbs-tools`. This creates a signed tag and lists the outgoing commits.
 7. Push `main` and the new tag to `origin` together.
 8. Prepare a release note for the GitHub release and present it for review before publishing. Follow the style of previous releases (see `gh release view vX.Y.Z`), using GitHub's richer markdown (headings, bold upgrade notes, bullet lists). Include any upgrade notes, security fixes with GHSA IDs and reporter credit, changes and bug fixes, then the closing "See NEWS.md or ChangeLog in the release for more details." and sign-off.
+9. After the GitHub release is published, post an announcement in GitHub Discussions, in the `Announcements` category, titled `MRBS X.Y.Z`. Its body is the release note, with the opening line linking to the release, e.g. `This is a minor [release](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/vX.Y.Z) of MRBS.` See previous announcements for the style.
 
 Never commit without GPG signing; if signing fails, ask the user to unlock their key.
