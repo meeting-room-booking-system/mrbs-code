@@ -202,6 +202,16 @@ finally
   unlink($router);
 }
 
+// The multisite site name is used in a file path, so must be a single directory name
+foreach (['..', '.', '', '../x', 'a/b', '..\\x', "a\0b", ['a']] as $site)
+{
+  check(!is_valid_site_name($site), 'Unsafe site name must be rejected: ' . var_export($site, true));
+}
+foreach (['a', 'site-1', 'example.com', 'Room Bookings'] as $site)
+{
+  check(is_valid_site_name($site), "Site name '$site' must be accepted");
+}
+
 class SmtpWithoutTls extends SMTP
 {
   public $authenticated = false;
