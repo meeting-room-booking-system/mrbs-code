@@ -78,6 +78,7 @@ run_app "$APP" "$MRBS_PORT" \
 run_app "$NOBASE" "$NOBASE_PORT" -e MRBS_CHECK_LANGUAGE_USERS="admin"
 
 docker exec -i "$APP" php < test/ci/security-checks.php
+docker exec -i "$APP" php < test/ci/password-reset-checks.php
 
 echo "Running tests against http://localhost:$MRBS_PORT/ and http://localhost:$NOBASE_PORT/"
 MRBS_URL="http://localhost:$MRBS_PORT/" MRBS_URL_NOBASE="http://localhost:$NOBASE_PORT/" \
