@@ -2952,20 +2952,9 @@ function mrbsMakeBookings(
 
     if ($booking['repeat_rule']->getType() == RepeatRule::NONE)
     {
-      if ($edit_series)
-      {
-        // Make sure the keys below are set properly for a single entry (they might not
-        // be if we've been editing a series and changed its repeat type to "none").
-        $booking['entry_type'] = ENTRY_SINGLE;
-        $booking['repeat_id'] = null;
-      }
-      else
-      {
-        $booking['entry_type'] = (isset($repeat_id)) ? ENTRY_RPT_CHANGED : ENTRY_SINGLE;
-        $booking['repeat_id'] = $repeat_id;
-      }
+      $booking['entry_type'] = (isset($repeat_id)) ? ENTRY_RPT_CHANGED : ENTRY_SINGLE;
+      $booking['repeat_id'] = $repeat_id;
     }
-
     // Add in the list of bookings to skip
     if (!empty($skip_lists) && !empty($skip_lists[$booking['room_id']]))
     {
@@ -2982,6 +2971,10 @@ function mrbsMakeBookings(
     }
     else
     {
+      // Make sure the keys below are set properly for a single entry (they might not
+      // be if we've been editing a series and changed its repeat type to "none").
+      $booking['repeat_id'] = null;
+      $booking['entry_type'] = ENTRY_SINGLE;
       // Create the entry
       $new_id = mrbsCreateSingleEntry($booking);
       // Update the participants table
