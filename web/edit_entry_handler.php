@@ -833,7 +833,6 @@ try
   //    (b) if there's some other problem, eg the database user hasn't been granted DELETE rights, in which
   //        case we would be left with two overlapping bookings.
   BookingLocks::beginTransaction(db());
-  $transaction_ok = true;
   $room_ids = array_column($bookings, 'room_id');
   if ($this_id !== null)
   {
@@ -846,20 +845,13 @@ try
   // we were editing an existing booking, then delete the old booking
   if (!$just_check && $result['valid_booking'] && isset($id))
   {
-    $transaction_ok = mrbsDelEntry($id, $edit_series, true);
+    if (false === mrbsDelEntry($id, $edit_series, true))
+    {
+      throw new Exception('Failed to delete old booking');
+    }
   }
 
-  if ($transaction_ok)
-  {
-    db()->commit();
-  }
-  else
-  {
-    db()->rollback();
-    // Don't send notifications about changes that haven't been made
-    MailQueue::clear();
-    trigger_error('Edit failed.', E_USER_WARNING);
-  }
+  db()->commit();
 
   // If this is an Ajax request, output the result and finish
   if ($is_ajax)
@@ -881,7 +873,9 @@ catch (\Throwable $e)
   {
     db()->rollback();
   }
+  // Don't send notifications about changes that haven't been made
   MailQueue::clear();
+
   if ($is_ajax)
   {
     trigger_error('Caught exception: ' . $e->getMessage(), E_USER_WARNING);
