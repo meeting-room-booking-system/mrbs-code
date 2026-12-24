@@ -689,6 +689,30 @@ $vocab["no_indefinite_repeats"]       = "MRBS todavía no admite repeticiones in
 $vocab["events_imported"]             = "{n, plural, one {# evento importado} other {# eventos importados}}";
 $vocab["events_not_imported"]         = "{n, plural, one {# evento no importado} other {# eventos no importados}}";
 
+// Used in EntryInterval.php
+$vocab["range_separator"]          = " - ";
+$vocab["year_range_separator"]     = "/";
+$vocab["date_time_separator"]      = ", ";
+
+// Used in check_language.php
+$vocab["language_file_checker"] = "Comprobador de idiomas";
+$vocab["lang_checker_intro"] = "Este comprobador muestra los textos que faltan o están sin traducir en los archivos de idioma. El idioma de referencia es {lang}. Para actualizar los archivos, el usuario del servidor web necesita permiso de escritura en los archivos y en el directorio.";
+$vocab["select_languages"] = "Selecciona uno o varios idiomas";
+$vocab["update_files"] = "Actualizar los archivos";
+$vocab["dry_run"] = "Simular los cambios";
+$vocab["go"] = "Ejecutar";
+$vocab["checking_lang"] = "Idioma: {lang}";
+$vocab["problem"] = "Problema";
+$vocab["key"] = "Clave";
+$vocab["value"] = "Valor";
+$vocab["missing"] = "Falta";
+$vocab["not_translated"] = "¿Sin traducir?";
+$vocab["translated"] = "Traducido";
+$vocab["added_summary"] = "{n, plural, =0 {No se ha añadido ninguna clave.} one {Se ha añadido # clave.} other {Se han añadido # claves.}}";
+$vocab["duplicates_summary"] = "{n, plural, =0 {No hay claves duplicadas.} one {Hay # clave duplicada.} other {Hay # claves duplicadas.}}";
+$vocab["removed_summary"] = "{n, plural, =0 {No hay claves obsoletas.} one {Se ha eliminado # clave obsoleta:} other {Se han eliminado # claves obsoletas:}}";
+$vocab["ref_duplicate_tokens"] = "Aviso: el idioma de referencia ({lang}) contiene {n, plural, one {# clave duplicada} other {# claves duplicadas}}:";
+
 // Used in DataTables
 $vocab["dt_all"]             = "Todo";
 $vocab["show_hide_columns"]  = "Mostrar / ocultar columnas";
@@ -748,28 +772,6 @@ $vocab["import_no_SUMMARY"]        = "Evento importado: no hay ningún SUMMARY d
 $vocab["invalid_RFC5545_day"]      = "Día no válido: '%s'";
 $vocab["bad_timezone"]             = "Zona horaria desconocida o no válida: '%s'";
 $vocab["event_created_from_periods"] = "El evento se exportó desde un área que utiliza períodos.";
-$vocab["range_separator"]          = " - ";
-$vocab["year_range_separator"]     = "/";
-$vocab["date_time_separator"]      = ", ";
 $vocab["copy"]                     = "Copiar";
 
 $vocab["days_and_subunits"] = '%1$s, %2$s';
-
-// Used in check_language.php
-$vocab["language_file_checker"] = "Comprobador de idiomas";
-$vocab["lang_checker_intro"] = "Este comprobador muestra los textos que faltan o están sin traducir en los archivos de idioma. El idioma de referencia es {lang}. Para actualizar los archivos, el usuario del servidor web necesita permiso de escritura en los archivos y en el directorio.";
-$vocab["select_languages"] = "Selecciona uno o varios idiomas";
-$vocab["update_files"] = "Actualizar los archivos";
-$vocab["dry_run"] = "Simular los cambios";
-$vocab["go"] = "Ejecutar";
-$vocab["checking_lang"] = "Idioma: {lang}";
-$vocab["problem"] = "Problema";
-$vocab["key"] = "Clave";
-$vocab["value"] = "Valor";
-$vocab["missing"] = "Falta";
-$vocab["not_translated"] = "¿Sin traducir?";
-$vocab["translated"] = "Traducido";
-$vocab["added_summary"] = "{n, plural, =0 {No se ha añadido ninguna clave.} one {Se ha añadido # clave.} other {Se han añadido # claves.}}";
-$vocab["duplicates_summary"] = "{n, plural, =0 {No hay claves duplicadas.} one {Hay # clave duplicada.} other {Hay # claves duplicadas.}}";
-$vocab["removed_summary"] = "{n, plural, =0 {No hay claves obsoletas.} one {Se ha eliminado # clave obsoleta:} other {Se han eliminado # claves obsoletas:}}";
-$vocab["ref_duplicate_tokens"] = "Aviso: el idioma de referencia ({lang}) contiene {n, plural, one {# clave duplicada} other {# claves duplicadas}}:";
