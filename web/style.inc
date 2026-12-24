@@ -33,7 +33,7 @@ echo link_html(($debug) ? 'jquery/ui/css/cupertino/jquery-ui.theme.css' : 'jquer
 echo link_html(($debug) ? 'jquery/datatables/datatables.css' : 'jquery/datatables/datatables.min.css', true);
 echo link_html('js/flatpickr/css/flatpickr.min.css', true);
 echo link_html('jquery/select2/dist/css/select2.min.css', true);
-echo link_html(multisite('css/mrbs.css.php'), true);
+echo link_html(multisite('css/mrbs.css.php?config=' . get_ui_dynamic_assets_cache_key()), true);
 
 $using_rtl_lang = Locale::isRightToLeft(Language::getInstance()->getWebLang());
 if ($using_rtl_lang)

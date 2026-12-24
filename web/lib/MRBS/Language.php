@@ -633,7 +633,8 @@ class Language
       // Then set the default language as the fallback before that.
       if (isset($this->default_language_tokens) && ($this->default_language_tokens !== ''))
       {
-        $langs[] = mb_strtolower($this->default_language_tokens);
+        $default_language = mb_strtolower($this->default_language_tokens);
+        $langs[] = Locale::lookup(self::getMrbsLangs(), $default_language) ?: $default_language;
       }
     }
     // Then set the language we want

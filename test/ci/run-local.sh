@@ -56,28 +56,32 @@ mysql_root() { docker exec -i "$DB" mysql -uroot -proot "$@" 2>/dev/null; }
 mysql_root mrbs < tables.my.sql
 mysql_root -e "ALTER USER 'mrbs'@'%' IDENTIFIED WITH mysql_native_password BY 'mrbs'"
 mysql_root mrbs < test/ci/fixtures.my.sql
+mysql_root -e "CREATE DATABASE mrbs_nobase; GRANT ALL PRIVILEGES ON mrbs_nobase.* TO 'mrbs'@'%'"
+mysql_root mrbs_nobase < tables.my.sql
+mysql_root mrbs_nobase < test/ci/fixtures.my.sql
 
 echo "Building MRBS with PHP $PHP_VERSION"
 docker build --quiet --build-arg PHP_VERSION="$PHP_VERSION" -t "$IMAGE" . >/dev/null
 
-run_app() { # name port extra-env...
-  local name=$1 port=$2
-  shift 2
+run_app() { # name port database extra-env...
+  local name=$1 port=$2 database=$3
+  shift 3
   docker run -d --name "$name" --network "$NETWORK" -p "$port:80" \
     -v "$PWD/test/ci/php-test.ini:/usr/local/etc/php/conf.d/zz-ci.ini:ro" \
-    -e MRBS_DB_SYSTEM=mysql -e MRBS_DB_HOST="$DB" -e MRBS_DB_DATABASE=mrbs \
+    -e MRBS_DB_SYSTEM=mysql -e MRBS_DB_HOST="$DB" -e MRBS_DB_DATABASE="$database" \
     -e MRBS_DB_USER=mrbs -e MRBS_DB_PASSWORD=mrbs "$@" \
     "$IMAGE" >/dev/null
   until curl -fsS "http://localhost:$port/" >/dev/null 2>&1; do sleep 2; done
 }
 
-# The main instance sets $url_base, so password reset is enabled; the nobase instance does not
-run_app "$APP" "$MRBS_PORT" \
+# Separate databases keep UI configuration changes from affecting the nobase instance.
+run_app "$APP" "$MRBS_PORT" mrbs \
   -e MRBS_URL_BASE="http://localhost:$MRBS_PORT/" \
   -e MRBS_CHECK_LANGUAGE_USERS="admin"
-run_app "$NOBASE" "$NOBASE_PORT" -e MRBS_CHECK_LANGUAGE_USERS="admin"
+run_app "$NOBASE" "$NOBASE_PORT" mrbs_nobase -e MRBS_CHECK_LANGUAGE_USERS="admin"
 
 docker exec -i "$APP" php < test/ci/security-checks.php
+docker exec -i "$APP" php < test/ci/configuration-checks.php
 
 echo "Running tests against http://localhost:$MRBS_PORT/ and http://localhost:$NOBASE_PORT/"
 MRBS_URL="http://localhost:$MRBS_PORT/" MRBS_URL_NOBASE="http://localhost:$NOBASE_PORT/" \

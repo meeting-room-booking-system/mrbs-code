@@ -51,10 +51,13 @@ jobs:
           mysql -h 127.0.0.1 -uroot -proot mrbs < tables.my.sql
           # PHP < 7.4 does not support MySQL 8's default caching_sha2_password
           mysql -h 127.0.0.1 -uroot -proot -e "ALTER USER 'mrbs'@'%' IDENTIFIED WITH mysql_native_password BY 'mrbs'"
+          mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE mrbs_nobase; GRANT ALL PRIVILEGES ON mrbs_nobase.* TO 'mrbs'@'%'"
+          mysql -h 127.0.0.1 -uroot -proot mrbs_nobase < tables.my.sql
 
       - name: Load test fixtures
         run: |
           mysql -h 127.0.0.1 -uroot -proot mrbs < test/ci/fixtures.my.sql
+          mysql -h 127.0.0.1 -uroot -proot mrbs_nobase < test/ci/fixtures.my.sql
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
@@ -71,7 +74,7 @@ jobs:
       - name: Run container (connect to service DB via host-gateway)
         run: |
           # Run containers and make host.docker.internal available inside them so they can reach the Actions service.
-          # The main container sets $url_base (password reset enabled); the nobase container does not.
+          # Separate databases isolate UI settings; only the main container sets $url_base.
           docker run --rm -d \
             --add-host=host.docker.internal:host-gateway \
             -v "$PWD/test/ci/php-test.ini:/usr/local/etc/php/conf.d/zz-ci.ini:ro" \
@@ -89,7 +92,7 @@ jobs:
             -v "$PWD/test/ci/php-test.ini:/usr/local/etc/php/conf.d/zz-ci.ini:ro" \
             -e MRBS_DB_SYSTEM=mysql \
             -e MRBS_DB_HOST=host.docker.internal \
-            -e MRBS_DB_DATABASE=mrbs \
+            -e MRBS_DB_DATABASE=mrbs_nobase \
             -e MRBS_DB_USER=mrbs \
             -e MRBS_DB_PASSWORD=mrbs \
             -p 8081:80 \
@@ -115,6 +118,7 @@ jobs:
       - name: Functional tests
         run: |
           docker exec -i mrbs-test php < test/ci/security-checks.php
+          docker exec -i mrbs-test php < test/ci/configuration-checks.php
           python3 -m pip install -r test/ci/requirements.txt
           MRBS_URL_NOBASE=http://localhost:8081/ python3 -m pytest test/ci -v --junitxml=test-results.xml || (docker logs mrbs-test && docker logs mrbs-test-nobase && exit 1)
 

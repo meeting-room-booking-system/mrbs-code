@@ -454,6 +454,19 @@ configuration settings you would like to change. Copy the settings you want to
 change into `config.inc.php` and edit them there. This makes upgrades easier
 because your site-specific changes remain in `config.inc.php`.
 
+Once MRBS is installed, administrators can manage common site and calendar
+settings, calendar display, global booking date limits and holiday/weekend
+restrictions, and booking email recipients, triggers, content and delivery
+from the **System configuration** page. These settings are saved in the
+database and override matching values in `config.inc.php`. The public MRBS
+URL and default language can also be set there; browser language preferences
+still apply unless automatic language changing is disabled in PHP. Holiday dates,
+weekdays, database access, custom field definitions, advanced authentication
+and mail settings, and the SMTP password remain in `config.inc.php`. The
+**Defaults for new areas** page lets administrators use an existing area's
+settings as the template for newly created areas; existing areas are not
+changed.
+
 There is a wide variety of settings that can be changed, including
 
 - site identification information

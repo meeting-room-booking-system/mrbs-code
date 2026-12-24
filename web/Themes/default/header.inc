@@ -227,6 +227,11 @@ function print_menu_items(string $query) : void
 
   $menu_items['rooms'] = 'admin.php';
 
+  if (is_admin())
+  {
+    $menu_items['system_configuration'] = 'edit_config.php';
+  }
+
   if (auth()->canCreateUsers())
   {
     $menu_items['user_list'] = 'edit_users.php';

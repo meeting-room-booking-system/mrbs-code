@@ -10,9 +10,9 @@ Requires Docker, Python 3 and `curl`.
 
     test/ci/run-local.sh
 
-This starts MySQL, loads the schema and fixtures, builds and starts MRBS from the working tree,
-runs the tests, and then removes the containers. Anything after the script name is passed to
-pytest:
+This starts MySQL, loads the schema and fixtures into separate databases for the main and
+no-base-URL instances, builds and starts MRBS from the working tree, runs the tests, and then
+removes the containers. Anything after the script name is passed to pytest:
 
     test/ci/run-local.sh -k Areas -x
     test/ci/run-local.sh test/ci/test_views.py
@@ -38,8 +38,9 @@ The tests only need a URL, so they can run against any instance loaded with the 
     pip install -r test/ci/requirements.txt
     MRBS_URL=http://localhost:8080/ pytest test/ci
 
-The tests create and delete their own data, but they assume the fixtures are in place, so
-reload the database if a run is interrupted part-way through.
+The tests create and delete their own data and modify configuration settings. Use a disposable
+database with the fixtures in place. If testing a second instance without a base URL, set
+`MRBS_URL_NOBASE` to that instance and give it a separate database with the same fixtures.
 
 ## Layout
 
