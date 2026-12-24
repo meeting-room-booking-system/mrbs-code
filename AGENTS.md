@@ -60,7 +60,7 @@ Commit messages may follow the GitHub convention: the first line is a title, and
 Whitespace (2-space indentation, LF line endings, UTF-8, trailing-whitespace and final-newline handling) is defined by `.editorconfig`; use an editor that honours it. In addition, follow these conventions, which are used throughout the `web/` PHP code but which `.editorconfig` cannot express:
 
 - Opening braces go on their own line (Allman style), both for functions and for control structures, including the `else`, `elseif`, `catch` and `finally` keywords.
-- Prefer the long `array(...)` syntax over the short `[...]` form in the `web/` code. (Some newer files under `test/` use the short form; match the file you are editing.)
+- Prefer the short `[...]` array syntax over the long `array(...)` form in PHP code.
 - Put a space before the return-type colon in a function signature, e.g. `function foo() : string`.
 - Write a comparison against a literal in Yoda style, e.g. `if (false === $result)`.
 
