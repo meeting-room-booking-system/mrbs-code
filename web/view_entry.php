@@ -744,6 +744,16 @@ $returl = get_form_var('returl', 'url_local');
 $error = get_form_var('error', 'string');
 $previous_page = get_form_var('previous_page', 'url_local');
 
+// Check that we've got an id
+if (!isset($id))
+{
+  // It shouldn't be possible to get here without an id, but if we have, then trigger
+  // a warning and redirect to the index page.
+  trigger_error('No id provided', E_USER_WARNING);
+  location_header(multisite('index.php'));
+  exit;  // Not strictly necessary, but adds a little clarity.
+}
+
 $referrer = session()->getReferrer();
 
 if (!isset($previous_page) && isset($referrer))
