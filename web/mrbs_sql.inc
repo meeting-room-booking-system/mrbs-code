@@ -1932,20 +1932,6 @@ function registration_somewhere() : bool
 // unless $silent is TRUE, when it returns FALSE.
 function get_booking_info(int $id, bool $series, bool $silent=false)
 {
-  // Check that we've got an id
-  if (!isset($id))
-  {
-    trigger_error("id not set", E_USER_WARNING);
-    if ($silent)
-    {
-      return false;
-    }
-    else
-    {
-      Errors::fatalError(($series ? get_vocab("invalid_series_id") : get_vocab("invalid_entry_id")));
-    }
-  }
-
   $table = ($series) ? _tbl('repeat') : _tbl('entry');
 
   $columns = Columns::getInstance($table);
@@ -2627,7 +2613,7 @@ function mrbsMakeBookings(
         $booking['repeat_id'] = $repeat_id;
       }
     }
-    
+
     // Add in the list of bookings to skip
     if (!empty($skip_lists) && !empty($skip_lists[$booking['room_id']]))
     {
