@@ -2657,7 +2657,14 @@ function update_participants(int $old_id, int $new_id) : bool
 /**
  * Make bookings.
  *
- * @param array $bookings An array of bookings, differing only by room_id.
+ * @param array &$bookings An array of bookings, differing only by room_id.  If the bookings are to be written to the
+ * database, the array, which is passed by reference, will have the following fields added or updated:
+ * - id, with the id of the new booking
+ * - ical_uid (if its's a new booking, or doesn't already have an ical_uid)
+ * - ical_sequence (incremented if it'ds an existing booking; otherwise set to 0)
+ * - entry_type
+ * - repeat_id
+ * - skip_list
  * @param int|null $id The id of the current booking when editing an existing entry.
  * @param bool $just_check If TRUE, then don't commit the bookings to the database.
  * @param bool $skip If TRUE, then skip past existing bookings.
@@ -2671,12 +2678,11 @@ function update_participants(int $old_id, int $new_id) : bool
  * @throws \DateInvalidTimeZoneException
  */
 function mrbsMakeBookings(
-  array $bookings,
+  array &$bookings,
   ?int $id=null,
   bool $just_check=false,
   bool $skip=false,
   ?int $original_room_id=null,
-  bool $send_mail=false,
   bool $edit_series=false
 ) : array
 {
@@ -2911,6 +2917,11 @@ function mrbsMakeBookings(
   {
     $rooms[] = $booking['room_id'];
   }
+
+  // We are going to add and modify some values and need to pass this back
+  // by reference at the end.
+  $updated_bookings = [];
+
   foreach ($bookings as $booking)
   {
     // We need to work out whether this is the original booking being modified,
@@ -2996,60 +3007,10 @@ function mrbsMakeBookings(
     $new_details[] = array('id' => $new_id, 'room_id' => $booking['room_id']);
     $booking['id'] = $new_id;  // Add in the id now we know it
 
-    // Send an email if necessary, provided that the entry creation was successful
-    if ($send_mail && !empty($new_id))
-    {
-      // Only send an email if (a) this is a changed entry and we have to send emails
-      // on change or (b) it's a new entry and we have to send emails for new entries
-      if ((isset($id) && $mail_settings['on_change']) ||
-          (!isset($id) && $mail_settings['on_new']))
-      {
-        require_once "functions_mail.inc";
-
-        // Get room name and area id and name for email notifications.
-        $sql = "SELECT R.room_name, R.area_id, A.area_name
-                  FROM " . _tbl('room') . " R, " . _tbl('area') . " A
-                 WHERE R.id=? AND R.area_id = A.id
-                 LIMIT 1";
-        $res = db()->query($sql, array($booking['room_id']));
-        $row = $res->next_row_keyed();
-        row_cast_columns($row, 'room');
-        $booking['room_name'] = $row['room_name'];
-        $booking['area_id'] = $row['area_id'];
-        $booking['area_name'] = $row['area_name'];
-
-        // If this is a modified entry then get the previous entry data
-        // so that we can highlight the changes
-        if (isset($id))
-        {
-          if ($edit_series)
-          {
-            $mail_previous = get_booking_info($repeat_id, TRUE);
-          }
-          else
-          {
-            $mail_previous = get_booking_info($id, FALSE);
-          }
-        }
-        else
-        {
-          $mail_previous = array();
-        }
-        // Send the email
-        // TODO: The email notifications really need to be moved to a later point in edit_entry_handler.php
-        // TODO: so that they are outside the transaction block.  There are two reasons for this.  The first is
-        // TODO: that if one of the bookings fails for some reason the transaction will be rolled back, but
-        // TODO: the email notifications will already have been sent.  The second is that they are inside a
-        // TODO: lock and so if the email notifications take a while, it will keep the lock longer than
-        // TODO: necessary.  (This isn't as much of a problem as it used to be now that notify_ny_email()
-        // TODO: only adds a message to a queue, and the actual sending of the email is performed on shutdown,
-        // TODO: but can still be a problem if, for example, email addresses have to be looked up on a remote
-        // TODO: server, eg an LDAP server, and the query takes a while.)
-        notify_by_email($booking, $mail_previous, $is_repeat_table, 'book', $result['start_times']);
-      }
-    }
+    $updated_bookings[] = $booking;
   } // end foreach $bookings
 
+  $bookings = $updated_bookings;  // $bookings is passed by reference
   $result['new_details'] = $new_details;
   $result['slots'] = intval(($common['end_time'] - $common['start_time'])/$resolution);
 

@@ -11,6 +11,55 @@ use MRBS\Form\ElementInputSubmit;
 use MRBS\Form\Form;
 
 
+/**
+ * Send email notifications following the making of a booking.
+ *
+ * @param array $bookings An array of bookings
+ * @param array $result The result of `mrbsMakeBookings()`
+ * @param array|null $old_booking The old booking details, if there was one.
+ */
+function send_emails(array $bookings, array $result, ?array $old_booking) : void
+{
+  global $mail_settings;
+
+  // Get the new booking ids
+  $new_ids = array_column($result['new_details'], 'id');
+  foreach ($bookings as $booking)
+  {
+    $new_id = array_shift($new_ids);
+    // Don't send an email if the entry wasn't created.
+    // TODO: Is this necessary?  Is it even possible that the entry wasn't created if we've got this far?
+    if (empty($new_id))
+    {
+      continue;
+    }
+    // Don't send an en email if this is a changed booking and we don't need to send emails for changed bookings,
+    // or, it's a new booking and we don't need to send emails for new bookings.
+    if ((isset($booking['id'])) ? !$mail_settings['on_change'] : !$mail_settings['on_new'])
+    {
+      continue;
+    }
+
+    require_once "functions_mail.inc";
+
+    // Get room name and area id and name for email notifications.
+    $sql = "SELECT R.room_name, R.area_id, A.area_name
+              FROM " . _tbl('room') . " R, " . _tbl('area') . " A
+             WHERE R.id=? AND R.area_id = A.id
+             LIMIT 1";
+    $res = db()->query($sql, array($booking['room_id']));
+    $row = $res->next_row_keyed();
+    row_cast_columns($row, 'room');
+    $booking['room_name'] = $row['room_name'];
+    $booking['area_id'] = $row['area_id'];
+    $booking['area_name'] = $row['area_name'];
+
+    $is_series = $booking['repeat_rule']->getType() !== RepeatRule::NONE;
+    notify_by_email($booking, $old_booking ?? [], $is_series, 'book', $result['start_times']);
+  }
+}
+
+
 function invalid_date(string $message, bool $is_ajax) : void
 {
   if ($is_ajax)
@@ -839,11 +888,15 @@ try
     $room_ids = array_merge($room_ids, get_entry_room_ids([$this_id], $edit_series));
   }
   BookingLocks::lockRooms(db(), $room_ids);
-  $result = mrbsMakeBookings($bookings, $this_id, $just_check, $skip, $original_room_id, $send_mail, $edit_series);
 
-  // If we weren't just checking and this was a successful booking and
-  // we were editing an existing booking, then delete the old booking
-  if (!$just_check && $result['valid_booking'] && isset($id))
+  $result = mrbsMakeBookings($bookings, $this_id, $just_check, $skip, $original_room_id, $send_mail, $edit_series);
+  $booking_made = $result['valid_booking'] && !$just_check;
+
+  // If we are sending emails, get the details of the old booking before it's deleted.
+  $old_booking = ($send_mail && $booking_made && isset($id)) ? get_booking_info($id, $edit_series) : null;
+
+  // If we've successfully made a booking, and we were editing an existing booking, then delete the old booking.
+  if ($booking_made && isset($id))
   {
     if (false === mrbsDelEntry($id, $edit_series, true))
     {
@@ -852,6 +905,12 @@ try
   }
 
   db()->commit();
+
+  // Send email notifications if required and the booking was successfully made.
+  if ($send_mail && $booking_made)
+  {
+    send_emails($bookings, $result, $old_booking);
+  }
 
   // If this is an Ajax request, output the result and finish
   if ($is_ajax)
@@ -873,8 +932,6 @@ catch (\Throwable $e)
   {
     db()->rollback();
   }
-  // Don't send notifications about changes that haven't been made
-  MailQueue::clear();
 
   if ($is_ajax)
   {
