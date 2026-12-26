@@ -1912,6 +1912,24 @@ function get_area(int $room) : int
 
 
 /**
+ * Get the distinct area ids for the given room ids. Rooms that do not exist are ignored.
+ *
+ * @param int[] $room_ids
+ * @return int[] The area ids, in no particular order.
+ */
+function get_area_ids(array $room_ids) : array
+{
+  $params = [];
+  $where = db()->syntax_in_list('id', $room_ids, $params);
+  $sql = "SELECT DISTINCT area_id
+            FROM " . _tbl('room') . "
+           WHERE $where";
+
+  return array_map('intval', db()->query_array($sql, $params));
+}
+
+
+/**
  * Get the timezone for an area
  *
  * @return false|string The timezone string, or the default timezone if there isn't one.
