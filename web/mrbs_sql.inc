@@ -530,7 +530,7 @@ function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignor
   // The policies are those of the booking's own area, which is not necessarily the area whose
   // settings are currently loaded, for example when a booking is being moved to another area.
   return with_area_settings(
-    get_area($booking['room_id']),
+    Room::getById($booking['room_id'])->area_id,
     function () use ($booking, $ignore_entry_id, $ignore_repeat_id, $delete)
     {
       return mrbsCheckAreaPolicy($booking, $ignore_entry_id, $ignore_repeat_id, $delete);

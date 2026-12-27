@@ -1973,7 +1973,7 @@ function get_area_settings(int $area_id) : void
   }
 
   // Remember which area's settings are loaded
-  $area_settings_id = $area;
+  $area_settings_id = $area_id;
 
   // Get all the "per area" config settings
   $columns = array('timezone', 'resolution', 'default_duration', 'default_duration_all_day',
