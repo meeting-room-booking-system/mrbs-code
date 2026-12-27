@@ -35,7 +35,7 @@ function send_emails(array $bookings, array $result, ?array $old_booking) : void
     }
     // Don't send an en email if this is a changed booking and we don't need to send emails for changed bookings,
     // or, it's a new booking and we don't need to send emails for new bookings.
-    if ((isset($booking['id'])) ? !$mail_settings['on_change'] : !$mail_settings['on_new'])
+    if ((isset($old_booking)) ? !$mail_settings['on_change'] : !$mail_settings['on_new'])
     {
       continue;
     }
@@ -927,11 +927,16 @@ try
   }
   BookingLocks::lockRooms(db(), $room_ids);
 
-  $result = mrbsMakeBookings($bookings, $this_id, $just_check, $skip, $original_room_id, $send_mail, $edit_series);
+  $result = mrbsMakeBookings($bookings, $this_id, $just_check, $skip, $original_room_id, $edit_series);
   $booking_made = $result['valid_booking'] && !$just_check;
 
   // If we are sending emails, get the details of the old booking before it's deleted.
-  $old_booking = ($send_mail && $booking_made && isset($id)) ? get_booking_info($id, $edit_series) : null;
+  $old_booking = null;
+  if ($send_mail && $booking_made && isset($id))
+  {
+    // $id is always an entry id, but the details of a series are held under its repeat id.
+    $old_booking = get_booking_info(($edit_series) ? get_repeat_id($id) : $id, $edit_series);
+  }
 
   // If we've successfully made a booking, and we were editing an existing booking, then delete the old booking.
   if ($booking_made && isset($id))
