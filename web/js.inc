@@ -26,7 +26,7 @@ $page = this_page(false, '.php');
 // pages.  That's because some of the settings they use are area dependent.
 // We also want the area to be in the query string so that the JavaScript page is
 // cached if the area is the same and not otherwise.
-$query_string = "area=$area";
+$query_string = "area=$area&config=" . get_ui_dynamic_assets_cache_key();
 
 if ($multisite && isset($site) && ($site !== ''))
 {

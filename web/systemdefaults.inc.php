@@ -1943,9 +1943,9 @@ $mail_settings['disabled'] = false;
 $disable_automatic_language_changing = false;
 
 // Set this to a different language specifier to default to different
-// language tokens. This must equate to a lang.* file in MRBS.
-// e.g. use "fr" to use the translations in "lang.fr" as the default
-// translations.  [NOTE: it is only necessary to change this if you
+// language tokens. MRBS uses the best matching lang.* file, for example
+// "fr-CA" uses "lang.fr" if there is no "lang.fr-ca".
+// [NOTE: it is only necessary to change this if you
 // have disabled automatic language changing above]
 $default_language_tokens = "en";
 
