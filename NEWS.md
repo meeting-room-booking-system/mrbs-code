@@ -5,6 +5,25 @@ Legend:
 - **[*]** Improved/changed feature
 - **[-]** Bug fixed (we hope)
 
+## Version 1.14.4 (Sun 27th December 2026):
+
+- **[-]** Fix bug introduced in 1.14.3 causing a series to be deleted when it was
+  changed to a single booking.  Thanks to @nugatritter for this and the other fixes
+  for bugs introduced in 1.14.3.  See GitHub PR #4115.
+
+- **[-]** Fix bug introduced in 1.14.3 which stopped edits to a series being saved
+  when booking emails were enabled.  See GitHub PR #4115.
+
+- **[-]** Fix bug introduced in 1.14.3 which, when booking emails were enabled,
+  detached an edited booking from its series, and created a copy of a booking that
+  could not be changed instead of refusing the change.  See GitHub PR #4115.
+
+- **[-]** Fix bug introduced in 1.14.3 causing emails for new bookings to be subject
+  to $mail_settings['on_change'] instead of $mail_settings['on_new'], so that with
+  the default settings none were sent.  See GitHub PR #4115.
+
+- **[*]** Convert the password policy messages to use MessageFormatter patterns.
+
 ## Version 1.14.3 (Sun 27th December 2026):
 
 - **[-]** Fix account takeover through password reset, where a reset for a gmail.com or

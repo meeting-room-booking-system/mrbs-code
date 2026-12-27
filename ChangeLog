@@ -1,4 +1,140 @@
-commit dc21cd078 (HEAD -> main)
+commit 064a245d4 (HEAD -> main)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 20:21:20 2026 +0000
+
+    Update version number for release of 1.14.4
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ web/version_num.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit bcc2e5676
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 20:21:20 2026 +0000
+
+    Test booking with booking emails turned on
+    
+    Turn booking emails on in the second test instance, capturing the messages in
+    the container.  All the new tests fail on 1.14.3.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ .github/workflows/docker-image.yml |   5 ++
+ test/ci/README.md                  |   2 +
+ test/ci/config-mail.inc.php (new)  |  10 +++
+ test/ci/fake-sendmail (new +x)     |   4 +
+ test/ci/php-mail.ini (new)         |   2 +
+ test/ci/run-checks.sh              |   2 +
+ test/ci/run-local.sh               |   9 +-
+ test/ci/test_emails.py (new)       | 120 +++++++++++++++++++++++++++
+ 8 files changed, 152 insertions(+), 2 deletions(-)
+
+commit ec97e8f71 (origin/main, origin/HEAD)
+Merge: f389c6572 956593d41
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 27 18:30:12 2026 +0000
+
+    Merge pull request #4115 from nugatritter/fix-series-edit-regressions
+    
+    Fix series edits and new booking emails broken in 1.14.3
+
+commit f389c6572
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sun Dec 27 18:22:47 2026 +0000
+
+    Convert password policy strings to plural patterns.
+
+ web/lang/lang.ca         | 12 ++++++------
+ web/lang/lang.cs         | 12 ++++++------
+ web/lang/lang.de         | 12 ++++++------
+ web/lang/lang.es         | 12 ++++++------
+ web/lang/lang.fi         | 12 ++++++------
+ web/lang/lang.fr         | 12 ++++++------
+ web/lang/lang.gl         | 16 ++++++++++------
+ web/lang/lang.he         | 12 ++++++------
+ web/lang/lang.hu         | 12 ++++++------
+ web/lang/lang.id         | 12 ++++++------
+ web/lang/lang.ja         | 12 ++++++------
+ web/lang/lang.ms         | 12 ++++++------
+ web/lang/lang.nb         | 12 ++++++------
+ web/lang/lang.nl         | 12 ++++++------
+ web/lang/lang.pl         | 12 ++++++------
+ web/lang/lang.pt         | 12 ++++++------
+ web/lang/lang.pt-br      | 12 ++++++------
+ web/lang/lang.ro         | 12 ++++++------
+ web/lang/lang.ru         | 12 ++++++------
+ web/lang/lang.sk         | 12 ++++++------
+ web/lang/lang.sr-latn-rs | 12 ++++++------
+ web/lang/lang.sv         | 12 ++++++------
+ web/lang/lang.th         | 12 ++++++------
+ web/lang/lang.tr         | 12 ++++++------
+ web/lang/lang.zh-hans    | 12 ++++++------
+ 25 files changed, 154 insertions(+), 150 deletions(-)
+
+commit 956593d41
+Author: nugatritter <17197773+nugatritter@users.noreply.github.com>
+Date:   Sun Dec 27 19:16:30 2026 +0100
+
+    Fix series edits and new booking emails broken in 1.14.3
+    
+    - Fix a booking being deleted when a series is changed to a single booking.
+      $send_mail was still passed to mrbsMakeBookings() after the parameter had been
+      removed, and so was taken for $edit_series.
+    - Fix editing a series failing when booking emails are enabled, because
+      get_booking_info() was given an entry id instead of a repeat id.
+    - Fix emails for new bookings being subject to $mail_settings['on_change']
+      instead of $mail_settings['on_new'].
+    
+    Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+ test/ci/test_repeat_bookings.py |  9 +++++++++
+ web/edit_entry_handler.php      | 11 ++++++++---
+ 2 files changed, 17 insertions(+), 3 deletions(-)
+
+commit 4e7a46c37
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 14:26:44 2026 +0000
+
+    Run the CI checks from one script, and tag releases only after CI passes
+    
+    - Move the check scripts, tests and error log checks into test/ci/run-checks.sh,
+      used by both the workflow and run-local.sh, so that they can't drift apart.
+    - Change the release process to push main and wait for CI before tagging.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ .github/workflows/docker-image.yml | 12 ++--------
+ AGENTS.md                          |  4 ++--
+ test/ci/README.md                  |  2 ++
+ test/ci/run-checks.sh (new +x)     | 35 ++++++++++++++++++++++++++++
+ test/ci/run-local.sh               | 11 +--------
+ 5 files changed, 42 insertions(+), 22 deletions(-)
+
+commit ee40c76aa (tag: v1.14.3)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 14:11:33 2026 +0000
+
+    Allow the expected multiple areas warning in the CI log check
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ .github/workflows/docker-image.yml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit be4c9d670
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 14:04:28 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.14.3
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ ChangeLog | 233 +++++++++++++++++++++++++++++++++++++++++++++++++++-
+ NEWS.md   |  27 ++++++
+ 2 files changed, 258 insertions(+), 2 deletions(-)
+
+commit dc21cd078
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Sun Dec 27 14:04:14 2026 +0000
 
@@ -76,7 +212,7 @@ Date:   Sat Dec 26 19:02:50 2026 +0000
  web/functions.inc          | 18 ++++++++++++++++++
  2 files changed, 31 insertions(+)
 
-commit 7d585bcec (origin/main, origin/HEAD)
+commit 7d585bcec
 Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
 Date:   Sat Dec 26 15:44:17 2026 +0000
 
