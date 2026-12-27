@@ -3,6 +3,7 @@ import pytest
 
 from helpers import ROOM_A, edit_form, find_form, room_ids
 
+NO_REPEAT = "0"
 WEEKLY = "2"
 MONDAY_DAY_OF_WEEK = "1"
 
@@ -65,6 +66,14 @@ class TestRepeatBookings:
     form = edit_form(alice, f"id={ids[0]}&edit_series=1")
     alice.submit(form, {"name": weekly_series + " Renamed", **room_ids(ROOM_A)})
     assert len(alice.booking_ids(weekly_series + " Renamed")) == 4
+
+  def test_change_series_to_single_booking(self, alice, weekly_series):
+    ids = alice.booking_ids(weekly_series)
+    form = edit_form(alice, f"id={ids[0]}&edit_series=1")
+    alice.submit(form, {"name": weekly_series + " Single", "rep_type": NO_REPEAT, **room_ids(ROOM_A)})
+    # The series is replaced by one booking
+    assert len(alice.booking_ids(weekly_series)) == 1
+    assert len(alice.booking_ids(weekly_series + " Single")) == 1
 
   def test_delete_single_occurrence(self, alice, weekly_series):
     ids = alice.booking_ids(weekly_series)
