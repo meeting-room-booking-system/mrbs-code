@@ -243,7 +243,7 @@ class AuthDb extends AuthDbAbstract
     $mailboxes = [];
     foreach ($possible_users as $user)
     {
-      $mailboxes[self::getMailbox($user['email'])][$user['id']] = $user;
+      $mailboxes[self::getMailbox($user->email)][$user->id] = $user;
     }
 
     $result = !empty($mailboxes);
