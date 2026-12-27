@@ -1,4 +1,233 @@
-commit 6cfccd5e8 (HEAD -> main)
+commit dc21cd078 (HEAD -> main)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 14:04:14 2026 +0000
+
+    Update version number for release of 1.14.3
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ web/version_num.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 0402f9a00
+Merge: 42f34d88e 6b5bc5e96
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 14:01:36 2026 +0000
+
+    Merge the fix for GHSA-5pf5-jww2-c3ch
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+commit 42f34d88e
+Merge: 7d585bcec b7d514168
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 14:01:36 2026 +0000
+
+    Merge the fix for GHSA-gpj3-h633-6q7w
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+commit b7d514168 (ghsa-gpj3-h633-6q7w)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 12:17:15 2026 +0000
+
+    Make the password reset checks work without MailQueue::clear() (GHSA-gpj3-h633-6q7w)
+    
+    MailQueue::clear() has been removed from main, so empty the queue directly.
+    Also replace the exception handler, so that any uncaught error makes the
+    checks fail instead of exiting successfully.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ test/ci/password-reset-checks.php | 41 ++++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
+
+commit 6b5bc5e96 (ghsa-5pf5-jww2-c3ch)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Sun Dec 27 11:05:05 2026 +0000
+
+    Check booking policies against each booking's own area (GHSA-5pf5-jww2-c3ch)
+    
+    - Fix a booking's cancellation and change restrictions being avoided by moving
+      it to a room in another area with more lenient settings.
+    - Fix a booking being wrongly refused a move into an area with stricter
+      cancellation restrictions.
+    
+    Also add tests for these, and for the previous commit's fix for booking a room
+    without the required approval by listing a room from another area first.
+    
+    Reported by kats1123 (Jona Kats).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ test/ci/run-local.sh             |  3 +-
+ test/ci/test_area_rules.py (new) | 98 ++++++++++++++++++++++++++++++
+ web/functions.inc                | 37 +++++++++++
+ web/mrbs_sql.inc                 | 17 ++++++
+ 4 files changed, 154 insertions(+), 1 deletion(-)
+
+commit 82bc2a055
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 26 19:02:50 2026 +0000
+
+    Ensure that all rooms are in the same area, to prevent the wrong area settings being used.
+
+ web/edit_entry_handler.php | 13 +++++++++++++
+ web/functions.inc          | 18 ++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+
+commit 7d585bcec (origin/main, origin/HEAD)
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 26 15:44:17 2026 +0000
+
+    Remove unnecessary check from get_booking_info (the type declaration will catch it) and add the check to view_entry.php.
+
+ web/mrbs_sql.inc   | 16 +---------------
+ web/view_entry.php | 10 ++++++++++
+ 2 files changed, 11 insertions(+), 15 deletions(-)
+
+commit c6adf6d56
+Merge: 4981bfd4a 34a754af7
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Sat Dec 26 13:39:03 2026 +0000
+
+    Merge branch 'mailqueue'
+
+commit 4981bfd4a
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 24 19:10:22 2026 +0000
+
+    Fix bug, introduced in 120f221aaea884ca1051e6ded02ef5e027c64632, that causes an incorrect iCalendar notification to be sent when editing a single member of a series, resulting in all the other members of the series being deleted in iCalendar (though not in MRBS).
+
+ web/mrbs_sql.inc | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+commit a61138075
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 24 19:07:44 2026 +0000
+
+    Revert "Fix bug, introduced in 120f221aaea884ca1051e6ded02ef5e027c64632, that causes an incorrect iCalendar notification to be sent when editing a single member of a series, resulting in all the other members of the series being deleted in iCalendar (though not in MRBS)."
+    
+    This reverts commit be792a73fea9747609126a9585b1b7c54500fe81.
+
+ web/mrbs_sql.inc | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
+
+commit be792a73f
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 24 19:05:56 2026 +0000
+
+    Fix bug, introduced in 120f221aaea884ca1051e6ded02ef5e027c64632, that causes an incorrect iCalendar notification to be sent when editing a single member of a series, resulting in all the other members of the series being deleted in iCalendar (though not in MRBS).
+
+ web/mrbs_sql.inc | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+commit 4ff6ab87b
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Thu Dec 24 15:49:00 2026 +0000
+
+    Fix account takeover through password reset email matching (GHSA-gpj3-h633-6q7w)
+    
+    - Fix a password reset for a gmail.com or googlemail.com address also matching
+      addresses at other domains, which allowed an ordinary user to take over
+      another account, including an administrator account.
+    - Send each mailbox its own password reset key, valid only for the accounts
+      using that mailbox.  This also fixes the same takeover when
+      $auth['allow_local_part_email'] is set, or when the database collation treats
+      different addresses as equal.
+    
+    Reported by cybervuln2077.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ .github/workflows/docker-image.yml      |   1 +
+ test/ci/password-reset-checks.php (new) | 127 ++++++++++++++++++++++
+ test/ci/run-local.sh                    |   1 +
+ web/lib/MRBS/Auth/AuthDb.php            |  69 +++++++-----
+ 4 files changed, 173 insertions(+), 25 deletions(-)
+
+commit 34a754af7
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 24 15:44:50 2026 +0000
+
+    Move the sending of email notifications out of the database transaction block, so that there's no need for MailQueue::clear().  Whilst the clear() method works with standard MRBS, and also works if the queue is implemented in the database (because any messages added will be rolled back), it can potentially cause problems with other queueing implementations because it clears the entire queue, not just the messages relating to the rolled back transactions.
+
+ web/edit_entry_handler.php | 67 +++++++++++++++++++++++++++++++---
+ web/lib/MRBS/MailQueue.php | 10 -----
+ web/mrbs_sql.inc           | 71 ++++++++----------------------------
+ 3 files changed, 78 insertions(+), 70 deletions(-)
+
+commit eeaca5d10
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 24 09:10:32 2026 +0000
+
+    Restructure, so that there's only one call of rollback() and MailQueue::clear().
+
+ web/edit_entry_handler.php | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
+
+commit 9c9ea8c6c
+Author: campbell-m <87438215+campbell-m@users.noreply.github.com>
+Date:   Thu Dec 24 07:38:11 2026 +0000
+
+    Start to keep tokens in the same order as lang.en.
+
+ web/lang/lang.es | 46 ++++++++++++++++++++++++----------------------
+ web/lang/lang.gl | 42 ++++++++++++++++++++++--------------------
+ 2 files changed, 46 insertions(+), 42 deletions(-)
+
+commit 6c62d9874
+Merge: c048e50ab 91999346e
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 22:21:22 2026 +0000
+
+    Merge pull request #4113 from Danieldiazi/i18n/es-gl-language-checker
+    
+    Complete Spanish and Galician language checker strings
+
+commit 91999346e
+Author: Daniel <3638478+Danieldiazi@users.noreply.github.com>
+Date:   Wed Dec 23 23:18:36 2026 +0100
+
+    Use formal address in the Galician language selector
+
+ web/lang/lang.gl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1b1114935
+Author: Daniel <3638478+Danieldiazi@users.noreply.github.com>
+Date:   Wed Dec 23 19:12:22 2026 +0100
+
+    Complete Spanish and Galician language checker strings
+
+ web/lang/lang.es | 21 +++++++++++++++++++++
+ web/lang/lang.gl | 21 +++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+
+commit c048e50ab
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 17:17:06 2026 +0000
+
+    Prefer the short array syntax in the AGENTS.md coding style
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ AGENTS.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit a957926eb (tag: v1.14.2)
+Author: John Beranek <jberanek@users.sourceforge.net>
+Date:   Wed Dec 23 15:31:36 2026 +0000
+
+    Update NEWS and ChangeLog for release of 1.14.2
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+ ChangeLog | 139 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+ NEWS.md   |  18 +++++++
+ 2 files changed, 154 insertions(+), 3 deletions(-)
+
+commit 6cfccd5e8
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Wed Dec 23 15:29:24 2026 +0000
 
@@ -119,7 +348,7 @@ Date:   Wed Dec 23 15:06:17 2026 +0000
  web/site_config.inc         |  7 +++++++
  3 files changed, 31 insertions(+)
 
-commit db122bbee (tag: v1.14.1, origin/main, origin/HEAD)
+commit db122bbee (tag: v1.14.1)
 Author: John Beranek <jberanek@users.sourceforge.net>
 Date:   Wed Dec 23 14:49:34 2026 +0000
 

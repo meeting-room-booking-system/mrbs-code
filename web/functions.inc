@@ -1908,6 +1908,24 @@ function get_default_room(int $area_id) : int
 
 
 /**
+ * Get the distinct area ids for the given room ids. Rooms that do not exist are ignored.
+ *
+ * @param int[] $room_ids
+ * @return int[] The area ids, in no particular order.
+ */
+function get_area_ids(array $room_ids) : array
+{
+  $params = [];
+  $where = db()->syntax_in_list('id', $room_ids, $params);
+  $sql = "SELECT DISTINCT area_id
+            FROM " . _tbl('room') . "
+           WHERE $where";
+
+  return array_map('intval', db()->query_array($sql, $params));
+}
+
+
+/**
  * Get the timezone for an area
  *
  * @return false|string The timezone string, or the default timezone if there isn't one.
@@ -1944,6 +1962,7 @@ function get_area_settings(int $area_id) : void
   global $interval_types;
   global $times_along_top, $default_type;
   global $periods_booking_opens;
+  global $area_settings_id;
 
   // This code can get called during the upgrade process and so must
   // not make any assumptions about the existence of extra columns in
@@ -1952,6 +1971,9 @@ function get_area_settings(int $area_id) : void
   {
     $area_id = get_default_area();
   }
+
+  // Remember which area's settings are loaded
+  $area_settings_id = $area;
 
   // Get all the "per area" config settings
   $columns = array('timezone', 'resolution', 'default_duration', 'default_duration_all_day',
@@ -2026,6 +2048,39 @@ function get_area_settings(int $area_id) : void
     if (isset($$var))
     {
       $max_secs_per_interval_area[$interval_type] = $$var;
+    }
+  }
+}
+
+
+/**
+ * Call a function with the settings of a particular area loaded, and then restore the settings
+ * of the area that was loaded before.
+ *
+ * @return mixed The return value of the function.
+ */
+function with_area_settings(int $area, callable $callback)
+{
+  global $area_settings_id;
+
+  $previous_area = $area_settings_id;
+
+  if ($area === $previous_area)
+  {
+    return $callback();
+  }
+
+  get_area_settings($area);
+
+  try
+  {
+    return $callback();
+  }
+  finally
+  {
+    if (isset($previous_area))
+    {
+      get_area_settings($previous_area);
     }
   }
 }

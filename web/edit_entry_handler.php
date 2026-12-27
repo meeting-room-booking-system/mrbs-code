@@ -221,6 +221,19 @@ if (!isset($rep_interval))
 // Sanitize the room ids
 $rooms = array_map(__NAMESPACE__ . '\sanitize_room_id', $rooms);
 
+// Check that all the rooms are in the same area, which they should be unless someone has interfered with
+// the form data.
+$area_ids = get_area_ids($rooms);
+if (count($area_ids) > 1)
+{
+  trigger_error("The rooms must all be in the same area.", E_USER_WARNING);
+  if ($is_ajax)
+  {
+    exit;
+  }
+  location_header('index.php'); // location_header adds the site parameter and exits.
+}
+
 // Convert the registration opens and closes times into seconds
 if (isset($registration_opens_value) && isset($registration_opens_units))
 {

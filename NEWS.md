@@ -5,6 +5,33 @@ Legend:
 - **[*]** Improved/changed feature
 - **[-]** Bug fixed (we hope)
 
+## Version 1.14.3 (Sun 27th December 2026):
+
+- **[-]** Fix account takeover through password reset, where a reset for a gmail.com or
+  googlemail.com address also matched addresses at other domains.  Each mailbox is now
+  sent its own reset key, valid only for the accounts using it.  Thanks to
+  @cybervuln2077 for reporting the vulnerability.  See GitHub Security Advisory
+  GHSA-gpj3-h633-6q7w.
+
+- **[-]** Fix bookings being made without the required approval by listing a room from
+  another area first.  A booking request for rooms in more than one area is now
+  refused.  Thanks to @kats1123 (Jona Kats) for reporting the vulnerability.  See
+  GitHub Security Advisory GHSA-5pf5-jww2-c3ch.
+
+- **[-]** Fix a booking's cancellation and change restrictions being avoided by moving
+  it to a room in an area with more lenient settings.  See GitHub Security Advisory
+  GHSA-5pf5-jww2-c3ch.
+
+- **[-]** Fix a booking being wrongly refused a move into an area with stricter
+  cancellation restrictions.
+
+- **[-]** Fix bug causing an incorrect iCalendar notification to be sent when editing
+  a single member of a series, which deleted all the other members of the series in
+  iCalendar (though not in MRBS).
+
+- **[*]** Complete the Spanish and Galician language checker strings.  See GitHub
+  PR #4113.
+
 ## Version 1.14.2 (Wed 23rd December 2026):
 
 - **[-]** Fix path traversal in the multisite site parameter, which could be used to

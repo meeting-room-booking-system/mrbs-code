@@ -75,8 +75,8 @@ Releases are made from `main`, using the release tools in the `mrbs-tools` repos
 3. Update NEWS.md for the release, following the NEWS guidance above.
 4. Rebuild `ChangeLog` from git, using the `mrbs_git_cl` script in `mrbs-tools/changelog/` (run from the root of this repository). Do not hand-edit it.
 5. Commit NEWS.md and `ChangeLog` together.
-6. Tag with `tagrelease.pl X.Y.Z` from `mrbs-tools`. This creates a signed tag and lists the outgoing commits.
-7. Push `main` and the new tag to `origin` together.
+6. Run `test/ci/run-local.sh`, then push `main` to `origin` and wait for the `Docker image` workflow to pass on every PHP version. Do not tag before it has passed: if it fails, fix it with a further commit. GitHub Actions does not run on the private forks used for security advisories, so this is the first full run for their fixes. Pushing `main` makes those fixes public, so carry on with the release without delay.
+7. Tag with `tagrelease.pl X.Y.Z` from `mrbs-tools`, which creates a signed tag, then push the tag to `origin`. Wait for the tag's workflow run to pass, as it publishes the Docker image for the release, before publishing the release on GitHub.
 8. Prepare a release note for the GitHub release and present it for review before publishing. Follow the style of previous releases (see `gh release view vX.Y.Z`), using GitHub's richer markdown (headings, bold upgrade notes, bullet lists). Include any upgrade notes, security fixes with GHSA IDs and reporter credit, changes and bug fixes, then the closing "See NEWS.md or ChangeLog in the release for more details." and sign-off.
 9. After the GitHub release is published, post an announcement in GitHub Discussions, in the `Announcements` category, titled `MRBS X.Y.Z`. Its body is the release note, with the opening line linking to the release, e.g. `This is a minor [release](https://github.com/meeting-room-booking-system/mrbs-code/releases/tag/vX.Y.Z) of MRBS.` See previous announcements for the style.
 
