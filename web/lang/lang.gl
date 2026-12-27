@@ -389,22 +389,26 @@ $vocab["no_connection"] = "Non foi posible establecer unha conexión coa base de
 $vocab["main_site_failed"] = "Non se puido actualizar o sitio principal.";
 $vocab["failed_sites"] = "Non se puideron actualizar os seguintes subsitios:";
 $vocab["retry_from_failing"] = "Se non se puido establecer a conexión coa base de datos dun sitio, inicie MRBS desde ese sitio e, cando se lle solicite, introduza as súas credenciais da base de datos.";
+
+// User access levels
 $vocab["level_0"] = "ningún";
 $vocab["level_1"] = "usuario";
 $vocab["level_2"] = "administrador";
 $vocab["level_3"] = "administrador de usuarios";
+
+// Authentication database
 $vocab["user_list"] = "Usuarios";
 $vocab["edit_user"] = "Modificar usuario";
 $vocab["delete_user"] = "Eliminar este usuario";
 $vocab["password_twice"] = "Se quere cambiar o contrasinal, escriba dúas veces o novo";
 $vocab["passwords_not_eq"] = "Os contrasinais non coinciden!";
 $vocab["password_invalid"] = "O contrasinal non cumpre a política. Debe conter como mínimo:";
-$vocab["policy_length"] = "%d carácter(es)";
-$vocab["policy_alpha"] = "%d letra(s)";
-$vocab["policy_lower"] = "%d letra(s) minúscula(s)";
-$vocab["policy_upper"] = "%d letra(s) maiúscula(s)";
-$vocab["policy_numeric"] = "%d carácter(es) numérico(s)";
-$vocab["policy_special"] = "%d carácter(es) especial(ais)";
+$vocab["policy_length"] = "{0, plural, one {# carácter} other {# caracteres}}";
+$vocab["policy_alpha"] = "{0, plural, one {# letra} other {# letras}}";
+$vocab["policy_lower"] = "{0, plural, one {# letra minúscula} other {# letras minúsculas}}";
+$vocab["policy_upper"] = "{0, plural, one {# letra maiúscula} other {# letras maiúsculas}}";
+$vocab["policy_numeric"] = "{0, plural, one {# carácter numérico} other {# caracteres numéricos}}";
+$vocab["policy_special"] = "{0, plural, one {# carácter especial} other {# caracteres especiais}}";
 $vocab["add_new_user"] = "Engadir un novo usuario";
 $vocab["action"] = "Acción";
 $vocab["user"] = "Usuario";
