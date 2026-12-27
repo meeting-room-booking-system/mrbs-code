@@ -84,5 +84,6 @@ MRBS_URL="http://localhost:$MRBS_PORT/" MRBS_URL_NOBASE="http://localhost:$NOBAS
   "$VENV/bin/pytest" test/ci -p no:cacheprovider "$@"
 
 # The nobase instance logs the "No trusted base" warning on every request by design (see AuthDb.php)
-test/ci/check-php-log.sh "$APP"
+# The area rules tests deliberately send rooms from different areas
+test/ci/check-php-log.sh "$APP" 'The rooms must all be in the same area'
 test/ci/check-php-log.sh "$NOBASE" 'No trusted base available'

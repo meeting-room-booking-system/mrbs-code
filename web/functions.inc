@@ -2025,6 +2025,7 @@ function get_area_settings(int $area) : void
   global $max_secs_per_interval_area_enabled, $max_secs_per_interval_area;
   global $interval_types;
   global $times_along_top, $default_type;
+  global $area_settings_id;
 
   // This code can get called during the upgrade process and so must
   // not make any assumptions about the existence of extra columns in
@@ -2033,6 +2034,9 @@ function get_area_settings(int $area) : void
   {
     $area = get_default_area();
   }
+
+  // Remember which area's settings are loaded
+  $area_settings_id = $area;
 
   // Get all the "per area" config settings
   $columns = array('timezone', 'resolution', 'default_duration', 'default_duration_all_day',
@@ -2143,6 +2147,39 @@ function get_area_settings(int $area) : void
   if ($auth['force_private_for_guests'] && (null === session()->getCurrentUser()))
   {
     $private_override = 'private';
+  }
+}
+
+
+/**
+ * Call a function with the settings of a particular area loaded, and then restore the settings
+ * of the area that was loaded before.
+ *
+ * @return mixed The return value of the function.
+ */
+function with_area_settings(int $area, callable $callback)
+{
+  global $area_settings_id;
+
+  $previous_area = $area_settings_id;
+
+  if ($area === $previous_area)
+  {
+    return $callback();
+  }
+
+  get_area_settings($area);
+
+  try
+  {
+    return $callback();
+  }
+  finally
+  {
+    if (isset($previous_area))
+    {
+      get_area_settings($previous_area);
+    }
   }
 }
 

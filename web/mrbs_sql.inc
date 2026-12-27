@@ -522,6 +522,23 @@ function adjust_ahead_seconds(int $seconds) : int
  */
 function mrbsCheckPolicy(array $booking, ?int $ignore_entry_id=null, ?int $ignore_repeat_id=null, bool $delete=false) : array
 {
+  // The policies are those of the booking's own area, which is not necessarily the area whose
+  // settings are currently loaded, for example when a booking is being moved to another area.
+  return with_area_settings(
+    get_area($booking['room_id']),
+    function () use ($booking, $ignore_entry_id, $ignore_repeat_id, $delete)
+    {
+      return mrbsCheckAreaPolicy($booking, $ignore_entry_id, $ignore_repeat_id, $delete);
+    }
+  );
+}
+
+
+/**
+ * Does the work of mrbsCheckPolicy().  The settings of the booking's area must already be loaded.
+ */
+function mrbsCheckAreaPolicy(array $booking, ?int $ignore_entry_id, ?int $ignore_repeat_id, bool $delete) : array
+{
   global $periods, $enable_periods;
   global $min_create_ahead_enabled, $min_create_ahead_secs;
   global $max_create_ahead_enabled, $max_create_ahead_secs;
