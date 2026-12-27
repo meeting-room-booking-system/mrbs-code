@@ -124,7 +124,7 @@ The tables are now empty and ready for use.
 
 ### Upgrading
 
-If you are upgrading from MRBS 1.2-pre3 or later, your database will be
+If you are upgrading from MRBS 1.2 or later, your database will be
 upgraded automatically if necessary when you first run MRBS.   You will
 be prompted for a database (not MRBS) username and password with rights
 to create and alter tables. Otherwise, see [UPGRADE.md](UPGRADE.md).
