@@ -1326,7 +1326,7 @@ $auth['db_ext']['column_name_email'] = 'email';
 //$auth['db_ext']['column_name_level'] = 'mrbs_level';
 // Can be 'password_hash', 'crypt', 'plaintext' or any algorithm supported
 // by the PHP hash() function, eg 'md5', 'sha1', 'sha256'.
-$auth['db_ext']['password_format'] = 'md5';
+$auth['db_ext']['password_format'] = 'password_hash';
 
 // 'auth_ldap' configuration settings
 

@@ -18,6 +18,14 @@ MRBS database upgrades are in general not backwards compatible, ie you won't be 
 See [INSTALL.md](INSTALL.md) for advice about creating a fresh `config.inc.php`
 when upgrading MRBS, especially for a major version change.
 
+## Upgrading to MRBS 1.14.5
+
+- The default `$auth['db_ext']['password_format']` has changed from `md5` to
+  `password_hash`. If you use `db_ext` authentication and your external database
+  stores MD5 hashes, add `$auth['db_ext']['password_format'] = 'md5';` to
+  `config.inc.php`, otherwise users will be unable to log in. This also applies
+  if you use the old `$auth['db_ext']['use_md5_passwords']` setting.
+
 ## Upgrading to MRBS 1.14.2
 
 ### Cookie session scheme (`$auth['session'] = 'cookie'`)
