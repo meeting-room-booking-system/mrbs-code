@@ -288,10 +288,9 @@ class AuthDb extends AuthDbAbstract
       return false;
     }
 
-    // Get the possible users given this login, which could be a username or email address.
-    // However all the possible users must have the same email address, so check the email
-    // addresses at the same time.
-    $possible_users = array();
+    // Get the possible users given this login, which could be a username, an email address or
+    // the local part of an email address.
+    $possible_users = [];
 
     $user = $this->getUserByUsername($login);
 
@@ -303,36 +302,33 @@ class AuthDb extends AuthDbAbstract
 
     if ($this->canValidateByEmail())
     {
-      $users = $this->getUsersByEmail($login);
-      if (!empty($users))
-      {
-        // Check that the email addresses are the same
-        if (!empty($possible_users) &&
-            (mb_strtolower($possible_users[0]['email']) !== mb_strtolower($login)))
-        {
-          return false;
-        }
-        foreach ($users as $user)
-        {
-          $possible_users[] = $user;
-        }
-      }
+      $possible_users = array_merge($possible_users, $this->getUsersByEmail($login));
     }
 
-    if (!empty($possible_users))
+    // The users found do not necessarily all have the same email address, so group them by mailbox.
+    // Each mailbox gets its own key, which is only valid for the accounts belonging to that mailbox.
+    $mailboxes = [];
+    foreach ($possible_users as $user)
     {
+      $mailboxes[self::getMailbox($user['email'])][$user['id']] = $user;
+    }
+
+    $result = !empty($mailboxes);
+
+    foreach ($mailboxes as $users)
+    {
+      $users = array_values($users);
       // Generate a key
       $key = generate_token(32);
 
-      // Update the database
-      if ($this->setResetKey($possible_users, $key))
+      // Update the database and then email the user
+      if (!$this->setResetKey($users, $key) || !$this->notifyUser($users, $key))
       {
-        // Email the user
-        return $this->notifyUser($possible_users, $key);
+        $result = false;
       }
     }
 
-    return false;
+    return $result;
   }
 
 
@@ -689,6 +685,24 @@ class AuthDb extends AuthDbAbstract
   }
 
 
+  /**
+   * Get a canonical form of an email address, such that two addresses with the same canonical form
+   * are delivered to the same mailbox.  Addresses are assumed to be case-insensitive and, for Gmail
+   * addresses only, dots in the local part are ignored and gmail.com and googlemail.com are equivalent.
+   */
+  private static function getMailbox(string $email) : string
+  {
+    $email = mb_strtolower($email);
+
+    if (preg_match('/^([^@,]+)@(?:gmail|googlemail)\.com$/D', $email, $matches))
+    {
+      return str_replace('.', '', $matches[1]) . '@gmail.com';
+    }
+
+    return $email;
+  }
+
+
   private function getUserByUsername(string $username) : ?array
   {
     $sql = "SELECT *
@@ -801,6 +815,9 @@ class AuthDb extends AuthDbAbstract
    * Assumes that email addresses are case-insensitive.  Allows equivalent Gmail addresses, ie ignores
    * dots in the local part and treats gmail.com and googlemail.com as equivalent domains.
    *
+   * Note that the users returned do not necessarily have the same email address: the database
+   * collation may treat different addresses as equal, and `$email` may be just a local part.
+   *
    * @return array An array of rows for all users with the email address `$email`.
    */
   private function getUsersByEmail(string $email) : array
@@ -841,7 +858,9 @@ class AuthDb extends AuthDbAbstract
       {
         $sql_params = array(str_replace('.', '', $address['local']));
         // Use REGEXP_REPLACE instead of TRIM because TRIM behaves differently in MySQL and PostgreSQL
-        $condition = "LOWER(?) = REPLACE(REGEXP_REPLACE(LOWER(email), '@(gmail|googlemail)\.com$', ''), '.', '')";
+        // Only Gmail addresses may be matched in this way.
+        $condition = "(LOWER(email) LIKE '%@gmail.com' OR LOWER(email) LIKE '%@googlemail.com') AND " .
+                     "LOWER(?) = REPLACE(REGEXP_REPLACE(LOWER(email), '@(gmail|googlemail)\.com$', ''), '.', '')";
       }
       // Everything else: check the complete email address
       else
