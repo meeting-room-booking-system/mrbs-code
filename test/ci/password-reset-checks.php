@@ -7,6 +7,12 @@ namespace MRBS;
 chdir('/var/www/html');
 require 'defaultincludes.inc';
 
+// MRBS's own exception handler exits successfully, so replace it to make sure that failures are seen
+set_exception_handler(function (\Throwable $e) {
+  fwrite(STDERR, 'Password reset checks failed: ' . $e->getMessage() . "\n");
+  exit(1);
+});
+
 function check($condition, $message)
 {
   if (!$condition)
@@ -15,17 +21,27 @@ function check($condition, $message)
   }
 }
 
+// The queued emails, which are read and discarded directly so that none is ever sent
+function mail_queue() : \ReflectionProperty
+{
+  $property = new \ReflectionProperty(MailQueue::class, 'mails');
+  $property->setAccessible(true);
+  return $property;
+}
+
+function clear_mail_queue() : void
+{
+  mail_queue()->setValue(null, []);
+}
+
 // Returns the emails that a reset request queues, as an array of usernames indexed by recipient
 function request_reset(string $login) : array
 {
-  MailQueue::clear();
+  clear_mail_queue();
   auth()->requestPassword($login);
 
-  $property = new \ReflectionProperty(MailQueue::class, 'mails');
-  $property->setAccessible(true);
-
   $result = [];
-  foreach ($property->getValue() as $mail)
+  foreach (mail_queue()->getValue() as $mail)
   {
     check(preg_match('/href="([^"]+)"/', $mail['html_body'], $matches) === 1, 'No reset link');
     parse_str(parse_url($matches[1], PHP_URL_QUERY), $query);
@@ -44,7 +60,7 @@ function request_reset(string $login) : array
     $result[$mail['addresses']['to']] = $usernames;
   }
 
-  MailQueue::clear();
+  clear_mail_queue();
   ksort($result);
   return $result;
 }
@@ -107,21 +123,10 @@ try
   // A username request only goes to that user
   check_reset('prc_victim', ['jane.smith@mail.example.test' => ['prc_victim']]);
 }
-catch (\Throwable $e)
-{
-  // MRBS's own exception handler exits successfully, so report the failure here
-  $failure = $e->getMessage();
-}
 finally
 {
   delete_users($users);
-  MailQueue::clear();
-}
-
-if (isset($failure))
-{
-  fwrite(STDERR, "Password reset checks failed: $failure\n");
-  exit(1);
+  clear_mail_queue();
 }
 
 echo "Password reset checks passed\n";
