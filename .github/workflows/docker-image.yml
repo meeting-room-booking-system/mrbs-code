@@ -161,7 +161,8 @@ jobs:
 
       - name: PHP error log checks
         run: |
-          test/ci/check-php-log.sh mrbs-test
+          # test_area_rules.py sends rooms from two areas, which is refused with a warning
+          test/ci/check-php-log.sh mrbs-test 'The rooms must all be in the same area'
           # The nobase instance logs the "No trusted base" warning on every request by design (see AuthDb.php)
           test/ci/check-php-log.sh mrbs-test-nobase 'No trusted base available'
 
