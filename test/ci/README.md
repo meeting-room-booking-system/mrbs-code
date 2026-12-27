@@ -43,6 +43,8 @@ reload the database if a run is interrupted part-way through.
 
 ## Layout
 
+* `run-checks.sh` - runs all the checks against running containers. Both `run-local.sh` and the
+  workflow use it, so add new checks and expected log messages there.
 * `fixtures.my.sql` - users, areas, rooms and bookings. The bookings are in January 2030 (UTC),
   so the tests use fixed dates.
 * `helpers.py` - the HTTP client, a form parser and shared page helpers.

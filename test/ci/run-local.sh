@@ -77,14 +77,5 @@ run_app "$APP" "$MRBS_PORT" \
   -e MRBS_CHECK_LANGUAGE_USERS="admin"
 run_app "$NOBASE" "$NOBASE_PORT" -e MRBS_CHECK_LANGUAGE_USERS="admin"
 
-docker exec -i "$APP" php < test/ci/security-checks.php
-docker exec -i "$APP" php < test/ci/password-reset-checks.php
-
-echo "Running tests against http://localhost:$MRBS_PORT/ and http://localhost:$NOBASE_PORT/"
 MRBS_URL="http://localhost:$MRBS_PORT/" MRBS_URL_NOBASE="http://localhost:$NOBASE_PORT/" \
-  "$VENV/bin/pytest" test/ci -p no:cacheprovider "$@"
-
-# The nobase instance logs the "No trusted base" warning on every request by design (see AuthDb.php)
-# The area rules tests deliberately send rooms from different areas
-test/ci/check-php-log.sh "$APP" 'The rooms must all be in the same area'
-test/ci/check-php-log.sh "$NOBASE" 'No trusted base available'
+  PYTHON="$VENV/bin/python" test/ci/run-checks.sh "$APP" "$NOBASE" "$@"
