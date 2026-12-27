@@ -72,6 +72,7 @@ jobs:
         run: |
           # Run containers and make host.docker.internal available inside them so they can reach the Actions service.
           # The main container sets $url_base (password reset enabled); the nobase container does not.
+          # The nobase container also has booking emails turned on; the emails are captured in it.
           docker run --rm -d \
             --add-host=host.docker.internal:host-gateway \
             -v "$PWD/test/ci/php-test.ini:/usr/local/etc/php/conf.d/zz-ci.ini:ro" \
@@ -92,6 +93,10 @@ jobs:
             -e MRBS_DB_DATABASE=mrbs \
             -e MRBS_DB_USER=mrbs \
             -e MRBS_DB_PASSWORD=mrbs \
+            -v "$PWD/docker-config.inc.php:/ci/docker-config.inc.php:ro" \
+            -v "$PWD/test/ci/config-mail.inc.php:/var/www/html/config.inc.php:ro" \
+            -v "$PWD/test/ci/php-mail.ini:/usr/local/etc/php/conf.d/zz-mail.ini:ro" \
+            -v "$PWD/test/ci/fake-sendmail:/usr/local/bin/fake-sendmail:ro" \
             -p 8081:80 \
             --name mrbs-test-nobase $IMAGE_NAME
 

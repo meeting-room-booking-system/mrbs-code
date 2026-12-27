@@ -71,11 +71,16 @@ run_app() { # name port extra-env...
   until curl -fsS "http://localhost:$port/" >/dev/null 2>&1; do sleep 2; done
 }
 
-# The main instance sets $url_base, so password reset is enabled; the nobase instance does not
+# The main instance sets $url_base, so password reset is enabled; the nobase instance does not.
+# The nobase instance also has booking emails turned on; the emails are captured in the container.
 run_app "$APP" "$MRBS_PORT" \
   -e MRBS_URL_BASE="http://localhost:$MRBS_PORT/" \
   -e MRBS_CHECK_LANGUAGE_USERS="admin"
-run_app "$NOBASE" "$NOBASE_PORT" -e MRBS_CHECK_LANGUAGE_USERS="admin"
+run_app "$NOBASE" "$NOBASE_PORT" -e MRBS_CHECK_LANGUAGE_USERS="admin" \
+  -v "$PWD/docker-config.inc.php:/ci/docker-config.inc.php:ro" \
+  -v "$PWD/test/ci/config-mail.inc.php:/var/www/html/config.inc.php:ro" \
+  -v "$PWD/test/ci/php-mail.ini:/usr/local/etc/php/conf.d/zz-mail.ini:ro" \
+  -v "$PWD/test/ci/fake-sendmail:/usr/local/bin/fake-sendmail:ro"
 
 MRBS_URL="http://localhost:$MRBS_PORT/" MRBS_URL_NOBASE="http://localhost:$NOBASE_PORT/" \
   PYTHON="$VENV/bin/python" test/ci/run-checks.sh "$APP" "$NOBASE" "$@"
