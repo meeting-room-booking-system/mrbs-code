@@ -826,26 +826,27 @@ foreach ($rooms as $room_id)
     continue;
   }
 
-  $booking = array();
-  $booking['create_by'] = $create_by;
-  $booking['modified_by'] = (isset($id)) ? $mrbs_username : '';
-  $booking['name'] = $name;
-  $booking['type'] = $type;
-  $booking['description'] = $description;
-  $booking['room_id'] = $room_id;
-  $booking['start_time'] = $start_time;
-  $booking['end_time'] = $end_time;
-  $booking['ical_uid'] = $old_booking['ical_uid'] ?? null;
-  $booking['ical_sequence'] = $old_booking['ical_sequence'] ?? null;
-  $booking['ical_recur_id'] = $old_booking['ical_recur_id'] ?? null;
-  $booking['allow_registration'] = $allow_registration;
-  $booking['registrant_limit'] = $registrant_limit;
-  $booking['registrant_limit_enabled'] = $registrant_limit_enabled;
-  $booking['registration_opens'] = $registration_opens ?? null;
-  $booking['registration_opens_enabled'] = $registration_opens_enabled;
-  $booking['registration_closes'] = $registration_closes ?? null;
-  $booking['registration_closes_enabled'] = $registration_closes_enabled;
-  $booking['repeat_rule'] = $repeat_rule;
+  $booking = [
+    'create_by' => $create_by,
+    'modified_by' => (isset($id)) ? $mrbs_username : '',
+    'name' => $name,
+    'type' => $type,
+    'description' => $description,
+    'room_id' => $room_id,
+    'start_time' => $start_time,
+    'end_time' => $end_time,
+    'ical_uid' => $old_booking['ical_uid'] ?? null,
+    'ical_sequence' => $old_booking['ical_sequence'] ?? null,
+    'ical_recur_id' => $old_booking['ical_recur_id'] ?? null,
+    'allow_registration' => $allow_registration,
+    'registrant_limit' => $registrant_limit,
+    'registrant_limit_enabled' => $registrant_limit_enabled,
+    'registration_opens' => $registration_opens ?? null,
+    'registration_opens_enabled' => $registration_opens_enabled,
+    'registration_closes' => $registration_closes ?? null,
+    'registration_closes_enabled' => $registration_closes_enabled,
+    'repeat_rule' => $repeat_rule
+  ];
 
   // Do the custom fields
   foreach ($custom_fields as $key => $value)
