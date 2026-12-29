@@ -165,10 +165,6 @@ $form_vars = array(
   'all_day'                     => 'string',  // bool, actually
   'type'                        => 'string',
   'rooms'                       => 'array',
-  'original_room_id'            => 'int',
-  'ical_uid'                    => 'string',
-  'ical_sequence'               => 'int',
-  'ical_recur_id'               => 'string',
   'allow_registration'          => 'string',  // bool, actually
   'registrant_limit'            => 'int',
   'registrant_limit_enabled'    => 'string',  // bool, actually
@@ -454,6 +450,22 @@ if ($no_mail)
   }
 }
 
+// Get the old booking, if there is one.
+if (isset($id))
+{
+  if (false === ($old_booking = get_booking_info($id, false)))
+  {
+    // Ideally we should give more feedback to the user when this happens, or
+    // even lock the entry once a user starts to edit it.
+    $message = "Tried to edit an entry that no longer exists - probably because " .
+      "somebody else has deleted it in the meantime.";
+    trigger_error($message, E_USER_NOTICE);
+    location_header($returl);
+  }
+  // Save the original room ID
+  $original_room_id = $old_booking['room_id'];
+}
+
 // If this is an Ajax request and we're being asked to commit the booking, then
 // we'll only have been supplied with parameters that need to be changed.  Fill in
 // the rest from the existing booking information.
@@ -462,8 +474,6 @@ if ($no_mail)
 // (2) we always get passed start_seconds and end_seconds in the Ajax data
 if ($is_ajax && $commit)
 {
-  $old_booking = get_booking_info($id, false);
-
   foreach ($form_vars as $var => $var_type)
   {
     if (!isset($$var) || (($var_type == 'array') && empty($$var)))
@@ -476,9 +486,6 @@ if ($is_ajax && $commit)
           break;
         case 'rooms':
           $rooms = array($old_booking['room_id']);
-          break;
-        case 'original_room_id':
-          $$var = $old_booking['room_id'];
           break;
         case 'private':
           $$var = $old_booking['private'];
@@ -581,33 +588,15 @@ $target_rooms = $rooms;
 // Get the id of the room that we are creating/editing
 if (isset($id))
 {
-  // Editing an existing booking: get the room_id from the database (you can't
-  // get it from $rooms because they are the new rooms)
-  $sql = "SELECT room_id, create_by
-            FROM " . _tbl('entry') . "
-           WHERE id=?
-           LIMIT 1";
-  $res = db()->query($sql, array($id));
-  if (false === ($existing_entry = $res->next_row_keyed()))
-  {
-    // Ideally we should give more feedback to the user when this happens, or
-    // even lock the entry once a user starts to edit it.
-    $message = "Tried to edit an entry that no longer exists - probably because " .
-               "somebody else has deleted it in the meantime.";
-    trigger_error($message, E_USER_NOTICE);
-    location_header($returl);
-  }
-  $existing_room = (int) $existing_entry['room_id'];
-
   // Must also be allowed to change the existing booking.  The check below on $create_by is
   // not enough, because $create_by is who the booking will belong to after the edit.
-  if (!getWritable($existing_entry['create_by'], $existing_room))
+  if (!getWritable($old_booking['create_by'], $old_booking['room_id']))
   {
     showAccessDenied($view, $view_all, $year, $month, $day, $area, $room ?? null);
     exit;
   }
 
-  $target_rooms[] = $existing_room;
+  $target_rooms[] = $old_booking['room_id'];
   $target_rooms = array_unique($target_rooms);
 }
 
@@ -846,9 +835,9 @@ foreach ($rooms as $room_id)
   $booking['room_id'] = $room_id;
   $booking['start_time'] = $start_time;
   $booking['end_time'] = $end_time;
-  $booking['ical_uid'] = $ical_uid;
-  $booking['ical_sequence'] = $ical_sequence;
-  $booking['ical_recur_id'] = $ical_recur_id;
+  $booking['ical_uid'] = $old_booking['ical_uid'] ?? null;
+  $booking['ical_sequence'] = $old_booking['ical_sequence'] ?? null;
+  $booking['ical_recur_id'] = $old_booking['ical_recur_id'] ?? null;
   $booking['allow_registration'] = $allow_registration;
   $booking['registrant_limit'] = $registrant_limit;
   $booking['registrant_limit_enabled'] = $registrant_limit_enabled;
@@ -902,7 +891,7 @@ try
   }
   BookingLocks::lockRooms(db(), $room_ids);
 
-  $result = mrbsMakeBookings($bookings, $this_id, $just_check, $skip, $original_room_id, $edit_series);
+  $result = mrbsMakeBookings($bookings, $this_id, $just_check, $skip, $original_room_id ?? null, $edit_series);
   $booking_made = $result['valid_booking'] && !$just_check;
 
   // If we are sending emails, get the details of the old booking before it's deleted.
