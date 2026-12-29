@@ -46,6 +46,10 @@ $vocab["create_new_booking"] = "Crear unha nova reserva";
 $vocab["select_area"]        = "Escoller área";
 $vocab["select_room"]        = "Escoller sala";
 $vocab["all"]                = "<Todas>";
+$vocab["registration_level_limited"]              = " [{registered}/{limit}]";
+$vocab["registration_level_limited_with_names"]   = " [{registered}/{limit}: {names}]";
+$vocab["registration_level_unlimited"]            = " [{registered}]";
+$vocab["registration_level_unlimited_with_names"] = " [{registered}: {names}]";
 $vocab["exit_kiosk_mode_confirm"] = "Quere saír do modo quiosco?";
 $vocab["close"]              = "Pechar";
 $vocab["ok"]                 = "Aceptar";
@@ -104,6 +108,7 @@ $vocab["duration_weeks"]     = "{0, plural, one {# semana} other {# semanas}}";
 $vocab["duration_months"]    = "{0, plural, one {# mes} other {# meses}}";
 $vocab["duration_years"]     = "{0, plural, one {# ano} other {# anos}}";
 $vocab["duration_periods"]   = "{0, plural, one {# período} other {# períodos}}";
+$vocab["days_and_subunits"] = '%1$s, %2$s';
 $vocab["all_day"]            = "Día completo";
 $vocab["area"]               = "Área";
 $vocab["type"]               = "Tipo";
@@ -113,6 +118,7 @@ $vocab["registrant_limit"]         = "Límite de asistentes";
 $vocab["registration_opens"]       = "A inscrición comeza";
 $vocab["registration_closes"]      = "A inscrición remata";
 $vocab["in_advance"]               = "antes";
+$vocab["in_advance_periods"]       = "antes das %s";
 $vocab["n_registered"]             = "Asistentes inscritos";
 $vocab["save"]               = "Gardar";
 $vocab["rep_type"]           = "Tipo de repetición";
@@ -121,12 +127,26 @@ $vocab["rep_type_1"]         = "Diaria";
 $vocab["rep_type_2"]         = "Semanal";
 $vocab["rep_type_3"]         = "Mensual";
 $vocab["rep_type_4"]         = "Anual";
+$vocab["ord_1"] = "primeiro";
+$vocab["ord_2"] = "segundo";
+$vocab["ord_3"] = "terceiro";
+$vocab["ord_4"] = "cuarto";
+$vocab["ord_5"] = "quinto";
+$vocab["ord_-1"] = "último";
+$vocab["ord_-2"] = "penúltimo";
+$vocab["ord_-3"] = "antepenúltimo";
+$vocab["ord_-4"] = "cuarto pola cola";
+$vocab["ord_-5"] = "quinto pola cola";
 $vocab["rep_end_date"]       = "Data final da repetición";
 $vocab["rep_rep_day"]        = "Día de repetición";
 $vocab["rep_interval"]       = "Repetir cada";
+$vocab["month_absolute"] = "O día";
+$vocab["month_relative"] = "O";
 $vocab["skip_conflicts"]     = "Omitir conflitos";
 $vocab["no_mail"]            = "Non enviar correo electrónico";
 $vocab["ctrl_click"]         = "Use Control-clic para seleccionar máis dunha sala";
+$vocab["entryid"] = "ID da reserva ";
+$vocab["repeat_id"] = "ID da repetición ";
 $vocab["brief_description"]  = "Descrición breve";
 $vocab["status"]             = "Estado";
 $vocab["public"]             = "Pública";
@@ -135,8 +155,16 @@ $vocab["unavailable"]        = "[Non dispoñible]";
 $vocab["is_mandatory_field"] = "Este campo é obrigatorio; escriba un valor";
 $vocab["missing_mandatory_field"] = "Non se indicou un valor para un campo obrigatorio";
 $vocab["confirmed"]          = "Confirmada";
+$vocab["start_after_end"] = "O día de inicio é posterior ao día de finalización";
+$vocab["start_after_end_long"] = "Erro: o día de inicio non pode ser posterior ao día de finalización.";
+$vocab["invalid_rep_interval"] = "O intervalo de repetición debe ser maior ca cero.";
+$vocab["confirm_rep_end_date"] = "Parece que esqueceu indicar a data de finalización da repetición. Quere continuar igualmente?";
+$vocab["rep_end_date_before_start_date"] = "A data de finalización da repetición non pode ser anterior á data de inicio.";
+$vocab["type_reserved_for_admins"] = "O tipo '%s' está reservado para os administradores";
+$vocab["edit_entry_nonexistent_room"] = "Está tentando crear ou modificar unha reserva para unha sala que non existe. Pode deberse a que está usando un marcador que xa non é válido. En xeral, non se recomenda usar marcadores que leven directamente ao formulario de reserva. É mellor acceder ao formulario desde a vista do calendario.";
 $vocab["home"]               = "Inicio";
 
+// Used in view_entry.php
 $vocab["description"]        = "Descrición";
 $vocab["room"]               = "Sala";
 $vocab["createdby"]          = "Creada por";
@@ -149,7 +177,10 @@ $vocab["exportentry"]        = "Exportar reserva";
 $vocab["exportseries"]       = "Exportar serie";
 $vocab["confirmdel"]         = "Confirma que quere eliminar esta reserva?";
 $vocab["confirmdel_series"]  = "Confirma que quere eliminar esta serie?";
+$vocab["confirm_edit_series"] = "AVISO! Hai usuarios inscritos nun ou máis eventos desta serie e, se modifica a serie, perderanse os seus nomes. Para conservalos, modifique a serie reserva por reserva mediante «Modificar reserva». Confirma que quere continuar?";
 $vocab["returnprev"]         = "Volver á páxina anterior";
+$vocab["invalid_entry_id"] = "ID de reserva non válido.";
+$vocab["invalid_series_id"] = "ID de serie non válido.";
 $vocab["confirmation_status"] = "Estado da confirmación";
 $vocab["tentative"]          = "Provisional";
 $vocab["approval_status"]    = "Estado da aprobación";
@@ -158,7 +189,16 @@ $vocab["awaiting_approval"]  = "Agardando aprobación";
 $vocab["approve"]            = "Aprobar";
 $vocab["reject"]             = "Rexeitar";
 $vocab["more_info"]          = "Máis información";
+$vocab["remind_admin"] = "Lembrarllo ao administrador";
+$vocab["series"] = "Serie";
+$vocab["request_more_info"] = "Indique a información adicional que precisa";
+$vocab["reject_reason"] = "Indique o motivo polo que rexeita esta solicitude de reserva";
 $vocab["send"]               = "Enviar";
+$vocab["approve_failed"] = "Non foi posible aprobar a reserva.";
+$vocab["no_request_yet"] = "Aínda non se enviou ningunha solicitude";
+$vocab["last_request"] = "Última solicitude enviada ás";
+$vocab["by"] = "por";
+$vocab["sent_at"] = "Enviado ás ";
 $vocab["yes"]                = "Si";
 $vocab["no"]                 = "Non";
 $vocab["event_registration"] = "Inscrición no evento";
@@ -169,136 +209,25 @@ $vocab["cancel_registration"] = "Cancelar inscrición";
 $vocab["registered_by"]      = "Inscrito por";
 $vocab["registered_on"]      = "Inscrito o";
 $vocab["event_full"]         = "Este evento está completo.";
+$vocab["confirm_del_registrant"] = "Confirma que quere eliminar a inscrición de '%s'?";
 
+// Used in edit_entry_handler.php
 $vocab["error"]              = "Erro";
 $vocab["sched_conflict"]     = "Conflito de planificación";
 $vocab["conflict"]           = "A nova reserva entra en conflito coas seguintes reservas";
 $vocab["no_conflicts"]       = "Non hai conflitos entre reservas";
 $vocab["rules_broken"]       = "A nova reserva entra en conflito coas políticas";
+$vocab["rules_broken_notices"] = "[Só información] A nova reserva entraría en conflito coas seguintes políticas:";
 $vocab["no_rules_broken"]    = "Non hai conflitos coas políticas";
 $vocab["schedule"]           = "Reserva";
 $vocab["policy"]             = "Política";
-$vocab["returncal"]          = "Volver á vista do calendario";
-$vocab["invalid_booking"]    = "Reserva non válida";
-$vocab["no_rooms_selected"]  = "Ten que seleccionar unha sala";
-$vocab["new_value"]          = "Novo";
-$vocab["old_value"]          = "Anterior";
-$vocab["reason"]             = "Motivo";
-$vocab["info_requested"]     = "Información solicitada";
-$vocab["multiroom_not_allowed"] = "Non ten permiso para facer unha reserva para varias salas.";
-
-$vocab["pending"]            = "Reserva pendente de aprobación";
-$vocab["none_outstanding"]   = "Non ten reservas pendentes de aprobación.";
-$vocab["accessdenied"]       = "Acceso denegado";
-$vocab["norights"]           = "Non ten autorización para modificar este dato.";
-$vocab["please_login"]       = "Introduza o seu nome de usuario";
-$vocab["user.name"]          = "Nome";
-$vocab["user.display_name"]  = "Nome para mostrar";
-$vocab["user.email"]         = "Enderezo de correo electrónico";
-$vocab["user.password"]      = "Contrasinal";
-$vocab["user.level"]         = "Privilexios";
-$vocab["user.timestamp"]     = "Última actualización";
-$vocab["user.last_login"]    = "Último acceso";
-$vocab["unknown_user"]       = "Usuario anónimo";
-$vocab["login"]              = "Entrar";
-$vocab["logoff"]             = "Saír";
-$vocab["username_or_email"]  = "Nome de usuario ou enderezo de correo electrónico";
-$vocab["lost_password"]      = "Esqueceu o contrasinal?";
-$vocab["get_new_password"]   = "Obter un novo contrasinal";
-$vocab["password_reset"]     = "Restablecer o contrasinal";
-$vocab["enter_username"]     = "Escriba o seu nome de usuario.";
-$vocab["enter_username_or_email"] = "Escriba o seu nome de usuario ou correo electrónico.";
-
-$vocab["enter"]              = "Entrar";
-$vocab["exit"]               = "Saír";
-$vocab["enter_kiosk_intro"]  = "Estableza un contrasinal que será necesario para saír do modo quiosco.";
-$vocab["exit_kiosk_intro"]   = "Introduza o contrasinal que estableceu ao entrar no modo quiosco.";
-$vocab["enter_kiosk_mode"]   = "Entrar no modo quiosco";
-$vocab["exit_kiosk_mode"]    = "Saír do modo quiosco";
-$vocab["kiosk"]              = "Quiosco";
-$vocab["kiosk_password"]     = "Contrasinal do quiosco";
-$vocab["password_not_unique"] = "Outro usuario co mesmo enderezo de correo electrónico xa usa ese contrasinal.";
-$vocab["email_not_unique"]   = "Xa existe outro usuario con este enderezo de correo electrónico.";
-$vocab["invalid_date"]       = "O campo '%s' debe conter unha data válida co formato AAAA-MM-DD.";
-$vocab["file"]               = "Ficheiro";
-$vocab["derive_creator_from"] = "Obter o creador de";
-$vocab["organizer_email_address"] = "Enderezo de correo electrónico de ORGANIZER";
-$vocab["organizer_mrbs_username"] = "Nome de usuario de MRBS de ORGANIZER";
-$vocab["import_no_SUMMARY"]  = "Evento importado: non hai ningún SUMMARY dispoñible";
-$vocab["invalid_RFC5545_day"] = "Día non válido: '%s'";
-$vocab["bad_timezone"]       = "Fuso horario descoñecido ou non válido: '%s'";
-$vocab["event_created_from_periods"] = "O evento exportouse desde unha área que utiliza períodos.";
-$vocab["copy"]               = "Copiar";
-
-// Used in EntryInterval.php
-$vocab["range_separator"]    = " - ";
-$vocab["year_range_separator"] = "/";
-$vocab["date_time_separator"] = ", ";
-
-// Used in check_language.php
-$vocab["language_file_checker"] = "Comprobador de idiomas";
-$vocab["lang_checker_intro"] = "Este comprobador amosa os textos que faltan ou están sen traducir nos ficheiros de idioma. O idioma de referencia é {lang}. Para actualizar os ficheiros, o usuario do servidor web precisa permiso de escritura nos ficheiros e no directorio.";
-$vocab["select_languages"] = "Seleccione un ou varios idiomas";
-$vocab["update_files"] = "Actualizar os ficheiros";
-$vocab["dry_run"] = "Simular os cambios";
-$vocab["go"] = "Executar";
-$vocab["checking_lang"] = "Idioma: {lang}";
-$vocab["problem"] = "Problema";
-$vocab["key"] = "Clave";
-$vocab["value"] = "Valor";
-$vocab["missing"] = "Falta";
-$vocab["not_translated"] = "Sen traducir?";
-$vocab["translated"] = "Traducido";
-$vocab["added_summary"] = "{n, plural, =0 {Non se engadiu ningunha clave.} one {Engadiuse # clave.} other {Engadíronse # claves.}}";
-$vocab["duplicates_summary"] = "{n, plural, =0 {Non hai claves duplicadas.} one {Hai # clave duplicada.} other {Hai # claves duplicadas.}}";
-$vocab["removed_summary"] = "{n, plural, =0 {Non hai claves obsoletas.} one {Eliminouse # clave obsoleta:} other {Elimináronse # claves obsoletas:}}";
-$vocab["ref_duplicate_tokens"] = "Aviso: o idioma de referencia ({lang}) contén {n, plural, one {# clave duplicada} other {# claves duplicadas}}:";
-
-// Additional translations
-$vocab["registration_level_limited"]              = " [{registered}/{limit}]";
-$vocab["registration_level_limited_with_names"]   = " [{registered}/{limit}: {names}]";
-$vocab["registration_level_unlimited"]            = " [{registered}]";
-$vocab["registration_level_unlimited_with_names"] = " [{registered}: {names}]";
-$vocab["in_advance_periods"] = "antes das %s";
-$vocab["ord_1"] = "primeiro";
-$vocab["ord_2"] = "segundo";
-$vocab["ord_3"] = "terceiro";
-$vocab["ord_4"] = "cuarto";
-$vocab["ord_5"] = "quinto";
-$vocab["ord_-1"] = "último";
-$vocab["ord_-2"] = "penúltimo";
-$vocab["ord_-3"] = "antepenúltimo";
-$vocab["ord_-4"] = "cuarto pola cola";
-$vocab["ord_-5"] = "quinto pola cola";
-$vocab["month_absolute"] = "O día";
-$vocab["month_relative"] = "O";
-$vocab["entryid"] = "ID da reserva ";
-$vocab["repeat_id"] = "ID da repetición ";
-$vocab["start_after_end"] = "O día de inicio é posterior ao día de finalización";
-$vocab["start_after_end_long"] = "Erro: o día de inicio non pode ser posterior ao día de finalización.";
-$vocab["invalid_rep_interval"] = "O intervalo de repetición debe ser maior ca cero.";
-$vocab["confirm_rep_end_date"] = "Parece que esqueceu indicar a data de finalización da repetición. Quere continuar igualmente?";
-$vocab["rep_end_date_before_start_date"] = "A data de finalización da repetición non pode ser anterior á data de inicio.";
-$vocab["type_reserved_for_admins"] = "O tipo '%s' está reservado para os administradores";
-$vocab["edit_entry_nonexistent_room"] = "Está tentando crear ou modificar unha reserva para unha sala que non existe. Pode deberse a que está usando un marcador que xa non é válido. En xeral, non se recomenda usar marcadores que leven directamente ao formulario de reserva. É mellor acceder ao formulario desde a vista do calendario.";
-$vocab["confirm_edit_series"] = "AVISO! Hai usuarios inscritos nun ou máis eventos desta serie e, se modifica a serie, perderanse os seus nomes. Para conservalos, modifique a serie reserva por reserva mediante «Modificar reserva». Confirma que quere continuar?";
-$vocab["invalid_entry_id"] = "ID de reserva non válido.";
-$vocab["invalid_series_id"] = "ID de serie non válido.";
-$vocab["remind_admin"] = "Lembrarllo ao administrador";
-$vocab["series"] = "Serie";
-$vocab["request_more_info"] = "Indique a información adicional que precisa";
-$vocab["reject_reason"] = "Indique o motivo polo que rexeita esta solicitude de reserva";
-$vocab["approve_failed"] = "Non foi posible aprobar a reserva.";
-$vocab["no_request_yet"] = "Aínda non se enviou ningunha solicitude";
-$vocab["last_request"] = "Última solicitude enviada ás";
-$vocab["by"] = "por";
-$vocab["sent_at"] = "Enviado ás ";
-$vocab["confirm_del_registrant"] = "Confirma que quere eliminar a inscrición de '%s'?";
-$vocab["rules_broken_notices"] = "[Só información] A nova reserva entraría en conflito coas seguintes políticas:";
 $vocab["conflicts_with_self"] = "Esta serie contén reservas que se solapan entre si. Comprobe a data de finalización da reserva e a da repetición.";
-$vocab["too_many_entries"] = "Unha serie non pode ter máis de %d reservas";
-$vocab["failed_to_acquire"] = "Non foi posible obter acceso exclusivo á base de datos";
+$vocab["too_many_entries"]    = "Unha serie non pode ter máis de %d reservas";
+$vocab["returncal"]           = "Volver á vista do calendario";
+$vocab["failed_to_acquire"]   = "Non foi posible obter acceso exclusivo á base de datos";
+$vocab["invalid_booking"]     = "Reserva non válida";
 $vocab["must_set_description"] = "Debe indicar unha descrición breve para a reserva. Volva atrás e escríbaa.";
+$vocab["no_rooms_selected"]  = "Ten que seleccionar unha sala";
 $vocab["mail_subject_approved"] = "Reserva aprobada para MRBS de %s";
 $vocab["mail_subject_rejected"] = "Reserva rexeitada para MRBS de %s";
 $vocab["mail_subject_more_info"] = "MRBS de %s: solicitouse máis información";
@@ -316,6 +245,11 @@ $vocab["mail_subject_delete"] = "Reserva eliminada para MRBS de %s";
 $vocab["mail_body_new_entry"] = "%s fixo unha nova reserva; estes son os detalles:";
 $vocab["mail_body_changed_entry"] = "%s modificou unha reserva; estes son os detalles:";
 $vocab["mail_body_del_entry"] = "%s eliminou unha reserva; estes son os detalles:";
+$vocab["new_value"]          = "Novo";
+$vocab["old_value"]          = "Anterior";
+$vocab["reason"]             = "Motivo";
+$vocab["info_requested"]     = "Información solicitada";
+$vocab["multiroom_not_allowed"] = "Non ten permiso para facer unha reserva para varias salas.";
 $vocab["cannot_change_approved_bookings"] = "As reservas aprobadas non se poden modificar nin eliminar";
 $vocab["no_simultaneous_bookings"] = "Non pode ter reservas para máis de " .
   "{max, plural, =1 {unha sala} =2 {dúas salas} other {# salas}} ao mesmo tempo";
@@ -336,16 +270,16 @@ $vocab["latest_booking_date"] = "A última data dispoñible para reservar é o %
 $vocab["booking_opens_at"] = "As reservas abren ás %s cada día";
 $vocab["max_booking_duration"] = "A duración máxima dunha reserva é de {duration}";
 $vocab["max_booking_duration_type"] = "A duración máxima dunha reserva do tipo {type} é de {duration}";
-$vocab["max_per_day_global"] = "O número máximo de reservas diarias por usuario en todo o sistema é";
-$vocab["max_per_week_global"] = "O número máximo de reservas semanais por usuario en todo o sistema é";
-$vocab["max_per_month_global"] = "O número máximo de reservas mensuais por usuario en todo o sistema é";
-$vocab["max_per_year_global"] = "O número máximo de reservas anuais por usuario en todo o sistema é";
-$vocab["max_per_future_global"] = "O número máximo de reservas futuras por usuario en todo o sistema é";
-$vocab["max_per_day_area"] = "O número máximo de reservas diarias por usuario nesta área é";
-$vocab["max_per_week_area"] = "O número máximo de reservas semanais por usuario nesta área é";
-$vocab["max_per_month_area"] = "O número máximo de reservas mensuais por usuario nesta área é";
-$vocab["max_per_year_area"] = "O número máximo de reservas anuais por usuario nesta área é";
-$vocab["max_per_future_area"] = "O número máximo de reservas futuras por usuario nesta área é";
+$vocab["max_per_day_global"] = "O número máximo de reservas diarias por usuario en todo o sistema é {n}";
+$vocab["max_per_week_global"] = "O número máximo de reservas semanais por usuario en todo o sistema é {n}";
+$vocab["max_per_month_global"] = "O número máximo de reservas mensuais por usuario en todo o sistema é {n}";
+$vocab["max_per_year_global"] = "O número máximo de reservas anuais por usuario en todo o sistema é {n}";
+$vocab["max_per_future_global"] = "O número máximo de reservas futuras por usuario en todo o sistema é {n}";
+$vocab["max_per_day_area"] = "O número máximo de reservas diarias por usuario nesta área é {n}";
+$vocab["max_per_week_area"] = "O número máximo de reservas semanais por usuario nesta área é {n}";
+$vocab["max_per_month_area"] = "O número máximo de reservas mensuais por usuario nesta área é {n}";
+$vocab["max_per_year_area"] = "O número máximo de reservas anuais por usuario nesta área é {n}";
+$vocab["max_per_future_area"] = "O número máximo de reservas futuras por usuario nesta área é {n}";
 $vocab["max_secs_per_day_global"] = "A duración total máxima das reservas diarias por usuario en todo o sistema é de {duration}";
 $vocab["max_secs_per_week_global"] = "A duración total máxima das reservas semanais por usuario en todo o sistema é de {duration}";
 $vocab["max_secs_per_month_global"] = "A duración total máxima das reservas mensuais por usuario en todo o sistema é de {duration}";
@@ -358,12 +292,49 @@ $vocab["max_secs_per_year_area"] = "A duración total máxima das reservas anuai
 $vocab["max_secs_per_future_area"] = "A duración total máxima das reservas futuras por usuario nesta área é de {duration}";
 $vocab["skip_and_book"] = "Omitir e reservar";
 $vocab["skip_and_book_note"] = "Continuar coa reserva omitindo as reservas coas que entre en conflito";
+
+// Used in edit_message.php
 $vocab["edit_message"] = "Modificar a mensaxe";
 $vocab["message"] = "Mensaxe do sistema";
 $vocab["display_from"] = "Mostrar desde o comezo de";
 $vocab["display_until"] = "Mostrar ata o final de";
+
+// Used in kiosk.php
+$vocab["enter"]              = "Entrar";
+$vocab["exit"]               = "Saír";
+$vocab["enter_kiosk_intro"]  = "Estableza un contrasinal que será necesario para saír do modo quiosco.";
+$vocab["exit_kiosk_intro"]   = "Introduza o contrasinal que estableceu ao entrar no modo quiosco.";
+$vocab["enter_kiosk_mode"]   = "Entrar no modo quiosco";
+$vocab["exit_kiosk_mode"]    = "Saír do modo quiosco";
+$vocab["kiosk"]              = "Quiosco";
+$vocab["kiosk_password"]     = "Contrasinal do quiosco";
+
+// Used in pending.php
+$vocab["pending"]            = "Reserva pendente de aprobación";
+$vocab["none_outstanding"]   = "Non ten reservas pendentes de aprobación.";
+
+// Authentication stuff
+$vocab["accessdenied"]       = "Acceso denegado";
+$vocab["norights"]           = "Non ten autorización para modificar este dato.";
+$vocab["please_login"]       = "Introduza o seu nome de usuario";
+$vocab["users.name"]         = "Nome";
+$vocab["users.display_name"] = "Nome para mostrar";
+$vocab["users.email"]        = "Enderezo de correo electrónico";
+$vocab["users.password"]     = "Contrasinal";
+$vocab["users.level"]        = "Privilexios";
+$vocab["users.timestamp"]    = "Última actualización";
+$vocab["users.last_login"]   = "Último acceso";
+$vocab["unknown_user"]       = "Usuario anónimo";
+$vocab["login"]              = "Entrar";
+$vocab["logoff"]             = "Saír";
+$vocab["username_or_email"]  = "Nome de usuario ou enderezo de correo electrónico";
+$vocab["lost_password"]      = "Esqueceu o contrasinal?";
+$vocab["get_new_password"]   = "Obter un novo contrasinal";
+$vocab["password_reset"]     = "Restablecer o contrasinal";
 $vocab["password_reset_subject"] = "Solicitude de restablecemento do contrasinal";
 $vocab["password_reset_body"] = "Alguén solicitou restablecer o contrasinal de {name}. Se non foi vostede, pode ignorar esta mensaxe. En caso contrario, siga a ligazón inferior para restablecer o contrasinal. A ligazón caducará en {duration}.";
+$vocab["enter_username"]     = "Escriba o seu nome de usuario.";
+$vocab["enter_username_or_email"] = "Escriba o seu nome de usuario ou correo electrónico.";
 $vocab["will_be_sent_instructions"] = "Recibirá unha mensaxe de correo electrónico con instrucións para restablecer o contrasinal. Se non ten enderezo de correo electrónico, deberá contactar co administrador.";
 $vocab["reset_password"] = "Restablecer o contrasinal";
 $vocab["pwd_check_email"] = "Grazas. Se existe unha conta de usuario que coincida con eses datos, axiña recibirá unha mensaxe coas instrucións para restablecer o contrasinal. Se non chega, comprobe o cartafol de correo non desexado.";
@@ -373,6 +344,8 @@ $vocab["link_invalid"] = "A ligazón para restablecer o contrasinal non é váli
 $vocab["enter_new_password"] = "Introduza dúas veces o novo contrasinal.";
 $vocab["pwd_must_contain"] = "O contrasinal debe conter como mínimo:";
 $vocab["pwd_reset_success"] = "O contrasinal restableceuse correctamente.";
+
+// Database upgrade code
 $vocab["database_login"] = "Acceso á base de datos";
 $vocab["upgrade_required"] = "Para completar a actualización é necesario actualizar agora a base de datos. Faga unha copia de seguridade antes de continuar.";
 $vocab["supply_userpass"] = "Introduza un nome de usuario e un contrasinal da base de datos con permisos de administración.";
@@ -402,6 +375,7 @@ $vocab["edit_user"] = "Modificar usuario";
 $vocab["delete_user"] = "Eliminar este usuario";
 $vocab["password_twice"] = "Se quere cambiar o contrasinal, escriba dúas veces o novo";
 $vocab["passwords_not_eq"] = "Os contrasinais non coinciden!";
+$vocab["password_not_unique"] = "Outro usuario co mesmo enderezo de correo electrónico xa usa ese contrasinal.";
 $vocab["password_invalid"] = "O contrasinal non cumpre a política. Debe conter como mínimo:";
 $vocab["policy_length"] = "{0, plural, one {# carácter} other {# caracteres}}";
 $vocab["policy_alpha"] = "{0, plural, one {# letra} other {# letras}}";
@@ -419,6 +393,8 @@ $vocab["no_users_initial"] = "Benvido a MRBS!";
 $vocab["no_users_create_first_admin"] = "Antes de facer calquera outra cousa debe crear un usuario administrador. Despois, inicie sesión con el para crear máis usuarios, áreas e salas.";
 $vocab["warning_last_admin"] = "Aviso! Este é o último administrador; non pode eliminar este usuario nin retirarlle os permisos de administración, pois quedaría sen acceso ao sistema.";
 $vocab["copy_email_addresses"] = "Copiar os enderezos de correo electrónico";
+
+// Used in search.php
 $vocab["invalid_search"] = "A cadea de busca está baleira ou non é válida.";
 $vocab["search_results"] = 'Resultados da busca de \'%1$s\' desde %2$s';
 $vocab["search_results_unlimited"] = "Resultados da busca de '%s'";
@@ -433,6 +409,8 @@ $vocab["search_button"] = "Buscar";
 $vocab["search_for"] = "Buscar";
 $vocab["from"] = "Desde";
 $vocab["export_as_ics"] = ".ics";
+
+// Used in report.php
 $vocab["report_on"] = "Informe de reunións";
 $vocab["report_start"] = "Data inicial do informe";
 $vocab["report_end"] = "Data final do informe";
@@ -481,9 +459,11 @@ $vocab["compound_name"] = '%1$s (%2$s)';
 $vocab["registrant_registered_by"] = '%1$s (por %2$s)';
 $vocab["registrant_username_and_registered_by"] = '%1$s (%2$s) (por %3$s)';
 $vocab["unique_addresses_copied"]  = "Copiáronse no portapapeis {0, plural," .
-                                     " one {# enderezo de correo electrónico único}" .
-                                     " other {# enderezos de correo electrónico únicos}}.";
+  " one {# enderezo de correo electrónico único}" .
+  " other {# enderezos de correo electrónico únicos}}.";
 $vocab["clipboard_copy_failed"] = "Non se puido copiar no portapapeis.";
+
+// Used in admin.php
 $vocab["no_message"] = "Actualmente non hai ningunha mensaxe para mostrar sobre o calendario.";
 $vocab["this_message"] = "A mensaxe inferior mostrarase sobre o calendario.";
 $vocab["this_message_from"] = "A mensaxe inferior mostrarase sobre o calendario desde %s.";
@@ -506,6 +486,8 @@ $vocab["norooms_enabled"] = "Non hai ningunha sala activada.";
 $vocab["administration"] = "Detalles da sala";
 $vocab["invalid_area_name"] = "Ese nome de área xa está en uso!";
 $vocab["empty_name"] = "Non introduciu ningún nome!";
+
+// Used in edit_area.php and/or edit_room.php
 $vocab["editarea"] = "Modificar área";
 $vocab["change"] = "Cambiar";
 $vocab["editroom"] = "Modificar sala";
@@ -595,16 +577,24 @@ $vocab["period_start_before_last_end"] = "O inicio do período '%s' é anterior 
 $vocab["period_must_have_positive_duration"] = "O período '%s' debe ter unha duración positiva.";
 $vocab["period_start_before_previous_end"] = "A hora de inicio non pode ser anterior á hora de finalización do período precedente.";
 $vocab["period_end_must_be_after_start"] = "A hora de finalización do período debe ser posterior á hora de inicio.";
+
+// Used in edit_users.php
 $vocab["name_empty"] = "Debe introducir un nome.";
 $vocab["name_not_unique"] = "xa existe. Escolla outro nome.";
+$vocab["email_not_unique"]   = "Xa existe outro usuario con este enderezo de correo electrónico.";
+$vocab["invalid_date"]       = "O campo '%s' debe conter unha data válida co formato AAAA-MM-DD.";
 $vocab["confirm_delete_user"] = "Confirma que quere eliminar este usuario?";
 $vocab["confirm_delete_user_plus"] = "Confirma que quere eliminar este usuario? Intervén en reservas como creador, modificador ou inscrito; ao eliminalo perderase información como o seu nome para mostrar e o enderezo de correo electrónico.";
+
+// Used in del.php
 $vocab["deletefollowing"] = "Eliminaranse as seguintes reservas";
 $vocab["and_n_more"] = "e %s máis";
 $vocab["sure"] = "Está seguro?";
 $vocab["YES"] = "SI";
 $vocab["NO"] = "NON";
 $vocab["delarea"] = "Debe eliminar todas as salas desta área antes de poder eliminala.";
+
+// Used in help.php
 $vocab["about_mrbs"] = "Sobre MRBS";
 $vocab["mrbs_version"] = "Versión de MRBS";
 $vocab["db_schema_version"] = "Versión do esquema da base de datos";
@@ -617,6 +607,8 @@ $vocab["servertime"] = "Hora do servidor";
 $vocab["server_software"] = "Software do servidor";
 $vocab["extensions"] = "Extensións";
 $vocab["please_contact"] = "Para calquera pregunta que non se responda aquí, contacte con %s.";
+
+// Used in import.php
 $vocab["import_icalendar"] = "Importar un ficheiro iCalendar";
 $vocab["source"] = "Orixe";
 $vocab["area_room_settings"] = "Áreas e salas";
@@ -628,6 +620,7 @@ $vocab["import_zip"] = "arquivos zip, incluídos os que conteñan varios ficheir
 $vocab["import_gzip"] = "ficheiros gzip";
 $vocab["import_bzip2"] = "ficheiros bzip2";
 $vocab["source_type"] = "Tipo de orixe";
+$vocab["file"]               = "Ficheiro";
 $vocab["file_name"] = "Ficheiro";
 $vocab["url"] = "URL";
 $vocab["invalid_url"] = "URL non válido";
@@ -652,6 +645,9 @@ $vocab["room_area"] = "Sala-Área";
 $vocab["area_room_delimiter"] = "Delimitador";
 $vocab["area_room_delimiter_note"] = "Cadea que separa os nomes da área e da sala na propiedade LOCATION. Se non se atopa ningún delimitador, MRBS buscará unha sala única co mesmo nome ca LOCATION.";
 $vocab["area_room_create"] = "Crear as salas se é necesario";
+$vocab["derive_creator_from"] = "Obter o creador de";
+$vocab["organizer_email_address"] = "Enderezo de correo electrónico de ORGANIZER";
+$vocab["organizer_mrbs_username"] = "Nome de usuario de MRBS de ORGANIZER";
 $vocab["import_past"] = "Importar reservas pasadas";
 $vocab["default_type"] = "Tipo predeterminado";
 $vocab["room_does_not_exist_no_area"] = "a sala non existe e non se pode engadir: non se indicou ningunha área";
@@ -664,24 +660,59 @@ $vocab["could_not_create_area"] = "Non se puido crear a área";
 $vocab["could_not_create_room"] = "Non se puido crear a sala";
 $vocab["could_not_find_room"] = "Non se puido atopar a sala";
 $vocab["could_not_import"] = 'Non se puido importar \'%1$s\' (UID: %2$s)';
+$vocab["import_no_SUMMARY"]  = "Evento importado: non hai ningún SUMMARY dispoñible";
 $vocab["no_LOCATION"] = "O VEVENT non incluía ningunha propiedade LOCATION";
 $vocab["invalid_RRULE"] = "RRULE non válida: falta a parte FREQ";
+$vocab["invalid_RFC5545_day"] = "Día non válido: '%s'";
 $vocab["more_than_one_BYDAY"] = "MRBS non admite máis dun valor BYDAY cando FREQ=";
 $vocab["BYDAY_equals_5"] = "MRBS non admite un valor BYDAY igual a 5";
 $vocab["unsupported_FREQ"] = "MRBS non admite FREQ=";
 $vocab["unsupported_COUNT"] = "MRBS aínda non admite COUNT";
 $vocab["no_indefinite_repeats"] = "MRBS aínda non admite repeticións indefinidas";
+$vocab["bad_timezone"]       = "Fuso horario descoñecido ou non válido: '%s'";
+$vocab["event_created_from_periods"] = "O evento exportouse desde unha área que utiliza períodos.";
 $vocab["events_imported"] = "{n, plural, one {# evento importado} other {# eventos importados}}";
 $vocab["events_not_imported"] = "{n, plural, one {# evento non importado} other {# eventos non importados}}";
+
+// Used in EntryInterval.php
+$vocab["range_separator"]    = " - ";
+$vocab["year_range_separator"] = "/";
+$vocab["date_time_separator"] = ", ";
+
+// Used in check_language.php
+$vocab["language_file_checker"] = "Comprobador de idiomas";
+$vocab["lang_checker_intro"] = "Este comprobador amosa os textos que faltan ou están sen traducir nos ficheiros de idioma. O idioma de referencia é {lang}. Para actualizar os ficheiros, o usuario do servidor web precisa permiso de escritura nos ficheiros e no directorio.";
+$vocab["select_languages"] = "Seleccione un ou varios idiomas";
+$vocab["update_files"] = "Actualizar os ficheiros";
+$vocab["dry_run"] = "Simular os cambios";
+$vocab["go"] = "Executar";
+$vocab["checking_lang"] = "Idioma: {lang}";
+$vocab["problem"] = "Problema";
+$vocab["key"] = "Clave";
+$vocab["value"] = "Valor";
+$vocab["missing"] = "Falta";
+$vocab["not_translated"] = "Sen traducir?";
+$vocab["translated"] = "Traducido";
+$vocab["added_summary"] = "{n, plural, =0 {Non se engadiu ningunha clave.} one {Engadiuse # clave.} other {Engadíronse # claves.}}";
+$vocab["duplicates_summary"] = "{n, plural, =0 {Non hai claves duplicadas.} one {Hai # clave duplicada.} other {Hai # claves duplicadas.}}";
+$vocab["removed_summary"] = "{n, plural, =0 {Non hai claves obsoletas.} one {Eliminouse # clave obsoleta:} other {Elimináronse # claves obsoletas:}}";
+$vocab["ref_duplicate_tokens"] = "Aviso: o idioma de referencia ({lang}) contén {n, plural, one {# clave duplicada} other {# claves duplicadas}}:";
+
+// Used in DataTables
 $vocab["dt_all"] = "Todos";
 $vocab["show_hide_columns"] = "Mostrar/ocultar columnas";
+$vocab["copy"]               = "Copiar";
 $vocab["excel"] = "Excel";
 $vocab["pdf"] = "PDF";
 $vocab["print"] = "Imprimir";
 $vocab["restore_original"] = "Restaurar o orixinal";
+
+// Entry types
 $vocab["type."] = "Seleccione un tipo";
 $vocab["type.I"] = "Interna";
 $vocab["type.E"] = "Externa";
+
+// General
 $vocab["fatal_error"] = "Vaia! MRBS atopou un erro fatal. Consulte co administrador do sistema.";
 $vocab["resize_error"] = "Vaia! MRBS atopou un erro ao tentar modificar esta reserva. Se continúa ocorrendo, consulte co administrador do sistema.";
 $vocab["fatal_db_error"] = "Erro fatal: a base de datos non está dispoñible neste momento.";
@@ -690,5 +721,3 @@ $vocab["fatal_no_tables"] = "Erro fatal: as táboas de MRBS non existen ou non s
 $vocab["session_expired"] = "A sesión caducou.";
 $vocab["browser_not_supported"] = "%s non admite o seu navegador. Deberá actualizalo a unha versión máis recente ou usar outro navegador.";
 $vocab["back"] = "Volver";
-
-$vocab["days_and_subunits"] = '%1$s, %2$s';

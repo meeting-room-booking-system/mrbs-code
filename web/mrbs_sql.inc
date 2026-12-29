@@ -472,9 +472,9 @@ function check_interval(string $interval_type, array $booking, ?int $ignore_entr
       {
         if ($only_area)
         {
-          return get_vocab("max_per_{$interval_type}_area") . " $max_per_interval_area[$interval_type]";
+          return get_vocab("max_per_{$interval_type}_area", ['n' => $max_per_interval_area[$interval_type]]);
         }
-        return get_vocab("max_per_{$interval_type}_global") . " $max_per_interval_global[$interval_type]";
+        return get_vocab("max_per_{$interval_type}_global", ['n' =>$max_per_interval_global[$interval_type]]);
       }
     }
 
