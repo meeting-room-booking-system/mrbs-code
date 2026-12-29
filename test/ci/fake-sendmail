@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stands in for sendmail on the second test instance:
+# saves each message to its own file, for test_emails.py to read.
+cat > "$(mktemp /tmp/mail.XXXXXX)"

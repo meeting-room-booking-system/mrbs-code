@@ -2,7 +2,7 @@
 
 ## General upgrade procedure
 
-If you are upgrading from MRBS 1.2-pre3 or later, MRBS will automatically execute any necessary database upgrades when it is first run. It will prompt you for a database (not MRBS) username and password with rights to create and alter tables.
+If you are upgrading from MRBS 1.2 or later, MRBS will automatically execute any necessary database upgrades when it is first run. It will prompt you for a database (not MRBS) username and password with rights to create and alter tables.
 
 It is a sensible precaution to take a backup of your database before the upgrade.
 
@@ -17,6 +17,14 @@ MRBS database upgrades are in general not backwards compatible, ie you won't be 
 
 See [INSTALL.md](INSTALL.md) for advice about creating a fresh `config.inc.php`
 when upgrading MRBS, especially for a major version change.
+
+## Upgrading to MRBS 1.14.5
+
+- The default `$auth['db_ext']['password_format']` has changed from `md5` to
+  `password_hash`. If you use `db_ext` authentication and your external database
+  stores MD5 hashes, add `$auth['db_ext']['password_format'] = 'md5';` to
+  `config.inc.php`, otherwise users will be unable to log in. This also applies
+  if you use the old `$auth['db_ext']['use_md5_passwords']` setting.
 
 ## Upgrading to MRBS 1.14.2
 
@@ -183,6 +191,9 @@ MRBS 1.4.5 introduces the concept of tentative bookings, or bookings that requir
 Please also see the note about database compatibility above.
 
 
-## Upgrading from prior to MRBS 1.2-pre3
+## Upgrading from prior to MRBS 1.2
 
-Upgrade to MRBS 1.2-pre3 first by following the upgrade instructions in that release.
+Follow the `UPGRADE` file in
+[MRBS 1.2](https://github.com/meeting-room-booking-system/mrbs-code/tree/mrbs-1_2)
+to bring your database up to date, then upgrade to the current release. There is no
+need to install 1.2 on your web server unless those instructions call for it.

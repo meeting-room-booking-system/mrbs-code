@@ -22,6 +22,8 @@ cd "$(dirname "$0")/../.."
 
 export MRBS_URL=${MRBS_URL:-http://localhost:8080/}
 export MRBS_URL_NOBASE=${MRBS_URL_NOBASE:-http://localhost:8081/}
+# test_emails.py reads the emails from the second container
+export MRBS_MAIL_CONTAINER=$nobase
 
 docker exec -i "$app" php < test/ci/security-checks.php
 docker exec -i "$app" php < test/ci/password-reset-checks.php

@@ -360,11 +360,15 @@ $auth['db_ext']['column_name_password'] = 'password';
 The names of the two columns that hold the authentication data.
 
 ```php
-$auth['db_ext']['password_format'] = 'md5';
+$auth['db_ext']['password_format'] = 'password_hash';
 ```
 
-This is the format of the password entries in the table. You can specify
-'md5', 'sha1', 'sha256', 'crypt' or 'plaintext'.
+This is the format of the password entries in the table. The default is
+'password_hash', for hashes created by PHP's `password_hash()` function or in
+another format that `password_verify()` accepts. 'crypt' is treated in the same
+way. You can also specify 'plaintext' or any algorithm supported by the PHP
+`hash()` function, eg 'md5', 'sha1' or 'sha256'. These are unsalted or unhashed,
+so only use them if you cannot change how the existing database stores passwords.
 
 ```php
 $auth['db_ext']['column_name_level'] = 'level';

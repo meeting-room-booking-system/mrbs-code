@@ -48,5 +48,7 @@ reload the database if a run is interrupted part-way through.
 * `fixtures.my.sql` - users, areas, rooms and bookings. The bookings are in January 2030 (UTC),
   so the tests use fixed dates.
 * `helpers.py` - the HTTP client, a form parser and shared page helpers.
+* `config-mail.inc.php`, `php-mail.ini`, `fake-sendmail` - turn on booking emails in the second
+  instance (the one without `$url_base`), for `test_emails.py`.
 * `conftest.py` - the `anon`, `alice` and `admin` fixtures.
 * `test_*.py` - the tests, one file per feature.
