@@ -1111,7 +1111,7 @@ $report_presentation_field_order = array();
 $auth["type"] = "db"; // How to validate the user/password. One of
                       // "auth_basic", "cas", "config", "crypt", "db", "db_ext", "idcheck",
                       // "imap", "imap_php", "joomla", "ldap", "none", "nw", "pop3",
-                      // "saml", "wix" or "wordpress".
+                      // "remote_user", "saml", "wix" or "wordpress".
 
 $auth["session"] = "php"; // How to get and keep the user ID. One of
                           // "cas", "cookie", "host", "http", "ip", "joomla", "nt",
@@ -1220,6 +1220,21 @@ $auth["realm"]  = "mrbs";
 // 'session_remote_user' configuration settings
 //$auth['remote_user']['login_link'] = '/login/link.html';
 //$auth['remote_user']['logout_link'] = '/logout/link.html';
+// The server variable that holds the username.  To use a header set by a reverse proxy,
+// eg 'X-Forwarded-User', use 'HTTP_X_FORWARDED_USER'.  Anyone who can set this variable can
+// log in as any user, so read the security notes in AUTHENTICATION.md first.
+$auth['remote_user']['username_var'] = 'REMOTE_USER';
+
+// 'auth_remote_user' configuration settings
+// The server variables that hold the current user's display name, email address and
+// groups.  Leave them unset to use the defaults.
+//$auth['remote_user']['display_name_var'] = 'HTTP_X_FORWARDED_NAME';
+//$auth['remote_user']['email_var'] = 'HTTP_X_FORWARDED_EMAIL';
+//$auth['remote_user']['groups_var'] = 'HTTP_X_FORWARDED_GROUPS';
+// The separator between the groups
+$auth['remote_user']['groups_separator'] = ',';
+// Users in any of these groups are administrators.  Group names must match exactly.
+$auth['remote_user']['admin_groups'] = [];
 
 // 'auth_auth_basic' configuration settings
 $auth["auth_basic"]["passwd_file"] = "/etc/httpd/htpasswd"; // Location of the password file

@@ -92,6 +92,7 @@ against the existing list of users in the CMS.
 | `cas` | Users are validated against a CAS server | - Federated login<br>- Single signon<br>- Single signoff | - Requires a CAS server |
 | `saml` | Users are validated against a SimpleSamlPhp installation running on the same server | - Federated login<br>- Single signon<br>- Single signoff<br>- Hooks into SAML infra | - Must set up SimpleSamlPhp<br>- SAML knowledge recommended |
 | `idcheck` | For use with mod_idcheck idcheck.sourceforge.net Must be used together with the 'remote_user' session scheme. |  |  |
+| `remote_user` | The user's details and groups are read from server variables set by the web server or a trusted reverse proxy. Must be used together with the 'remote_user' session scheme. | - Works with any authenticating reverse proxy or web server module<br>- Admin rights can be given by group | - The web server must be set up so that the variables cannot be forged |
 
 ### External authentication programs
 | Program | Description | Pros | Cons |
@@ -114,7 +115,7 @@ others are left in for historical reasons:
 | `cookie` | Save the user/password in cookies on the client's web browser. | - Less demanding for the server than PHP native sessions. (No files stored) | - Some users disable cookies on their browser. |
 | `nt` | The users identity is queried AND validated by an NT/IIS server running in authenticated access mode. (That is anonymous access disabled, or Access Control Lists enabled) Use in combination with authentication "none", as the authentication is already done by IIS during the session initiation. | - For corporate intranets using NT/2000/XP servers in authenticated access mode. | - Incompatible with Linux servers by definition.<br>- Does not work on the Internet.<br>- Does not allow anonymous browsing. |
 | `omni` | The users identity is queried AND validated by an Omnicron OmniHTTPd web server. Use in combination with authentication "none", as authentication is already done by OmniHTTPd during the session initiation. | - For users of Omnicron OmniHTTPd web servers. | - For users of Omnicron OmniHTTPd web servers. |
-| `remote_user` | The user's identity is determined by reading the REMOTE_USER environment variable. Use in combination with authentication "none", as authentication has already been done by the system that sets REMOTE_USER | - For users that already have an wider auth. scheme that sets REMOTE_USER, allows MRBS to use that scheme | - Requires a web server setup that sets REMOTE_USER. Could be hard to set up |
+| `remote_user` | The user's identity is determined by reading the REMOTE_USER environment variable, or another configured server variable. Use in combination with authentication "none" or "remote_user", as authentication has already been done by the system that sets REMOTE_USER | - For users that already have an wider auth. scheme that sets REMOTE_USER, allows MRBS to use that scheme | - Requires a web server setup that sets REMOTE_USER. Could be hard to set up |
 | `ip` | Users are identified by the IP address of their computer. Use in combination with authentication "none" or "config". | - Easy to setup, for MRBS evaluation. | - Incompatible with DHCP.<br>- Users cannot make changes from a different computer. |
 | `host` | Users are identified by the DNS name of their host computer. Use in combination of authentication "none" or "config". | - Easy to setup, for MRBS evaluation. | - Users cannot make changes from a different computer. |
 | `joomla` | Use when using Joomla! authentication. |  |  |
@@ -661,12 +662,67 @@ Get user identity/password using the REMOTE_USER environment variable
 
 To use this session scheme, set in config.inc.php:
 
-  $auth['session']  = 'remote_user';
-  $auth['type'] = 'none';
+```php
+$auth['session']  = 'remote_user';
+$auth['type'] = 'none';
+```
 
-If you want to display a logout link, set in config.inc.php:
+If you want to display a login or logout link, set in config.inc.php:
 
-  $auth['remote_user']['logout_link'] = '/logout/link.html'
+```php
+$auth['remote_user']['login_link'] = '/login/link.html';
+$auth['remote_user']['logout_link'] = '/logout/link.html';
+```
+
+The username can be read from a different server variable.  For example, if a reverse proxy
+sends the username in an `X-Forwarded-User` header, PHP makes it available as
+`HTTP_X_FORWARDED_USER`:
+
+```php
+$auth['remote_user']['username_var'] = 'HTTP_X_FORWARDED_USER';
+```
+
+If the variable is missing or empty, the user is not logged in.
+
+#### Display name, email and groups
+
+To take the user's display name, email address and admin rights from server variables as well,
+use the 'remote_user' authentication type together with the 'remote_user' session scheme:
+
+```php
+$auth['session'] = 'remote_user';
+$auth['type'] = 'remote_user';
+$auth['remote_user']['username_var'] = 'HTTP_X_FORWARDED_USER';
+$auth['remote_user']['display_name_var'] = 'HTTP_X_FORWARDED_NAME';
+$auth['remote_user']['email_var'] = 'HTTP_X_FORWARDED_EMAIL';
+$auth['remote_user']['groups_var'] = 'HTTP_X_FORWARDED_GROUPS';
+$auth['remote_user']['groups_separator'] = ',';
+$auth['remote_user']['admin_groups'] = ['mrbs-admins'];
+```
+
+These details are read on each request and are not stored in the database.  They are only
+known for the current user, so other users are shown by their username and given the default
+email address and level.
+
+The groups variable is split at the separator, and spaces around each group are ignored.  A
+user who is in one of `admin_groups` is an administrator.  Group names must match exactly,
+including their case.  Other users are ordinary users, unless they are listed in `$auth['admin']`.
+If a display name or email variable is not set, the defaults are used, as for the 'none'
+authentication type.
+
+#### Security
+
+MRBS trusts these variables completely and does not check a password, so anyone who can set
+them can log in as any user, including an administrator.  When using a reverse proxy:
+
+- Make sure that MRBS can only be reached through the proxy, for example by only listening on
+  a private network or on localhost, or by firewalling the web server.
+- Make sure that the proxy always removes these headers from the client's request before
+  adding its own, so that a client cannot send them itself.
+- Remember that any request header becomes an `HTTP_` variable, and that `X-Forwarded-User`
+  and `X_Forwarded_User` both become `HTTP_X_FORWARDED_USER`.  Make sure that the proxy or web
+  server drops headers with underscores in their names, or strips both forms.
+- Use the proxy's own login and logout URLs for `login_link` and `logout_link`.
 
 
 ### Joomla! Authentication
