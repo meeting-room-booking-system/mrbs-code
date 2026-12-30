@@ -87,12 +87,15 @@ class Mbstring
   ];
 
 
-  public static function mb_check_encoding($value=null, ?string $encoding=null) : bool
+  /**
+   * @return bool|false Before PHP 8.0 FALSE is returned if `$encoding` is invalid.
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
+   */
+  public static function mb_check_encoding($value=null, ?string $encoding=null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 2);
     }
 
     if (is_null($value))
@@ -140,13 +143,13 @@ class Mbstring
    * Emulates mb_chr().  Only UTF-8 is supported.
    *
    * @return false|string
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
    */
   public static function mb_chr(int $codepoint, ?string $encoding = null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 2);
     }
 
     // Check if it's a codepoint reserved for surrogates.
@@ -176,13 +179,13 @@ class Mbstring
    * Emulates mb_ord().  Only UTF-8 is supported.
    *
    * @return false|int
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
    */
   public static function mb_ord(string $string, ?string $encoding=null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 2);
     }
 
     // Use IntlChar if possible - it's the fastest method.
@@ -236,7 +239,8 @@ class Mbstring
   /**
    * Emulates mb_regex_encoding().  Only UTF-8 is supported.
    *
-   * @return string|true
+   * @return string|bool
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
    */
   public static function mb_regex_encoding(?string $encoding=null)
   {
@@ -250,8 +254,7 @@ class Mbstring
       return true;
     }
 
-    $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-    throw new InvalidArgumentException($message);
+    return self::invalidEncoding($encoding, 1);
   }
 
 
@@ -270,13 +273,14 @@ class Mbstring
    * Emulates mb_str_split()
    *
    * @param string|null $encoding Only UTF-8 is supported.
+   * @return array|false
+   * @throws ValueError if **encoding** is invalid (PHP 8.0 onwards)
    */
-  public static function mb_str_split(string $string, int $length = 1, ?string $encoding = null): array
+  public static function mb_str_split(string $string, int $length = 1, ?string $encoding = null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 3);
     }
 
     $utf8_string = new Utf8String($string);
@@ -318,14 +322,14 @@ class Mbstring
    * Emulates mb_stripos().  Only UTF-8 is supported.
    *
    * @return false|int
-   * @throws ValueError if **offset** is greater than the length of the **haystack** (PHP 8.0 onwards)
+   * @throws ValueError if **offset** is greater than the length of the **haystack** or **encoding** is invalid
+   * (PHP 8.0 onwards)
    */
   public static function mb_stripos(string $haystack, string $needle, int $offset=0, ?string $encoding=null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 4);
     }
 
     // We could just convert $haystack and $needle to the same case and then use mb_strpos.
@@ -339,14 +343,14 @@ class Mbstring
    * Emulates mb_strpos().  Only UTF-8 is supported.
    *
    * @return false|int
-   * @throws ValueError if **offset** is greater than the length of the **haystack** (PHP 8.0 onwards)
+   * @throws ValueError if **offset** is greater than the length of the **haystack** or **encoding** is invalid
+   * (PHP 8.0 onwards)
    */
   public static function mb_strpos(string $haystack, string $needle, int $offset=0, ?string $encoding=null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 4);
     }
 
     return self::Utf8StrposGeneric($haystack, $needle, $offset);
@@ -357,14 +361,14 @@ class Mbstring
    * Emulates mb_strripos().  Only UTF-8 is supported.
    *
    * @return false|int
-   * @throws ValueError if **offset** is greater than the length of the **haystack** (PHP 8.0 onwards)
+   * @throws ValueError if **offset** is greater than the length of the **haystack** or **encoding** is invalid
+   * (PHP 8.0 onwards)
    */
   public static function mb_strripos(string $haystack, string $needle, int $offset=0, ?string $encoding=null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 4);
     }
 
     return self::Utf8StrposGeneric($haystack, $needle, $offset, true, true);
@@ -375,14 +379,14 @@ class Mbstring
    * Emulates mb_strrpos().  Only UTF-8 is supported.
    *
    * @return false|int
-   * @throws ValueError if **offset** is greater than the length of the **haystack** (PHP 8.0 onwards)
+   * @throws ValueError if **offset** is greater than the length of the **haystack**, or if **encoding** is invalid
+   * (PHP 8.0 onwards)
    */
   public static function mb_strrpos(string $haystack, string $needle, int $offset=0, ?string $encoding=null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 4);
     }
 
     return self::Utf8StrposGeneric($haystack, $needle, $offset, false, true);
@@ -391,8 +395,11 @@ class Mbstring
 
   /**
    * Emulates mb_strlen().  Only UTF-8, utf-8 and 8bit are supported.
+   *
+   * @return int|false Returns the number of characters in the string, or false on failure (before PHP 8.0)
+   * @throws ValueError if **encoding** is not UTF-8, utf-8 or 8bit (PHP 8.0 onwards)
    */
-  public static function mb_strlen(string $string, ?string $encoding=null) : int
+  public static function mb_strlen(string $string, ?string $encoding=null)
   {
     if ($string === '')
     {
@@ -410,7 +417,8 @@ class Mbstring
         $result = (new Utf8String($string))->byteCount();
         break;
       default:
-        throw new InvalidArgumentException("Encoding '$encoding' is not supported.");
+        // Only UTF-8, utf-8 and 8bit are supported by this emulation
+        return self::invalidEncoding($encoding, 2);
         break;
     }
 
@@ -420,8 +428,11 @@ class Mbstring
 
   /**
    * Emulates mb_strtolower().  Only UTF-8 is supported.
+   *
+   * @return string|false
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
    */
-  public static function mb_strtolower(string $string, ?string $encoding=null) : string
+  public static function mb_strtolower(string $string, ?string $encoding=null)
   {
     if ($string === '')
     {
@@ -430,8 +441,7 @@ class Mbstring
 
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 2);
     }
 
     // If we can, use the Transliterator
@@ -449,8 +459,11 @@ class Mbstring
 
   /**
    * Emulates mb_strtoupper().  Only UTF-8 is supported.
+   *
+   * @return string|false
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
    */
-  public static function mb_strtoupper(string $string, ?string $encoding=null) : string
+  public static function mb_strtoupper(string $string, ?string $encoding=null)
   {
     if ($string === '')
     {
@@ -459,8 +472,7 @@ class Mbstring
 
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 2);
     }
 
     // If we can, use the Transliterator
@@ -478,16 +490,46 @@ class Mbstring
 
   /**
    * Emulates mb_substr().  Only UTF-8 is supported.
+   *
+   * @return string|false
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
    */
-  public static function mb_substr(string $string, int $start, ?int $length = null, ?string $encoding = null): string
+  public static function mb_substr(string $string, int $start, ?int $length = null, ?string $encoding = null)
   {
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
-      $message = "This emulation of " . __FUNCTION__ . "() only supports the UTF-8 encoding.";
-      throw new InvalidArgumentException($message);
+      return self::invalidEncoding($encoding, 4);
     }
 
     return implode('', array_slice((new Utf8String($string))->toArray(), $start, $length));
+  }
+
+
+  /**
+   * Generates the error for an invalid encoding. For PHP 8.0 and above it is a ValueError exception; otherwise a
+   * warning id triggered and FALSE returned.  The function named in the error message is the one that called this
+   * method.
+   *
+   * @param int $argument The argument number of the encoding argument.
+   *
+   * @return false Up until PHP 8.0
+   * @throws ValueError PHP 8.0 and above
+   */
+  private static function invalidEncoding(string $encoding, int $argument)
+  {
+    $function = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS,2)[1]['function'];
+
+    if (version_compare(PHP_VERSION, '8.0') >= 0)
+    {
+      $message = $function . '(): Argument #' . $argument . ' ($encoding) must be a valid encoding, "' . $encoding . '" given';
+      throw new ValueError($message);
+    }
+    else
+    {
+      $message = $function . '(): Unknown encoding "' . $encoding . '"';
+      trigger_error($message, E_USER_WARNING);
+      return false;
+    }
   }
 
 
