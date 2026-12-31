@@ -702,13 +702,17 @@ $auth['remote_user']['admin_groups'] = ['mrbs-admins'];
 
 These details are read on each request and are not stored in the database.  They are only
 known for the current user, so other users are shown by their username and given the default
-email address and level.
+email address and level.  The default email address is built from the username and
+`$mail_settings['domain']`, so emails sent to other users, for example when an admin approves
+or changes their booking, may go to the wrong address, or nowhere if no domain is set.
 
 The groups variable is split at the separator, and spaces around each group are ignored.  A
 user who is in one of `admin_groups` is an administrator.  Group names must match exactly,
 including their case.  Other users are ordinary users, unless they are listed in `$auth['admin']`.
+Choose a separator that can't be part of a group name: otherwise a group called, for example,
+`x,mrbs-admins` would give admin rights.
 If a display name or email variable is not set, the defaults are used, as for the 'none'
-authentication type.
+authentication type.  The email address is only used if it is a single valid address.
 
 #### Security
 
@@ -718,7 +722,9 @@ them can log in as any user, including an administrator.  When using a reverse p
 - Make sure that MRBS can only be reached through the proxy, for example by only listening on
   a private network or on localhost, or by firewalling the web server.
 - Make sure that the proxy always removes these headers from the client's request before
-  adding its own, so that a client cannot send them itself.
+  adding its own, so that a client cannot send them itself.  This includes the groups header
+  when the proxy has no groups to send for a user, as otherwise the user could send their own
+  and become an administrator.
 - Remember that any request header becomes an `HTTP_` variable, and that `X-Forwarded-User`
   and `X_Forwarded_User` both become `HTTP_X_FORWARDED_USER`.  Make sure that the proxy or web
   server drops headers with underscores in their names, or strips both forms.

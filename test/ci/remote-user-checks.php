@@ -105,6 +105,13 @@ check($remote_user->getUserFresh('carol')->level === 1, 'No admin groups must no
 $server['HTTP_X_FORWARDED_USER'] = 'boss';
 check($remote_user->getUserFresh('boss')->level === $max_level, '$auth["admin"] must still work with groups');
 
+// An email that isn't a single valid address falls back to the default
+foreach (['a@example.com, b@example.org', 'a@example.com>, <b@example.org', 'not an address'] as $email)
+{
+  $server['HTTP_X_FORWARDED_EMAIL'] = $email;
+  check($remote_user->getUserFresh('boss')->email === 'boss', "The email '$email' must not be used");
+}
+
 // Missing details fall back to the defaults
 $server = ['HTTP_X_FORWARDED_USER' => 'erin', 'HTTP_X_FORWARDED_NAME' => '', 'HTTP_X_FORWARDED_EMAIL' => ''];
 $user = $remote_user->getUserFresh('erin');

@@ -4,6 +4,7 @@ namespace MRBS\Auth;
 
 use MRBS\Session\SessionRemoteUser;
 use MRBS\User;
+use function MRBS\validate_email;
 
 /**
  * For use when the user has already been authenticated by the web server or by a trusted
@@ -57,8 +58,9 @@ class AuthRemoteUser extends Auth
       $user->display_name = $display_name;
     }
 
+    // Only use a single valid address, so that a free-text value can't add recipients
     $email = self::getVar('email_var');
-    if (isset($email))
+    if (isset($email) && validate_email($email))
     {
       $user->email = $email;
     }
