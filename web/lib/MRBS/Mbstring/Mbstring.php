@@ -179,10 +179,15 @@ class Mbstring
    * Emulates mb_ord().  Only UTF-8 is supported.
    *
    * @return false|int
-   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid.
+   * @throws ValueError PHP 8.0 and above throw a ValueError exception if `$encoding` is invalid or `$string` is empty.
    */
   public static function mb_ord(string $string, ?string $encoding=null)
   {
+    if ($string === '')
+    {
+      return self::emptyString(1);
+    }
+
     if (isset($encoding) && (strtoupper($encoding) !== 'UTF-8'))
     {
       return self::invalidEncoding($encoding, 2);
@@ -503,6 +508,34 @@ class Mbstring
     }
 
     return implode('', array_slice((new Utf8String($string))->toArray(), $start, $length));
+  }
+
+
+  /**
+   * Generates the error for an empty string. For PHP 8.0 and above it is a ValueError exception; otherwise a
+   * warning id triggered and FALSE returned.  The function named in the error message is the one that called this
+   * method.
+   *
+   * @param int $argument The argument number of the encoding argument.
+   *
+   * @return false Up until PHP 8.0
+   * @throws ValueError PHP 8.0 and above
+   */
+  private static function emptyString(int $argument)
+  {
+    $function = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS,2)[1]['function'];
+
+    if (version_compare(PHP_VERSION, '8.0') >= 0)
+    {
+      $message = $function . '(): Argument #' . $argument . ' ($string) must not be empty';
+      throw new ValueError($message);
+    }
+    else
+    {
+      $message = "$function(): Empty string";
+      trigger_error($message, E_USER_WARNING);
+      return false;
+    }
   }
 
 
