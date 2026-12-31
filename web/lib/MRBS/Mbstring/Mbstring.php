@@ -197,9 +197,10 @@ class Mbstring
     // Taken from https://stackoverflow.com/questions/9361303/can-i-get-the-unicode-value-of-a-character-or-vise-versa-with-php
 
     // If not, use iconv() if we can, which takes about 2.3 times as long as IntlChar.
-    if (function_exists('iconv'))
+    if (function_exists('iconv') &&
+        (false !== ($converted = iconv('UTF-8', 'UCS-4LE', $string))))
     {
-      return unpack('V', iconv('UTF-8', 'UCS-4LE', $string))[1];
+      return unpack('V', $converted)[1];
     }
 
     // Otherwise do it the long way, which takes about 2.6 times as long as IntlChar.
