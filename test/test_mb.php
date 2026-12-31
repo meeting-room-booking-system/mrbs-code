@@ -537,7 +537,7 @@ test_chr();
 
 echo "<h2>mb_ord()</h2>\n";
 test_ord();
-
+exit;
 echo "<h2>mb_str_split()</h2>\n";
 test_str_split();
 

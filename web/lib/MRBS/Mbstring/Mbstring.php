@@ -152,6 +152,12 @@ class Mbstring
       return self::invalidEncoding($encoding, 2);
     }
 
+    // Replicate quirky PHP behaviour.
+    if (($codepoint === 0) && version_compare(PHP_VERSION, '8.0.0', '<'))
+    {
+      return '';
+    }
+
     // Check if it's a codepoint reserved for surrogates.
     if ((0xD800 <= $codepoint) && ($codepoint <= 0xDFFF))
     {
