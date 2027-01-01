@@ -534,6 +534,7 @@ class Mbstring
     if (version_compare(PHP_VERSION, '8.0') >= 0)
     {
       $message = $function . '(): Argument #' . $argument . ' ($string) must not be empty';
+      /** @noinspection PhpElementIsNotAvailableInCurrentPhpVersionInspection */
       throw new ValueError($message);
     }
     else
@@ -562,6 +563,7 @@ class Mbstring
     if (version_compare(PHP_VERSION, '8.0') >= 0)
     {
       $message = $function . '(): Argument #' . $argument . ' ($encoding) must be a valid encoding, "' . $encoding . '" given';
+      /** @noinspection PhpElementIsNotAvailableInCurrentPhpVersionInspection */
       throw new ValueError($message);
     }
     else
@@ -635,6 +637,7 @@ class Mbstring
 
       if ((version_compare(PHP_VERSION, '8') >= 0))
       {
+        /** @noinspection PhpElementIsNotAvailableInCurrentPhpVersionInspection */
         throw new ValueError($message);
       }
       else

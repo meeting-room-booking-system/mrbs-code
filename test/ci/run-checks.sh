@@ -27,6 +27,7 @@ export MRBS_MAIL_CONTAINER=$nobase
 
 docker exec -i "$app" php < test/ci/security-checks.php
 docker exec -i "$app" php < test/ci/password-reset-checks.php
+docker exec -i "$app" php < test/ci/remote-user-checks.php
 
 echo "Running tests against $MRBS_URL and $MRBS_URL_NOBASE"
 "${PYTHON:-python3}" -m pytest test/ci -p no:cacheprovider "$@"
