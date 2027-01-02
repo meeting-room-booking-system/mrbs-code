@@ -197,6 +197,14 @@ $ini_directives = [];
 
 
 /*********************************
+ * Roles
+ *********************************/
+
+// The roles feature is still under development and should be used with caution.
+$roles_enabled = true;
+
+
+/*********************************
  * Site identification information
  *********************************/
 
