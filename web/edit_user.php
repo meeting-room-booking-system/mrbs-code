@@ -524,7 +524,7 @@ function get_field_custom(array $custom_field, array $params, bool $disabled=fal
 function get_fieldset_password(?int $id=null, bool $disabled=false) : ElementFieldset
 {
   $fieldset = new ElementFieldset();
-  $fieldset->addLegend(get_loc_field_name(User::TABLE_NAME, 'password'));
+  $fieldset->addLegend(get_vocab(User::TABLE_NAME . '.password'));
 
   // If this is an existing user then give them the message about optionally
   // changing their password.
@@ -538,7 +538,7 @@ function get_fieldset_password(?int $id=null, bool $disabled=false) : ElementFie
   for ($i=0; $i<2; $i++)
   {
     $field = new FieldInputPassword();
-    $field->setLabel(get_loc_field_name(User::TABLE_NAME, 'password'))
+    $field->setLabel(get_vocab(User::TABLE_NAME . '.password'))
           ->setControlAttributes(array('id'   => "password$i",
                                        'name' => "password$i",
                                        'disabled' => $disabled,
