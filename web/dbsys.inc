@@ -36,19 +36,31 @@ function _tbl(string $short_name, bool $include_schema=true) : string
 }
 
 
-function get_table_short_name(string $table) : string
+/**
+ * Get the short name for a table, eg 'entry' given its long name, eg 'mrbs_entry' or 'mrbs.public.mrbs_entry'.
+ */
+function get_table_short_name(string $table_long_name) : string
 {
   global $db_tbl_prefix;
 
   // Get everything after the last '.', ie strip off any database
   // and schema names
-  if (false !== ($pos = mb_strrpos($table, '.')))
+  if (false !== ($pos = mb_strrpos($table_long_name, '.')))
   {
-    $result = mb_substr($table, $pos + 1);
+    $result = mb_substr($table_long_name, $pos + 1);
   }
   else
   {
-    $result = $table;
+    $result = $table_long_name;
+  }
+
+  // Check that the table name (once stripped of database and schema names) starts with the table prefix.
+  // Unfortunately we cannot just assume that if there's not a table prefix then we've been passed a short name,
+  // in case the site has chosen a table prefix that matches the start of a short name, eg 'en'.  In that case passing
+  // the short name 'entry' to the function would result in it returning 'try'.
+  if (!str_starts_with($result, $db_tbl_prefix))
+  {
+    trigger_error("The table name '$table_long_name' does not contain the table prefix.", E_USER_WARNING);
   }
 
   // Strip the prefix off the table name
