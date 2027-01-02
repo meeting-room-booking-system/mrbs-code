@@ -2,11 +2,11 @@
 declare(strict_types=1);
 namespace MRBS\Auth;
 
+use Exception;
 use MRBS\DB\DB;
 use MRBS\DB\DBExternalException;
 use MRBS\DB\DBFactory;
 use MRBS\User;
-use ValueError;
 
 class AuthDbExt extends AuthDbAbstract
 {
@@ -83,11 +83,12 @@ class AuthDbExt extends AuthDbAbstract
         return hash_equals($hash, $password);
         break;
       default:
-        // Check we've got a valid hashing algorithm.  From PHP 8.0.0 hash() will do this.
+        // Check we've got a valid hashing algorithm.  From PHP 8.0.0 hash() will do this and throw a ValueError if
+        // the algorithm is unknown.
         if ((version_compare(PHP_VERSION, '8.0.0') < 0) &&
             !in_array($this->password_format, hash_algos()))
         {
-          throw new ValueError("'$this->password_format' is not a valid hashing algorithm");
+          throw new Exception("'$this->password_format' is not a valid hashing algorithm");
         }
         return hash_equals($hash, hash($this->password_format, $password));
         break;
